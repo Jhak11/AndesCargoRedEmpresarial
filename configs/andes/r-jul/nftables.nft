@@ -1,0 +1,91 @@
+# r-jul - firewall nftables (generado). P4: segmentacion y minimo privilegio; P1: GRE solo cifrado
+flush ruleset
+table inet andes {
+  set priv4 { type ipv4_addr; flags interval; elements = { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } }
+  set noc4  { type ipv4_addr; flags interval; elements = { 10.10.9.0/24 } }
+  set noc6  { type ipv6_addr; flags interval; elements = { fd00:acd:0:199::/64 } }
+  set adm4 { type ipv4_addr; flags interval; elements = { 10.10.1.0/24, 10.10.17.0/24, 10.10.33.0/24, 10.10.65.0/24, 10.10.81.0/24 } }
+  set adm6 { type ipv6_addr; flags interval; elements = { fd00:acd:0:110::/64, fd00:acd:0:210::/64, fd00:acd:0:1110::/64, fd00:acd:0:2110::/64, fd00:acd:0:2210::/64 } }
+  set ops4 { type ipv4_addr; flags interval; elements = { 10.10.2.0/24, 10.10.18.0/24, 10.10.34.0/24, 10.10.66.0/24, 10.10.82.0/24 } }
+  set ops6 { type ipv6_addr; flags interval; elements = { fd00:acd:0:120::/64, fd00:acd:0:220::/64, fd00:acd:0:1120::/64, fd00:acd:0:2120::/64, fd00:acd:0:2220::/64 } }
+  set inv4 { type ipv4_addr; flags interval; elements = { 10.10.3.0/24, 10.10.19.0/24, 10.10.35.0/24, 10.10.67.0/24, 10.10.83.0/24 } }
+  set inv6 { type ipv6_addr; flags interval; elements = { fd00:acd:0:130::/64, fd00:acd:0:230::/64, fd00:acd:0:1130::/64, fd00:acd:0:2130::/64, fd00:acd:0:2230::/64 } }
+  set app4 { type ipv4_addr; elements = { 10.10.5.10 } }
+  set app6 { type ipv6_addr; elements = { fd00:acd:0:150::10 } }
+  set db4  { type ipv4_addr; elements = { 10.10.5.20 } }
+  set db6  { type ipv6_addr; elements = { fd00:acd:0:150::20 } }
+
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iif "lo" accept
+    ct state established,related accept
+    ct state invalid drop
+    iifname "eth0" drop comment "red de gestion Docker: sin servicios"
+    meta l4proto icmp accept
+    meta l4proto ipv6-icmp accept
+    udp dport { 500, 4500 } accept comment "IKEv2"
+    meta l4proto esp accept
+    meta l4proto gre meta secpath exists accept comment "P1: GRE aceptado solo si llego dentro de ESP"
+    meta l4proto gre counter drop comment "P1: GRE en claro descartado"
+    iifname { "gre4", "gre5" } meta l4proto 89 accept comment "OSPFv2/OSPFv3"
+    udp dport { 3784, 3785, 4784 } accept comment "BFD"
+    ip saddr @noc4 tcp dport { 22, 9100, 9342 } accept comment "gestion y metricas solo desde el NOC"
+    ip6 saddr @noc6 tcp dport { 22, 9100, 9342 } accept
+    counter comment "input denegado"
+  }
+
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    iifname "eth0" drop
+    oifname "eth0" drop
+    iifname "eth3.10" ip saddr != 10.10.65.0/24 counter drop comment "anti-spoofing VLAN10"
+    iifname "eth3.20" ip saddr != 10.10.66.0/24 counter drop comment "anti-spoofing VLAN20"
+    iifname "eth3.30" ip saddr != 10.10.67.0/24 counter drop comment "anti-spoofing VLAN30"
+    iifname "eth3.99" ip saddr != 10.10.73.0/24 counter drop comment "anti-spoofing VLAN99"
+    iifname "eth3.10" ip6 saddr != { fd00:acd:0:2110::/64, fe80::/10 } counter drop
+    iifname "eth3.20" ip6 saddr != { fd00:acd:0:2120::/64, fe80::/10 } counter drop
+    iifname "eth3.30" ip6 saddr != { fd00:acd:0:2130::/64, fe80::/10 } counter drop
+    iifname "eth3.99" ip6 saddr != { fd00:acd:0:2199::/64, fe80::/10 } counter drop
+    ip saddr @noc4 accept comment "NOC: administracion de toda la red"
+    ip6 saddr @noc6 accept
+    ct state invalid drop
+    ip saddr 10.255.255.0/24 ip daddr 10.255.255.0/24 icmp type echo-request accept comment "diagnostico entre loopbacks de routers"
+    ip6 saddr fd00:acd:0:ffff::/64 ip6 daddr fd00:acd:0:ffff::/64 icmpv6 type echo-request accept
+    # ADMIN: app-guias, BD (consulta) e Internet
+    ip saddr @adm4 ip daddr @app4 tcp dport 8080 accept
+    ip6 saddr @adm6 ip6 daddr @app6 tcp dport 8080 accept
+    ip saddr @adm4 ip daddr @db4 tcp dport 5432 accept
+    ip6 saddr @adm6 ip6 daddr @db6 tcp dport 5432 accept
+    ip saddr @adm4 ip daddr @app4 icmp type echo-request accept
+    ip6 saddr @adm6 ip6 daddr @app6 icmpv6 type echo-request accept
+    ip saddr @adm4 ip daddr != @priv4 accept
+    # OPERACIONES: solo app-guias
+    ip saddr @ops4 ip daddr @app4 tcp dport 8080 accept
+    ip6 saddr @ops6 ip6 daddr @app6 tcp dport 8080 accept
+    ip saddr @ops4 ip daddr @app4 icmp type echo-request accept
+    ip6 saddr @ops6 ip6 daddr @app6 icmpv6 type echo-request accept
+    # INVITADOS: solo Internet (nunca la red corporativa)
+    ip saddr @inv4 ip daddr != @priv4 accept
+    counter comment "forward denegado por la matriz de accesos (P4)"
+  }
+
+  # QoS: el router marca en la entrada LAN (frontera de confianza); la marca del equipo se ignora
+  chain marcado {
+    type filter hook forward priority mangle; policy accept;
+    iifname != { "eth3.10", "eth3.20", "eth3.30", "eth3.99" } return
+    ip dscp set cs0
+    ip6 dscp set cs0
+    ip saddr @inv4 ip dscp set cs1
+    ip6 saddr @inv6 ip6 dscp set cs1
+    ip saddr != @inv4 ip daddr @app4 ip dscp set af31
+    ip6 saddr != @inv6 ip6 daddr @app6 ip6 dscp set af31
+    ip saddr @app4 ip dscp set af31
+    ip6 saddr @app6 ip6 dscp set af31
+  }
+
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname { "eth1", "eth2" } ip saddr @priv4 ip daddr != @priv4 masquerade
+  }
+}

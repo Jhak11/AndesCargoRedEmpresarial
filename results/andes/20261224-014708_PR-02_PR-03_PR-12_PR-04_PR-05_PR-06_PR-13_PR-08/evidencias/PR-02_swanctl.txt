@@ -1,0 +1,138 @@
+##### r-hq1
+t6-r-cus: #4, ESTABLISHED, IKEv2, 4b107c2244cc5fc8_i* a0bb84472dd0d02f_r
+  local  'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  remote 'r-cus.andes.lab' @ 198.51.100.18[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 403s ago, rekeying in 13111s
+  gre: #12, reqid 4, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 403s ago, rekeying in 2866s, expires in 3557s
+    in  c3c70fad, 1653984 bytes,  4842 packets,     1s ago
+    out c8f0205a, 369288 bytes,  5015 packets,     1s ago
+    local  198.51.100.2/32[gre]
+    remote 198.51.100.18/32[gre]
+t2-r-aqp: #1, ESTABLISHED, IKEv2, e109000a5e6acda8_i* 67a670ca61726835_r
+  local  'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  remote 'r-aqp.andes.lab' @ 198.51.100.10[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 403s ago, rekeying in 13620s
+  gre: #9, reqid 2, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 403s ago, rekeying in 2893s, expires in 3557s
+    in  c809c9b0, 2269739 bytes, 11642 packets,     1s ago
+    out cae9e2e6, 938681 bytes, 11247 packets,     1s ago
+    local  198.51.100.2/32[gre]
+    remote 198.51.100.10/32[gre]
+t4-r-jul: #3, ESTABLISHED, IKEv2, 81296b93f0cd624f_i* 2cbaad2dc3cfa6b2_r
+  local  'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  remote 'r-jul.andes.lab' @ 198.51.100.14[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 403s ago, rekeying in 13053s
+  gre: #11, reqid 3, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 403s ago, rekeying in 2964s, expires in 3557s
+    in  ca7fb9d7, 2254656 bytes,  9319 packets,     0s ago
+    out c1ce520a, 787330 bytes,  9631 packets,     0s ago
+    local  198.51.100.2/32[gre]
+    remote 198.51.100.14/32[gre]
+t1-r-cd: #2, ESTABLISHED, IKEv2, ee23c4f3433ccd82_i* 67dd37f7eb671c9b_r
+  local  'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  remote 'r-cd.andes.lab' @ 198.51.100.6[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 403s ago, rekeying in 13829s
+  gre: #10, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 403s ago, rekeying in 3039s, expires in 3557s
+    in  c84cdd61, 1710065 bytes,  4964 packets,     0s ago
+    out c4123805, 375320 bytes,  5147 packets,     0s ago
+    local  198.51.100.2/32[gre]
+    remote 198.51.100.6/32[gre]
+##### r-hq2
+t5-r-jul: #4, ESTABLISHED, IKEv2, 7f7a536f863100fa_i b9e4767a7b4f757c_r*
+  local  'r-hq2.andes.lab' @ 203.0.113.2[4500]
+  remote 'r-jul.andes.lab' @ 203.0.113.10[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 403s ago, rekeying in 13609s
+  gre: #6, reqid 2, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 403s ago, rekeying in 2961s, expires in 3557s
+    in  c241bcb9, 492468 bytes,  6310 packets,     0s ago
+    out cc899392, 494084 bytes,  6321 packets,     0s ago
+    local  203.0.113.2/32[gre]
+    remote 203.0.113.10/32[gre]
+t3-r-aqp: #3, ESTABLISHED, IKEv2, 6f5d5b5066feb812_i 2eb778575d327a13_r*
+  local  'r-hq2.andes.lab' @ 203.0.113.2[4500]
+  remote 'r-aqp.andes.lab' @ 203.0.113.6[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 403s ago, rekeying in 13567s
+  gre: #5, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 403s ago, rekeying in 2928s, expires in 3557s
+    in  cc2cbe0d, 670882 bytes,  7044 packets,     0s ago
+    out cf854d38, 549047 bytes,  6922 packets,     0s ago
+    local  203.0.113.2/32[gre]
+    remote 203.0.113.6/32[gre]
+##### r-cd
+t1-r-hq1: #2, ESTABLISHED, IKEv2, ee23c4f3433ccd82_i 67dd37f7eb671c9b_r*
+  local  'r-cd.andes.lab' @ 198.51.100.6[4500]
+  remote 'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 404s ago, rekeying in 12952s
+  gre: #3, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 404s ago, rekeying in 2931s, expires in 3556s
+    in  c4123805, 375528 bytes,  5150 packets,     0s ago
+    out c84cdd61, 1710329 bytes,  4968 packets,     0s ago
+    local  198.51.100.6/32[gre]
+    remote 198.51.100.2/32[gre]
+##### r-aqp
+t2-r-hq1: #4, ESTABLISHED, IKEv2, e109000a5e6acda8_i 67a670ca61726835_r*
+  local  'r-aqp.andes.lab' @ 198.51.100.10[4500]
+  remote 'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 404s ago, rekeying in 13946s
+  gre: #6, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 404s ago, rekeying in 2895s, expires in 3556s
+    in  cae9e2e6, 935815 bytes, 11217 packets,     0s ago
+    out c809c9b0, 2270927 bytes, 11658 packets,     0s ago
+    local  198.51.100.10/32[gre]
+    remote 198.51.100.2/32[gre]
+t3-r-hq2: #2, ESTABLISHED, IKEv2, 6f5d5b5066feb812_i* 2eb778575d327a13_r
+  local  'r-aqp.andes.lab' @ 203.0.113.6[4500]
+  remote 'r-hq2.andes.lab' @ 203.0.113.2[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 404s ago, rekeying in 13343s
+  gre: #5, reqid 2, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 404s ago, rekeying in 3062s, expires in 3556s
+    in  cf854d38, 549587 bytes,  6929 packets,     0s ago
+    out cc2cbe0d, 671366 bytes,  7050 packets,     0s ago
+    local  203.0.113.6/32[gre]
+    remote 203.0.113.2/32[gre]
+##### r-jul
+t4-r-hq1: #4, ESTABLISHED, IKEv2, 81296b93f0cd624f_i 2cbaad2dc3cfa6b2_r*
+  local  'r-jul.andes.lab' @ 198.51.100.14[4500]
+  remote 'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 404s ago, rekeying in 13779s
+  gre: #5, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 404s ago, rekeying in 2951s, expires in 3556s
+    in  c1ce520a, 788490 bytes,  9646 packets,     0s ago
+    out ca7fb9d7, 2255816 bytes,  9334 packets,     0s ago
+    local  198.51.100.14/32[gre]
+    remote 198.51.100.2/32[gre]
+t5-r-hq2: #1, ESTABLISHED, IKEv2, 7f7a536f863100fa_i* b9e4767a7b4f757c_r
+  local  'r-jul.andes.lab' @ 203.0.113.10[4500]
+  remote 'r-hq2.andes.lab' @ 203.0.113.2[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 404s ago, rekeying in 12849s
+  gre: #6, reqid 2, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 404s ago, rekeying in 2944s, expires in 3556s
+    in  cc899392, 494876 bytes,  6331 packets,     0s ago
+    out c241bcb9, 493260 bytes,  6320 packets,     0s ago
+    local  203.0.113.10/32[gre]
+    remote 203.0.113.2/32[gre]
+##### r-cus
+t6-r-hq1: #2, ESTABLISHED, IKEv2, 4b107c2244cc5fc8_i a0bb84472dd0d02f_r*
+  local  'r-cus.andes.lab' @ 198.51.100.18[4500]
+  remote 'r-hq1.andes.lab' @ 198.51.100.2[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  established 404s ago, rekeying in 13283s
+  gre: #3, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 404s ago, rekeying in 2924s, expires in 3556s
+    in  c8f0205a, 368012 bytes,  4998 packets,     1s ago
+    out c3c70fad, 1654568 bytes,  4851 packets,     0s ago
+    local  198.51.100.18/32[gre]
+    remote 198.51.100.2/32[gre]

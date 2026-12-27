@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANDES CARGO: red empresarial segura, redundante y supervisada</title>
+<script>
+/* ============ COMPLETAR ANTES DE EXPONER ============
+   Lo que quede vacío ("") simplemente no se muestra.   */
+const DATOS = {
+  institucion: "",
+  integrantes: [],          // ejemplo: ["Apellidos Nombres", "Apellidos Nombres"]
+  docente: "",
+  fecha: "Diciembre de 2026"
+};
+</script>
+<style>
+:root{
+  --ink:#12243a; --ink2:#4d5f73; --line:#d9e0e8; --soft:#f1f5f9; --paper:#fff; --night:#0d1f35;
+  --sol:#257de0; --sol-soft:#d6e7fb; --sol-ink:#1757ac;
+  --base:#f47230; --base-soft:#fde3d5; --base-ink:#a83f0c;
+  --disp:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#091625;font-family:var(--body);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden}
+.s{position:absolute;inset:0;padding:56px 72px 76px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column}
+.s.on{visibility:visible;opacity:1}
+h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:46px;line-height:1.12;max-width:1400px}
+h3{font-size:27px;line-height:1.25}
+p{margin:0;line-height:1.45}
+.lead{font-size:25px;color:var(--ink2);margin-top:10px;max-width:1380px}
+.fill{flex:1;min-height:0;margin-top:26px}
+.cols{display:grid;gap:48px}
+.mono{font-family:var(--mono)}
+.small{font-size:20px;color:var(--ink2);line-height:1.45}
+b.sol{color:var(--sol-ink)} b.base{color:var(--base-ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+
+/* controles */
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:9px 22px;font-size:21px;font-family:var(--disp);border-left:2px solid var(--ink);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-5px}
+.row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:9px 20px;font-size:21px;font-family:var(--disp)}
+.btn:hover{background:var(--soft)}
+
+/* navegación inferior */
+#nav{position:absolute;left:72px;right:72px;bottom:20px;height:34px;display:flex;align-items:center;gap:5px;z-index:5}
+#nav button.t{flex:1;height:26px;border:0;background:none;padding:10px 0}
+#nav button.t::before{content:"";display:block;height:5px;border-radius:3px;background:#c4ced9;transition:background .3s}
+#nav button.t.past::before{background:#8296ab}
+#nav button.t[aria-current]::before{background:var(--sol)}
+#nav .n{font-size:18px;color:var(--ink2);margin-left:18px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+#nav .a{border:0;background:none;font-size:18px;color:var(--ink2);padding:4px 8px;text-decoration:underline;text-underline-offset:4px}
+.dark #nav .n,.dark #nav .a{color:#b9c8d8}
+
+/* portada */
+#portada,#cierre{background:var(--night);color:#fff}
+#portada h1{font-size:112px;line-height:.98;letter-spacing:-.01em}
+#portada .sub{font-size:36px;line-height:1.3;margin-top:28px;max-width:720px;color:#dbe6f2;font-family:var(--disp)}
+#portada .meta{margin-top:auto;font-size:22px;line-height:1.55;color:#b9c8d8;max-width:780px}
+#portada .map{position:absolute;right:60px;top:34px;width:640px;height:800px}
+
+/* mapa */
+.map svg,.topo svg,.fig svg{width:100%;height:100%;display:block;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink)}
+.city{cursor:pointer}
+
+/* sedes */
+.sede{display:grid;grid-template-columns:200px 1fr;gap:4px 20px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:15px 16px;font-size:22px}
+.sede strong{font-family:var(--disp);font-size:27px;font-weight:600}
+.sede:hover{background:var(--soft)}
+.sede[aria-pressed=true]{background:var(--sol-soft)}
+.sede span.l{color:var(--ink2);grid-column:2;font-size:20px}
+
+/* problemas */
+.prob{display:grid;grid-template-columns:78px 1fr 1fr;gap:0 34px;align-items:center;border-top:1px solid var(--line);padding:0;height:136px}
+.prob .k{font-family:var(--disp);font-size:44px}
+.prob p{font-size:25px;line-height:1.35}
+.prob p small{display:block;font-size:20px;color:var(--ink2);margin-top:3px}
+.prob .fix{opacity:0;transform:translateX(-14px);transition:.45s;height:100%;display:flex;flex-direction:column;justify-content:center;padding-left:26px;border-left:5px solid var(--sol)}
+.prob.show .fix{opacity:1;transform:none}
+
+/* topología */
+.topo .nd{cursor:pointer}
+.topo .nd rect{fill:#fff;stroke:var(--ink);stroke-width:2}
+.topo .nd.rt rect{fill:var(--ink)} .topo .nd.rt text{fill:#fff}
+.topo .nd.isp rect{fill:#e5eaf0}
+.topo .nd.pick rect{stroke:var(--sol);stroke-width:5}
+.topo .nd text{font-size:18px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.topo .nd:focus-visible{outline:none}.topo .nd:focus-visible rect{stroke:var(--sol);stroke-width:5}
+.topo .grp{fill:var(--soft)} .topo .gl{font-family:var(--disp);font-size:20px;font-weight:600}
+.topo .e{stroke:#7c8da0;stroke-width:3;fill:none;transition:opacity .4s}
+.topo .tube{stroke:#a9cdf7;stroke-width:15;fill:none;transition:opacity .4s;stroke-linecap:round}
+.topo .tl{font-size:17px;font-family:var(--disp);fill:var(--sol-ink);text-anchor:middle;transition:opacity .4s}
+.topo .off{opacity:0!important;pointer-events:none}
+.info{display:flex;gap:28px;align-items:baseline;min-height:62px;border-top:2px solid var(--ink);padding-top:12px;font-size:22px}
+.info strong{font-family:var(--disp);font-size:26px;white-space:nowrap}
+
+/* direccionamiento */
+.addr{font-family:var(--mono);font-size:70px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.addr .a{color:var(--sol-ink)} .addr .b{color:var(--base-ink)} .addr .g{color:#8492a1}
+.bits{display:flex;gap:3px;margin-top:14px}
+.bits i{flex:1;height:46px;display:grid;place-items:center;font:400 20px var(--mono);background:#e5eaf0;font-style:normal}
+.bits i.a{background:var(--sol-soft)} .bits i.b{background:var(--base-soft)} .bits i.h{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:#8492a1}
+.bits i.oct{margin-right:9px}
+.key{display:flex;gap:26px;font-size:20px;margin-top:12px;color:var(--ink2);flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px;background:var(--c)}
+.pickgrid{display:grid;gap:10px}
+.pickgrid button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:11px 16px;text-align:left;font-size:22px}
+.pickgrid button:hover{border-color:#8296ab}
+.pickgrid button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.pickgrid button:disabled{opacity:.4;cursor:not-allowed}
+
+/* terminal */
+.term{background:var(--night);color:#dbe6f2;border-radius:10px;padding:22px 26px;font:18.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;overflow:hidden}
+.term mark{background:var(--base);color:#0b0b0b;padding:1px 4px}
+.term .d{color:#8fa5bb}
+.encap{display:flex;gap:3px;height:66px;font-size:20px;font-family:var(--disp)}
+.encap div{display:grid;place-items:center;background:#e5eaf0;padding:0 20px;flex:1 1 auto;white-space:nowrap}
+.encap div.c{background:var(--sol-soft)} .encap div.x{background:var(--base-soft)}
+
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 24px;font-size:22px;line-height:1.35}
+dl.kv dt{color:var(--ink2)} dl.kv dd{margin:0}
+.big{font-family:var(--disp);font-size:92px;line-height:1}
+.mid{font-family:var(--disp);font-size:54px;line-height:1}
+
+table{border-collapse:collapse;width:100%;font-size:22px}
+th{font-weight:600;text-align:left;color:var(--ink2);font-size:20px;padding:8px 14px;border-bottom:2px solid var(--ink)}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* barras */
+.bars{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center}
+.bar{height:22px;border-radius:0 4px 4px 0;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1);flex:none}
+.bl{display:flex;align-items:center;gap:12px;font-size:21px;height:25px}
+.bb{background:var(--base)} .bs{background:var(--sol)}
+.legend{display:flex;gap:30px;font-size:20px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:9px;vertical-align:-2px;background:var(--c)}
+
+#resBars .bars{row-gap:26px}
+
+/* matriz */
+.mx td{height:60px;padding:5px} .mx td:first-child{padding-left:0;font-size:22px}
+.mx th{text-align:center}.mx th:first-child{text-align:left;padding-left:0}
+.cell{height:48px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px;background:var(--soft);transition:background .4s}
+.cell.ok{background:var(--sol-soft)} .cell.bad{background:var(--base);color:#0b0b0b;font-weight:600}
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ports span{font:16.5px var(--mono);background:var(--base-soft);padding:6px 7px;white-space:nowrap;transition:.4s}
+.ports.off span{background:none;color:#c4ced9;box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through}
+
+.ep{display:grid;grid-template-columns:74px 1fr;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 10px;font-size:20px}
+.ep code{font-family:var(--mono)} .ep em{font-style:normal;color:var(--ink2);grid-column:2;font-size:19px}
+.ep b{font-family:var(--disp)}
+
+.cost{border-top:2px solid var(--ink);padding-top:14px}
+.cost p{font-size:24px;margin-top:12px}
+.demo{display:grid;grid-template-columns:360px 1fr;gap:36px;border-top:1px solid var(--line);padding:16px 0}
+.demo .term{font-size:18px;padding:14px 20px;position:relative;line-height:1.5}
+.copy{position:absolute;right:10px;top:10px;border:1px solid #6b8099;background:var(--night);color:#fff;border-radius:6px;font:17px var(--body);padding:4px 12px}
+.copy:hover{background:#1c3556}
+#cierre h2{font-size:58px}
+#cierre h3{color:#a9cdf7;margin-bottom:12px}
+#cierre li{font-size:25px;line-height:1.4;margin-bottom:14px}
+#cierre ul{padding-left:26px;margin:0}
+
+#tip{position:fixed;z-index:50;background:var(--ink);color:#fff;font-size:16px;line-height:1.4;padding:8px 12px;border-radius:6px;pointer-events:none;max-width:340px;opacity:0;transition:opacity .12s}
+dialog{border:0;border-radius:12px;padding:28px 34px;width:min(820px,92vw);max-height:88vh;color:var(--ink)}
+dialog::backdrop{background:rgba(9,22,37,.7)}
+dialog ol{columns:2;column-gap:36px;padding-left:28px;font-size:18px;line-height:1.35}
+dialog li{margin-bottom:8px;break-inside:avoid}
+dialog li button{border:0;background:none;text-align:left;padding:4px}
+dialog li button:hover{text-decoration:underline}
+kbd{font:15px var(--mono);border:1px solid #8296ab;border-radius:4px;padding:1px 7px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #stage{position:static;transform:none!important;height:auto;overflow:visible}
+  .s{position:relative;height:900px;visibility:visible;opacity:1;break-after:page}
+  #nav,#tip{display:none}
+}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="s" id="portada" data-t="20" data-title="Portada" data-n="Saludo y presentación del equipo. Una frase: construimos dos veces la misma red, una con problemas y otra resuelta, y medimos la diferencia.">
+  <div class="map" data-map="dark"></div>
+  <h1>ANDES<br>CARGO</h1>
+  <p class="sub">Diseño y despliegue de una red empresarial segura, redundante y supervisada, con Containerlab y Docker</p>
+  <div class="meta" id="meta"></div>
+</section>
+
+<section class="s" id="escenario" data-t="30" data-title="Cinco sedes que dependen de Lima" data-n="Empresa ficticia, con un modelo parecido al de Shalom. Haz clic en una o dos sedes. Remarca que Cusco y Callao tienen un solo enlace a propósito: servirán de contraste. Los tiempos de falla se explican después.">
+  <h2>Cinco sedes dependen de un sistema que vive en Lima</h2>
+  <p class="lead">Empresa ficticia de encomiendas. Sin conexión con la sede central, una agencia no puede registrar ni consultar guías.</p>
+  <div class="fill cols" style="grid-template-columns:780px 1fr">
+    <div id="sedes"></div>
+    <div class="map" style="height:640px" data-map="light"></div>
+  </div>
+</section>
+
+<section class="s" id="problemas" data-t="35" data-title="Cuatro problemas y su solución" data-n="Lee primero los cuatro problemas; después haz clic en cada fila (o en el botón) para revelar la solución. Aclara que son debilidades introducidas a propósito en la línea base, no fallas de una empresa real.">
+  <h2>La red de partida tiene cuatro problemas medibles</h2>
+  <p class="lead">Son debilidades puestas a propósito en la línea base para comprobar cuánto mejora cada solución.</p>
+  <div class="fill" id="probs"></div>
+  <div class="row"><button class="btn" id="probAll">Mostrar soluciones</button><span class="small">También puedes hacer clic en cada fila.</span></div>
+</section>
+
+<section class="s" id="topologia" data-t="45" data-title="Topología: la misma red, dos veces" data-n="Empieza en Línea base y cambia a Solución: aparecen el segundo router de Lima, el ISP-B, el NOC y los túneles cifrados (banda celeste). Tres capas: núcleo en Lima, router por sede como distribución y switch como acceso. Haz clic en R-HQ1.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>La misma red, construida dos veces</h2>
+    <div class="seg" id="topoSeg"><button data-v="base">Línea base, 30 contenedores</button><button data-v="sol">Solución, 38 contenedores</button></div></div>
+  <div class="fill topo" id="topo1" style="margin-top:18px"></div>
+  <div class="info" id="topoInfo" aria-live="polite"></div>
+</section>
+
+<section class="s" id="direcciones" data-t="25" data-title="Direccionamiento IPv4 e IPv6" data-n="Elige Arequipa y OPERACIONES: sale 10.10.34.0/24. El tercer octeto se parte en dos: 4 bits de sede y 4 bits de VLAN. En IPv6 la misma idea se lee directamente: SSVV.">
+  <h2>La dirección dice la sede y la VLAN</h2>
+  <p class="lead">Un bloque 10.10.0.0/16 para la empresa, un /20 por sede y un /24 por VLAN. Elige una combinación.</p>
+  <div class="fill cols" style="grid-template-columns:250px 270px 1fr;gap:28px">
+    <div><h3 style="margin-bottom:12px">Sede</h3><div class="pickgrid" id="pSede"></div></div>
+    <div><h3 style="margin-bottom:12px">VLAN</h3><div class="pickgrid" id="pVlan"></div></div>
+    <div style="padding-left:34px" id="addrOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s" id="rutas" data-t="30" data-title="Enrutamiento: OSPF y BGP" data-n="Pulsa Con resumen: Callao pasa de 12 rutas de agencias a 2. OSPF va dentro de los túneles. BGP solo habla con los proveedores. Los pesos hacen que ISP-A sea el preferido y que ANDES nunca sirva de tránsito entre proveedores.">
+  <h2>OSPF une las sedes por dentro; BGP habla con los proveedores</h2>
+  <div class="fill cols" style="grid-template-columns:870px 1fr">
+    <div>
+      <div class="row" style="justify-content:space-between"><h3>Lo que Callao aprende de las agencias</h3><div class="seg" id="rutSeg"><button data-v="no">Sin resumen</button><button data-v="si">Con resumen</button></div></div>
+      <div class="fig" id="areas" style="height:520px;margin-top:18px"></div>
+      <p class="small">OSPFv2 y OSPFv3 multiárea. R-HQ1 y R-HQ2 resumen cada área en un /19 (y un /52 en IPv6).</p>
+    </div>
+    <div>
+      <h3>BGP con dos proveedores</h3>
+      <div class="fig" id="bgp" style="height:330px;margin:14px 0 18px"></div>
+      <dl class="kv" style="font-size:20px">
+        <dt>Salida</dt><dd><span class="mono">local-preference 200</span> prefiere ISP-A</dd>
+        <dt>Entrada</dt><dd><span class="mono">as-path prepend</span> desalienta ISP-B</dd>
+        <dt>Tránsito</dt><dd>Solo se anuncia <span class="mono">192.0.2.128/27</span></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="p1" data-t="45" data-title="P1. Cifrado: qué ve el proveedor" data-n="Es la captura real de la prueba PR-01, tomada en el ISP-A. En la línea base se lee el nombre del remitente. En la solución solo hay ESP. ¿Por qué GRE? El kernel de WSL2 no tiene interfaces XFRM: GRE da la interfaz que necesita OSPF, e IPsec la cifra. No compares 241 con 16: son capturas con distinto tráfico de fondo; lo que importa es que hay cero en claro.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>El proveedor ya no puede leer las guías</h2>
+    <div class="seg" id="p1Seg"><button data-v="base">Línea base</button><button data-v="sol">Solución</button></div></div>
+  <p class="lead">Arequipa registra una guía en Lima mientras capturamos el tráfico dentro del ISP-A (prueba PR-01).</p>
+  <div class="fill cols" style="grid-template-columns:960px 1fr;gap:44px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="term" id="p1Term" style="height:340px"></div>
+      <div><div class="encap" id="p1Enc"></div><p class="small" id="p1EncT" style="margin-top:9px"></p></div>
+    </div>
+    <div>
+      <p class="big" id="p1Num"></p><p id="p1NumT" style="font-size:23px;margin:8px 0 26px;min-height:68px"></p>
+      <h3 style="margin-bottom:10px">Cómo cifra la solución</h3>
+      <dl class="kv" style="font-size:20px">
+        <dt>Túnel</dt><dd>GRE sobre IPsec, modo transporte</dd>
+        <dt>IKEv2</dt><dd>AES-256-GCM, SHA-384, ECP-384</dd>
+        <dt>ESP</dt><dd>AES-256-GCM con PFS</dd>
+        <dt>Identidad</dt><dd>Certificados X.509 de una CA propia, sin claves compartidas</dd>
+        <dt>Garantía</dt><dd>El firewall descarta todo GRE que no llegue dentro de ESP</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="p2sim" data-t="50" data-title="P2. Simulador de fallas" data-n="La parte más visual: lanza Se cae R-HQ1 y luego Arequipa pierde ISP-A. El cronómetro corre en tiempo real con el valor medido. Termina con Cusco: sin enlace alterno no hay a dónde ir. VRRP resuelve el router, BFD con OSPF el túnel y BGP el proveedor.">
+  <h2>Cuando algo se cae, el tráfico encuentra otro camino</h2>
+  <div class="row" style="margin-top:16px;gap:12px" id="simBtns"></div>
+  <div class="fill topo" id="topo2" style="margin-top:14px"></div>
+  <div class="info"><strong id="simClock" style="font-size:40px;min-width:170px;font-variant-numeric:tabular-nums">0,0 s</strong><span id="simTxt" aria-live="polite"></span></div>
+</section>
+
+<section class="s" id="p2med" data-t="35" data-title="P2. Los pings reales" data-n="Cada raya es un ping real, uno cada 100 ms; el hueco es el corte. Pestaña BFD: sin BFD, OSPF tarda casi 30 s. Sé preciso: en la línea base el corte dura lo que dura la falla, porque no hay camino alterno. Por eso no conviene decir que es 8 veces más rápido.">
+  <h2>El corte, visto ping por ping</h2>
+  <p class="lead">Cada raya es una respuesta real, con un ping cada 100 ms. El hueco es el tiempo sin servicio.</p>
+  <div class="seg" id="trSeg" style="margin-top:20px;align-self:flex-start"></div>
+  <div class="fig" id="trace" style="height:390px;margin-top:26px"></div>
+  <p id="trTxt" style="font-size:25px;margin-top:20px;max-width:1380px" aria-live="polite"></p>
+</section>
+
+<section class="s" id="p3" data-t="35" data-title="P3. Monitoreo y alertas" data-n="Haz clic en una falla: se ve qué alerta la detecta y cuánto tardó. Los 20 a 25 s se explican por diseño: muestreo cada 5 s y la condición debe mantenerse 10 o 15 s antes de alertar, para evitar falsas alarmas.">
+  <h2>El NOC detecta las cinco fallas sin que nadie llame</h2>
+  <p class="lead">En la línea base ninguna falla genera aviso. En la solución, el tiempo medio de detección es de 22,2 s.</p>
+  <div class="fill cols" style="grid-template-columns:660px 1fr;gap:56px">
+    <div><div class="fig" id="pipe" style="height:470px"></div>
+      <p class="small">11 reglas de alerta: sede, túnel, OSPF, BFD, BGP, aplicación, base de datos, latencia y salida a Internet, entre otras.</p></div>
+    <div><h3>Tiempo hasta la alerta, en segundos</h3><div id="mttd" style="margin-top:14px"></div>
+      <div class="info" id="mttdInfo" style="margin-top:18px;display:block;min-height:110px" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="s" id="p4" data-t="40" data-title="P4. Segmentación y firewall" data-n="Empieza en Línea base: todo pasa, incluso un invitado llega a la base de datos. Cambia a Solución: cada celda coincide con la política. Fueron 100 casos: 15 PC en 5 sedes. El acceso lateral en la misma sede no aplica a ADMIN, por eso son 100 y no 105.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Un invitado ya no llega a la base de datos</h2>
+    <div class="seg" id="p4Seg"><button data-v="base">Línea base</button><button data-v="sol">Solución</button></div></div>
+  <p class="lead">VLAN 802.1Q por función y nftables en cada router, con política por defecto de denegar.</p>
+  <div class="fill cols" style="grid-template-columns:850px 1fr;gap:48px">
+    <table class="mx" id="mx"></table>
+    <div><p class="big" id="p4Pct"></p><p style="font-size:23px;margin:6px 0 26px">de 100 accesos cumplen la política</p>
+      <h3 id="p4Ports" style="margin-bottom:12px"></h3><div class="ports" id="ports"></div></div>
+  </div>
+</section>
+
+<section class="s" id="codigo" data-t="25" data-title="Red como código" data-n="Todo sale de un inventario en Python. Nadie edita configuraciones a mano. Muestra una o dos pestañas: son fragmentos reales de los archivos generados.">
+  <h2>Toda la red sale de un solo archivo</h2>
+  <p class="lead">Cambiar el diseño es editar el inventario de <span class="mono">generate.py</span>, regenerar y volver a desplegar.</p>
+  <div class="fill cols" style="grid-template-columns:560px 1fr;gap:44px">
+    <div class="fig" id="iac"></div>
+    <div><div class="seg" id="codSeg"></div><div class="term" id="codTerm" style="margin-top:18px;height:430px;font-size:19px"></div><p class="small" id="codTxt" style="margin-top:14px"></p></div>
+  </div>
+</section>
+
+<section class="s" id="api" data-t="30" data-title="API de operación: mantenimiento sin corte" data-n="Pulsa Drenar T2: el costo sube de 10 a 1000 y OSPF mueve el tráfico a T3 antes de tocar el enlace. En la prueba PR-13 se recibieron los 140 pings.">
+  <h2>Se puede dar mantenimiento a un enlace sin cortar el servicio</h2>
+  <p class="lead">La API <span class="mono">netops</span> sube el costo del túnel y OSPF mueve el tráfico antes de la intervención.</p>
+  <div class="fill cols" style="grid-template-columns:900px 1fr;gap:52px">
+    <div>
+      <div class="row"><button class="btn" id="drain">Drenar T2</button><button class="btn" id="undrain">Restaurar T2</button></div>
+      <div class="fig" id="drainFig" style="height:350px;margin:14px 0"></div>
+      <div class="term" id="drainTerm" style="height:112px;font-size:18px;padding:16px 22px" aria-live="polite"></div>
+    </div>
+    <div><h3 style="margin-bottom:10px">Lo que ofrece la API</h3><div id="eps"></div>
+      <p style="margin-top:20px;font-size:23px"><b class="sol">140 de 140 pings recibidos</b> durante el drenado (PR-13).</p></div>
+  </div>
+</section>
+
+<section class="s" id="resultados" data-t="50" data-title="Resultados comparados" data-n="Mismas 13 pruebas en ambas redes. Solución: 10 cumplen, 2 son mediciones sin umbral y 1 es el contraste de Cusco. Línea base: 1 cumple. Si preguntan por una prueba, abre la pestaña de las 13 pruebas. Internet se midió con conexiones nuevas; las ya abiertas se explican en la siguiente diapositiva.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Las mismas 13 pruebas: de 1 aprobada a 10</h2>
+    <div class="seg" id="resSeg"><button data-v="g">Resumen</button><button data-v="t">Las 13 pruebas</button></div></div>
+  <div class="fill" id="resG"><div class="cols" style="grid-template-columns:900px 1fr;gap:60px">
+    <div><div class="row" style="justify-content:space-between"><h3>Segundos sin servicio en cada falla</h3><div class="legend"><span style="--c:var(--base)">Línea base</span><span style="--c:var(--sol)">Solución</span></div></div>
+      <div id="resBars" style="margin-top:22px"></div>
+      <p class="small" style="margin-top:20px">Sin camino alterno, la línea base queda cortada mientras dure la falla o la prueba. La solución se recupera aunque la falla continúe.</p></div>
+    <table id="resTab"></table></div></div>
+  <div class="fill" id="resT" hidden style="margin-top:12px"><table id="resAll" style="font-size:19px"></table></div>
+</section>
+
+<section class="s" id="costos" data-t="40" data-title="Costos y límites" data-n="Esta diapositiva demuestra análisis crítico. Cusco: en la solución no volvió antes de que terminara la prueba, así que 16,1 s es un mínimo, no el tiempo de recuperación. Causa probable: hay que renegociar IKE y rehacer la vecindad OSPF.">
+  <h2>La solución también tiene costos y límites</h2>
+  <div class="fill cols" style="grid-template-columns:1fr 1fr;gap:64px 60px;align-content:start;margin-top:44px">
+    <div class="cost"><h3>Cifrar reduce el rendimiento un 25 %</h3><div id="thr" style="margin-top:18px"></div><p class="small">TCP de Lima a Arequipa en Mbps (PR-03). Depende del CPU de la laptop: sirve para comparar, no como capacidad real.</p></div>
+    <div class="cost"><h3>Cusco tardó más en volver</h3><div id="cus" style="margin-top:18px"></div><p class="small">Segundos sin servicio con 10 s de falla (PR-07). La solución no había vuelto al terminar la prueba: 16,1 s es un mínimo.</p></div>
+    <div class="cost"><h3>Las conexiones ya abiertas sí se cortan</h3><p>Al caer ISP-A, una conexión nueva sale por ISP-B en 1,0 s. Una sesión ya abierta estuvo cortada <b>14,5 s</b>, porque su traducción NAT pertenece a ISP-A.</p></div>
+    <div class="cost"><h3>Lo que el laboratorio no representa</h3><p>No hay fibra ni 4G reales. Linux bridge tampoco ofrece Port Security, DHCP Snooping ni DAI: se compensa con filtrado en capa 3 y reglas contra suplantación.</p></div>
+  </div>
+</section>
+
+<section class="s" id="ether" data-t="40" data-title="Ampliación: EtherChannel en Lima" data-n="Desde aquí es la ampliación, hecha en una copia del laboratorio (40 contenedores: se suman SW-HQ2 y el controlador SD-WAN). Las 13 pruebas se repitieron en ella y ninguna empeoró. Pulsa los tres casos. Cable cortado: 80 de 80 pings, probado con cada cable. Falla en silencio: el cable parece conectado pero no pasa datos; LACP lo retira al dejar de recibir sus avisos, 3,0 s en el peor caso. En el tercer caso, el hueco final de 0,2 s aparece después de reconectar los cables. Cada conversación usa un solo cable: hay más capacidad total, no más velocidad por conversación. SW-HQ sigue siendo punto único de falla.">
+  <h2>Se corta un cable entre switches y no se pierde ni un ping</h2>
+  <p class="lead">Ampliación del laboratorio: un segundo switch en Lima, unido al primero con dos cables que trabajan como uno.</p>
+  <div class="fill cols" style="grid-template-columns:960px 1fr;gap:52px">
+    <div>
+      <div class="seg" id="ethSeg"><button data-v="corte">Se corta un cable</button><button data-v="mudo">Un cable falla en silencio</button><button data-v="ambos">Se cortan los dos</button></div>
+      <div class="fig" id="ethFig" style="height:200px;margin-top:16px"></div>
+      <p id="ethTxt" style="font-size:22px;min-height:64px;margin-top:8px" aria-live="polite"></p>
+      <div class="fig" id="ethTr" style="height:270px;margin-top:10px"></div>
+    </div>
+    <div><h3 style="margin-bottom:12px">Cómo funciona</h3>
+      <dl class="kv" style="font-size:20px">
+        <dt>Enlace</dt><dd>Dos cables, una sola interfaz lógica: <span class="mono">po1</span></dd>
+        <dt>Protocolo</dt><dd>LACP (802.3ad), con un aviso por segundo en cada cable</dd>
+        <dt>Reparto</dt><dd>Cada conversación va por un cable, según sus direcciones</dd>
+        <dt>Beneficio</dt><dd>Respaldo y más capacidad total</dd>
+      </dl>
+      <h3 style="margin:34px 0 10px">Su límite</h3>
+      <p class="small">Protege los cables, no el switch. Los servidores siguen conectados solo a SW-HQ.</p></div>
+  </div>
+</section>
+
+<section class="s" id="qos" data-t="40" data-title="Ampliación: QoS" data-n="Prueba PR-14: un equipo de INVITADOS de Arequipa sube datos con 8 conexiones y llena el enlace. Las dos mediciones tienen el mismo límite de 50 Mbps; solo cambia la cola. El ancho de banda (100 Mbps en Lima, 50 en las demás sedes) es un supuesto del diseño. La marca se copia a la cabecera exterior del túnel, por eso se puede priorizar aunque vaya cifrado. Solo ordena lo que la sede envía, no lo que descarga. Con el límite de 100 Mbps, el rendimiento de PR-03 baja de 808 a 91 Mbps: es el límite, no una pérdida.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>El sistema de guías ya no espera detrás de los invitados</h2>
+    <div class="seg" id="qosSeg"><button data-v="no">Sin QoS</button><button data-v="si">Con QoS</button></div></div>
+  <p class="lead">Los invitados de Arequipa llenan el enlace de 50 Mbps mientras OPERACIONES consulta guías (prueba PR-14).</p>
+  <div class="fill cols" style="grid-template-columns:660px 1fr;gap:56px">
+    <div><h3 id="qosH"></h3><div class="fig" id="qosFig" style="height:330px;margin-top:10px"></div>
+      <dl class="kv" style="font-size:20px;margin-top:20px">
+        <dt>1. Marcar</dt><dd>El router pone la marca DSCP al entrar por la LAN: AF31 para guías, CS1 para invitados</dd>
+        <dt>2. Conservar</dt><dd>El túnel copia la marca a la cabecera exterior</dd>
+        <dt>3. Encolar</dt><dd>HTB reparte el enlace y fq_codel evita colas largas</dd>
+      </dl></div>
+    <div><h3>Respuesta del sistema de guías, en ms</h3><div class="fig" id="qosCh" style="height:350px;margin-top:10px"></div>
+      <table style="margin-top:14px"><thead><tr><th>Con el enlace lleno</th><th class="num">Sin QoS</th><th class="num">Con QoS</th></tr></thead><tbody>
+        <tr><td>Respuesta, mediana</td><td class="num">353,6 ms</td><td class="num"><b>11,9 ms</b></td></tr>
+        <tr><td>Pings perdidos</td><td class="num">0,8 %</td><td class="num"><b>0,0 %</b></td></tr>
+        <tr><td>Velocidad de los invitados</td><td class="num">47,5 Mbps</td><td class="num"><b>47,4 Mbps</b></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="s" id="sdwan" data-t="40" data-title="Ampliación: SD-WAN" data-n="Prueba PR-16: 150 ms más de retardo y 3 % de pérdida en ISP-A. Primero Sin SD-WAN: BFD ve el enlace arriba y no cambia nada. Luego Con SD-WAN: el controlador cambia el costo OSPF en los dos extremos del túnel. Los 4,9 s se cuentan desde la orden de degradar el enlace; en el gráfico, el cero es la primera consulta lenta. Los picos cercanos a 1,5 s son retransmisiones por la pérdida. Es un SD-WAN básico: elige un túnel por sede, no por aplicación, y no es Cisco SD-WAN. Si el controlador se apaga, la red sigue con la última ruta.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>SD-WAN esquiva al proveedor que va lento</h2>
+    <div class="seg" id="sdSeg"><button data-v="no">Sin SD-WAN</button><button data-v="si">Con SD-WAN</button></div></div>
+  <p class="lead">BFD solo detecta enlaces caídos. Un controlador central mide la calidad de cada túnel y elige el mejor (prueba PR-16).</p>
+  <div class="fill cols" style="grid-template-columns:740px 1fr;gap:56px">
+    <div><div class="row"><button class="btn" id="sdBad">ISP-A se vuelve lento</button><button class="btn" id="sdFix">Reparar ISP-A</button></div>
+      <div class="fig" id="sdFig" style="height:400px;margin-top:14px"></div>
+      <p id="sdTxt" style="font-size:22px;min-height:96px;margin-top:12px" aria-live="polite"></p></div>
+    <div><h3>Respuesta del sistema de guías, en ms</h3><div class="fig" id="sdCh" style="height:340px;margin-top:10px"></div>
+      <dl class="kv" style="font-size:20px;margin-top:18px">
+        <dt>Mediana</dt><dd>473,7 ms sin SD-WAN; <b class="sol">12,0 ms</b> tras el cambio</dd>
+        <dt>Calidad exigida</dt><dd>Hasta 100 ms de RTT, 30 ms de jitter y 5 % de pérdida</dd>
+        <dt>Cambia</dt><dd>Tras 2 mediciones malas seguidas: 4,9 s</dd>
+        <dt>Regresa</dt><dd>Tras 5 buenas seguidas: 14,5 s después de reparar</dd>
+      </dl></div>
+  </div>
+</section>
+
+<section class="s" id="demo" data-t="40" data-title="Demostración en vivo" data-n="Usa el laboratorio de la copia, ProyectoRedDocker_v2, que ya incluye la solución y la ampliación. Enciéndelo 2 a 3 minutos antes y escribe los comandos en Git Bash. Elige una o dos demostraciones, no las seis. Si algo falla en vivo, vuelve al simulador y a los pings reales. Recuerda restaurar R-HQ1 al terminar la demostración 2.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Demostración en vivo</h2>
+    <div class="seg" id="demoSeg"><button data-v="sol">Solución</button><button data-v="amp">Ampliación</button></div></div>
+  <p class="lead">Paneles en <span class="mono">localhost:3001</span> (Grafana), <span class="mono">localhost:8010/docs</span> (API) y <span class="mono">localhost:8011/docs</span> (SD-WAN).</p>
+  <div class="fill" id="demos" style="margin-top:18px"></div>
+</section>
+
+<section class="s" id="cierre" data-t="25" data-title="Conclusiones" data-n="Cierra con la idea central y abre preguntas. Preguntas probables: ¿por qué GRE y no IPsec puro? (WSL2 sin XFRM). ¿Por qué no Packet Tracer? (software real y repetible). ¿Por qué Cusco no tiene respaldo? (contraste de costo y beneficio). ¿Es Cisco SD-WAN? (no: misma idea de control central, hecha con software libre). ¿Por qué 22 s de detección? (muestreo y espera contra falsas alarmas).">
+  <h2 style="max-width:1300px;margin-top:20px">Los cuatro problemas quedaron resueltos, y hay mediciones que lo prueban</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:80px;margin-top:56px">
+    <div><h3>Lo que aprendimos</h3><ul>
+      <li>La redundancia sin detección rápida no basta: 0,7 s con BFD contra 29,8 s sin él.</li>
+      <li>Cifrar cuesta un 25 % de rendimiento en este laboratorio y deja ilegible el tráfico para el proveedor.</li>
+      <li>Un enlace único se puede vigilar, pero no salvar: Cusco lo demuestra.</li>
+      <li>Un enlace lento no es un enlace caído: BFD no lo ve, y por eso hizo falta SD-WAN.</li>
+      <li>Definir la red como código permitió repetir las mismas pruebas en dos diseños.</li></ul></div>
+    <div><h3>Lo que sigue</h3><ul>
+      <li>Sincronizar sesiones NAT con <span class="mono">conntrackd</span>.</li>
+      <li>SD-WAN con un camino distinto para cada aplicación.</li>
+      <li>Un segundo switch para los servidores de Lima.</li>
+      <li>Detección de intrusos con Suricata.</li>
+      <li>Despliegue automático con CI/CD.</li></ul></div>
+  </div>
+  <p style="font-family:var(--disp);font-size:52px;margin-top:auto;margin-bottom:22px">Gracias. ¿Preguntas?</p>
+</section>
+
+<nav id="nav" aria-label="Diapositivas"></nav>
+</main>
+<div id="tip" role="tooltip"></div>
+<dialog id="ov"><h3>Ir a una diapositiva</h3><ol id="ovl"></ol>
+<p style="font-size:16px;line-height:2"><kbd>←</kbd> <kbd>→</kbd> cambiar &nbsp; <kbd>F</kbd> pantalla completa &nbsp; <kbd>P</kbd> ventana del expositor &nbsp; <kbd>O</kbd> este índice &nbsp; <kbd>Ctrl</kbd>+<kbd>P</kbd> guardar en PDF</p>
+<form method="dialog"><button class="btn" style="font-size:17px;margin-top:14px">Cerrar</button></form></dialog>
+
+<script>
+"use strict";
+const $=(q,e=document)=>e.querySelector(q), $$=(q,e=document)=>[...e.querySelectorAll(q)];
+const NS="http://www.w3.org/2000/svg", calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el=(t,a={},p,txt)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;p&&p.append(n);return n};
+const svg=(box,w,h)=>{box.innerHTML="";return el("svg",{viewBox:`0 0 ${w} ${h}`},box)};
+const es=(n,d=1)=>n.toFixed(d).replace(".",",");
+const enter={}, leave={};
+function seg(id,fn,init){const b=$$("button",$(id));const set=v=>{b.forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));fn(v)};b.forEach(x=>x.onclick=()=>set(x.dataset.v));set(init);return set}
+const press=(g,n,sel)=>{n.tabIndex=0;n.setAttribute("role","button");n.onclick=g;n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();g()}}};
+
+/* ---------- portada ---------- */
+$("#meta").innerHTML="";
+[DATOS.institucion,"Administración de Sistemas de Comunicación de Datos. Proyecto EV4",DATOS.integrantes.join(", "),DATOS.docente&&"Docente: "+DATOS.docente,DATOS.fecha].filter(Boolean).forEach(t=>{const p=document.createElement("p");p.textContent=t;$("#meta").append(p)});
+
+/* ---------- mapa ---------- */
+const PERU=[[-80.33,-3.4],[-81.33,-4.67],[-81.18,-6.09],[-79.98,-6.9],[-79.45,-7.93],[-78.59,-9.07],[-77.62,-10.9],[-77.15,-12.06],[-76.2,-13.7],[-75.2,-15.35],[-73.4,-16.2],[-72.1,-17],[-71.35,-17.65],[-70.4,-18.35],[-69.8,-17.65],[-69.05,-16.4],[-69.4,-15.6],[-69.1,-14.6],[-68.9,-12.6],[-69.5,-10.95],[-70.55,-11],[-70.6,-9.6],[-71.3,-10],[-72.2,-10],[-73.2,-9.4],[-73,-9],[-74,-7.5],[-73.2,-6.4],[-72.9,-5.2],[-71.9,-4.5],[-69.95,-4.3],[-70.7,-3.8],[-70.05,-2.7],[-71.5,-2.3],[-73.1,-2.3],[-74.1,-1],[-74.8,-.2],[-75.3,-.1],[-75.6,-1.5],[-76.6,-2.6],[-78,-3.1],[-78.7,-4.7],[-79.2,-4.96],[-79.6,-4.45],[-80.45,-4.45]];
+const pj=(o,a)=>[(o+81.6)*44+30,-a*43+10];
+const SEDE={
+ hq:{n:"Lima",r:"Sede central",f:"Sistema de guías, base de datos y centro de monitoreo (NOC)",w:"ISP-A e ISP-B, con dos routers",ll:[-77.04,-12.05],base:0,ss:"01",area:"Área 0",v6s:"fd00:acd::/52",sum:"10.10.0.0/19"},
+ cd:{n:"Callao",r:"Centro de distribución",f:"Clasificación y despacho de encomiendas",w:"Solo ISP-A",ll:[-77.5,-11.75],base:16,ss:"02",area:"Área 0",v6s:"fd00:acd::/52",sum:"10.10.0.0/19"},
+ aqp:{n:"Arequipa",r:"Agencia",f:"Registro y consulta de envíos",w:"ISP-A e ISP-B",ll:[-71.54,-16.4],base:32,ss:"11",area:"Área 10",v6s:"fd00:acd:0:1000::/52",sum:"10.10.32.0/19"},
+ jul:{n:"Juliaca",r:"Agencia",f:"Recepción y actualización de estados",w:"ISP-A e ISP-B",ll:[-70.13,-15.5],base:64,ss:"21",area:"Área 20",v6s:"fd00:acd:0:2000::/52",sum:"10.10.64.0/19"},
+ cus:{n:"Cusco",r:"Agencia",f:"Atención al cliente y consulta de guías",w:"Solo ISP-A, como contraste",ll:[-71.97,-13.53],base:80,ss:"22",area:"Área 20",v6s:"fd00:acd:0:2000::/52",sum:"10.10.64.0/19"}};
+const cityG={};
+$$("[data-map]").forEach(box=>{
+  const dk=box.dataset.map==="dark", s=svg(box,620,810);
+  el("path",{d:"M"+PERU.map(p=>pj(...p).map(v=>v.toFixed(0)).join(" ")).join("L")+"Z",fill:dk?"#17304f":"#eef2f6",stroke:dk?"#2c4d75":"#c4ced9","stroke-width":2,"stroke-linejoin":"round"},s);
+  const L=pj(...SEDE.hq.ll);
+  for(const k in SEDE){ if(k==="hq")continue; const c=pj(...SEDE[k].ll), m=[(L[0]+c[0])/2+(c[1]-L[1])*.18,(L[1]+c[1])/2-(c[0]-L[0])*.18];
+    const d=`M${c}Q${m} ${L}`, two=SEDE[k].w.includes("e ISP-B");
+    el("path",{d,fill:"none",stroke:dk?"#6aabf1":"#257de0","stroke-width":two?5:2.5,"data-l":k},s);
+    if(!calm&&k!=="cd")for(let i=0;i<2;i++){const o=el("circle",{r:6,fill:dk?"#fff":"#12243a"},s);el("animateMotion",{path:d,dur:"3.2s",begin:`${-i*1.6-k.length*.3}s`,repeatCount:"indefinite"},o)}
+  }
+  for(const k in SEDE){const c=pj(...SEDE[k].ll), g=el("g",{class:"city"},s), left=k==="hq"||k==="cd"||k==="aqp";
+    el("circle",{cx:c[0],cy:c[1],r:24,fill:"transparent"},g);
+    const o=el("circle",{cx:c[0],cy:c[1],r:k==="hq"?14:10,fill:k==="hq"?"#f47230":dk?"#fff":"#12243a",stroke:dk?"#17304f":"#fff","stroke-width":3},g);
+    const t=el("text",{x:c[0]+(left?-20:18),y:c[1]+(k==="hq"?16:k==="cd"?-6:7)+(k==="aqp"?14:0),"text-anchor":left?"end":"start",style:`font:600 25px var(--disp);${dk?"fill:#fff":""}`},g,SEDE[k].n);
+    if(!dk){cityG[k]=o;press(()=>pickSede(k),g);g.setAttribute("aria-label",SEDE[k].n)} else g.style.cursor="default";
+  }
+  if(!dk)el("text",{x:20,y:800,style:"font-size:18px;fill:#4d5f73"},s,"Mapa esquemático. Línea gruesa: dos proveedores.");
+});
+function pickSede(k){$$(".sede").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));for(const c in cityG){cityG[c].setAttribute("r",c===k?19:c==="hq"?14:10)}}
+for(const k in SEDE){const S=SEDE[k],b=document.createElement("button");b.className="sede";b.dataset.k=k;b.innerHTML=`<strong>${S.n}</strong><span>${S.r}. ${S.f}</span><span class="l">Conexión: ${S.w}</span>`;b.onclick=()=>pickSede(k);$("#sedes").append(b)}
+pickSede("hq");
+
+/* ---------- problemas ---------- */
+[["El tráfico entre sedes viaja sin cifrar","El proveedor puede leer las guías","Túneles IPsec IKEv2","GRE dentro de ESP, con certificados X.509"],
+ ["Un solo enlace y un solo gateway","Si caen, la agencia deja de atender","Doble camino con conmutación rápida","VRRP en Lima, BGP con dos ISP, OSPF con BFD"],
+ ["No hay monitoreo","La falla se conoce cuando llama el usuario","Centro de monitoreo con alertas","Prometheus, Alertmanager y Grafana"],
+ ["Todos comparten la misma red","Un invitado alcanza la base de datos","VLAN y mínimo privilegio","802.1Q por función y nftables en cada router"]
+].forEach((p,i)=>{const d=document.createElement("div");d.className="prob";d.style.cursor="pointer";d.innerHTML=`<span class="k">P${i+1}</span><p>${p[0]}<small>${p[1]}</small></p><div class="fix"><p>${p[2]}<small>${p[3]}</small></p></div>`;press(()=>{d.classList.toggle("show");pb()},d);$("#probs").append(d)});
+const pb=()=>{$("#probAll").textContent=$$(".prob").every(d=>d.classList.contains("show"))?"Ocultar soluciones":"Mostrar soluciones"};
+$("#probAll").onclick=()=>{const all=$$(".prob").every(d=>d.classList.contains("show"));$$(".prob").forEach((d,i)=>setTimeout(()=>{d.classList.toggle("show",!all);pb()},all||calm?0:i*180))};
+
+/* ---------- topología reutilizable ---------- */
+function Topo(box,onpick){
+  const s=svg(box,1500,620), N={}, E={}, gE={}, extra=[];
+  const site=(k,t,y)=>{el("rect",{class:"grp",x:930,y:y-70,width:560,height:140,rx:8},s);el("text",{class:"gl",x:1130,y:y-38},s,t);
+    N["r-"+k]=[1010,y+10,112,46,"R-"+k.toUpperCase(),"rt"];N["sw-"+k]=[1185,y+10,112,42,"SW-"+k.toUpperCase(),""];
+    [["adm","ADMIN"],["ops","OPERACIONES"],["inv","INVITADOS"]].forEach((v,i)=>N[`pc-${k}-${v[0]}`]=[1385,y-42+i*42,170,34,v[1],"pc"])};
+  const hq=el("rect",{class:"grp",x:4,y:4,width:436,height:612,rx:8},s);el("text",{class:"gl",x:22,y:34},s,"Lima, sede central");
+  [["cd","Callao",80],["cus","Cusco",233],["aqp","Arequipa",386],["jul","Juliaca",540]].forEach(a=>site(...a));
+  Object.assign(N,{inet:[640,40,150,44,"Internet","isp"],"isp-a":[640,190,150,62,"ISP-A","isp"],"isp-b":[640,460,150,62,"ISP-B","isp"],
+   "r-hq1":[366,190,112,50,"R-HQ1","rt"],"r-hq2":[366,460,112,50,"R-HQ2","rt"],"sw-hq":[228,325,104,44,"SW-HQ",""]});
+  [["pc-hq-adm","ADMIN"],["pc-hq-ops","OPERACIONES"],["pc-hq-inv","INVITADOS"],["srv-app","app-guías"],["srv-db","Base de datos"],["noc","NOC"]].forEach((v,i)=>N[v[0]]=[92,90+i*94,150,42,v[1],"pc"]);
+  const L=[["r-hq1","isp-a"],["r-hq2","isp-b"],["isp-a","r-cd"],["isp-a","r-cus"],["isp-a","r-aqp"],["isp-a","r-jul"],["isp-b","r-aqp"],["isp-b","r-jul"],["isp-a","isp-b"],["inet","isp-a"],["r-hq1","sw-hq"],["r-hq2","sw-hq"],["r-hq1","r-hq2"]];
+  ["pc-hq-adm","pc-hq-ops","pc-hq-inv","srv-app","srv-db","noc"].forEach(n=>L.push([n,"sw-hq"]));
+  ["cd","cus","aqp","jul"].forEach(k=>{L.push(["r-"+k,"sw-"+k]);["adm","ops","inv"].forEach(v=>L.push(["sw-"+k,`pc-${k}-${v}`]))});
+  const isX=n=>["r-hq2","isp-b","noc"].includes(n);
+  const line=(a,b,c)=>el("line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:c},s);
+  L.slice(0,8).forEach(([a,b])=>extra.push(line(a,b,"tube")));
+  L.forEach(([a,b])=>{const l=line(a,b,"e");E[a+"|"+b]=E[b+"|"+a]=l;if(isX(a)||isX(b))extra.push(l)});
+  [["T1","isp-a","r-cd"],["T6","isp-a","r-cus"],["T2","isp-a","r-aqp"],["T4","isp-a","r-jul"],["T3","isp-b","r-aqp"],["T5","isp-b","r-jul"]].forEach(([t,a,b])=>{const f=t==="T4"?.8:.63,x=N[a][0]+(N[b][0]-N[a][0])*f,y=N[a][1]+(N[b][1]-N[a][1])*f;
+    const g=el("g",{class:"tl"},s);el("rect",{x:x-17,y:y-13,width:34,height:26,rx:4,fill:"#fff",stroke:"#6aabf1"},g);el("text",{x,y:y+6,class:"tl"},g,t);extra.push(g)});
+  const dots=el("g",{},s);
+  for(const k in N){const [x,y,w,h,t,c]=N[k],g=el("g",{class:"nd "+c},s);el("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:5},g);el("text",{x,y,style:c==="pc"?"font-size:17px":""},g,t);gE[k]=g;
+    if(isX(k))extra.push(g);
+    if(onpick)press(()=>{Object.values(gE).forEach(q=>q.classList.remove("pick"));g.classList.add("pick");onpick(k)},g),g.setAttribute("aria-label",t);else g.style.cursor="default"}
+  const mark=el("g",{style:"display:none"},s);el("circle",{r:21,fill:"#dc3c3d",stroke:"#fff","stroke-width":3},mark);el("path",{d:"M-8-8L8 8M8-8L-8 8",stroke:"#fff","stroke-width":5,"stroke-linecap":"round"},mark);
+  let raf=0,P=[],path=null,fail=null,color="#257de0",last=0,acc=0;
+  const lens=p=>p.slice(1).map((n,i)=>Math.hypot(N[n][0]-N[p[i]][0],N[n][1]-N[p[i]][1]));
+  function tick(t){const dt=Math.min(50,t-last);last=t;acc+=dt;
+    if(path&&acc>130){acc=0;P.push({p:path,l:lens(path),d:0,c:el("circle",{r:7.5,fill:color,stroke:"#fff","stroke-width":2},dots)})}
+    P=P.filter(o=>{o.d+=dt*.62;let d=o.d,i=0;while(i<o.l.length&&d>o.l[i]){d-=o.l[i];i++}
+      if(i>=o.l.length){o.c.remove();return false}
+      const a=N[o.p[i]],b=N[o.p[i+1]],f=d/o.l[i];
+      if(fail&&((fail[0]===o.p[i]&&fail[1]===o.p[i+1])||(fail[1]===o.p[i]&&fail[0]===o.p[i+1]))&&f>.45){o.c.remove();return false}
+      o.c.setAttribute("cx",a[0]+(b[0]-a[0])*f);o.c.setAttribute("cy",a[1]+(b[1]-a[1])*f);return true});
+    raf=requestAnimationFrame(tick)}
+  return{mode(m){extra.forEach(x=>x.classList.toggle("off",m==="base"));if(onpick&&m==="base")for(const k in gE)if(isX(k))gE[k].classList.remove("pick");color=m==="base"?"#f47230":"#257de0"},
+    pick(k){gE[k].dispatchEvent(new MouseEvent("click"))},
+    flow(p){path=p;Object.values(E).forEach(l=>l.style.stroke="");p&&p.slice(1).forEach((n,i)=>{const l=E[p[i]+"|"+n];if(l)l.style.stroke="#12243a"})},
+    fail(f){fail=f;mark.style.display=f?"":"none";if(f)mark.setAttribute("transform",`translate(${(N[f[0]][0]+N[f[1]][0])/2} ${(N[f[0]][1]+N[f[1]][1])/2})`)},
+    start(){if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(tick)}},
+    stop(){cancelAnimationFrame(raf);raf=0;P.forEach(o=>o.c.remove());P=[]}}
+}
+const INFO={inet:["Internet","Servidor web simulado en 192.0.2.18, detrás de ISP-A. Sirve para probar NAT y la salida a Internet."],
+"isp-a":["ISP-A","Sistema autónomo 64501. Proveedor preferido; por él pasan los túneles principales T1, T2, T4 y T6."],
+"isp-b":["ISP-B","Sistema autónomo 64502. Lleva los túneles de respaldo T3 y T5, con costo OSPF 100."],
+"r-hq1":["R-HQ1","Router principal de Lima. En la solución: VRRP con prioridad 150, BGP con ISP-A, extremo de cuatro túneles y firewall."],
+"r-hq2":["R-HQ2","Router de respaldo de Lima. VRRP con prioridad 100, BGP con ISP-B y extremo de los túneles T3 y T5."],
+"sw-hq":["SW-HQ","Switch de Lima (Linux bridge). En la solución separa las VLAN 10, 20, 30, 50 y 99 con 802.1Q."],
+"srv-app":["app-guías","Sistema de guías: registra, consulta y actualiza encomiendas. En la solución: VLAN 50, 10.10.5.10:8080."],
+"srv-db":["Base de datos","PostgreSQL. En la solución: 10.10.5.20, con un usuario para la aplicación y otro de solo lectura."],
+noc:["NOC","Centro de monitoreo en la VLAN 99, 10.10.9.20. Aloja Prometheus, Alertmanager, Grafana, blackbox y la API netops."]};
+let t1mode="base";
+const t1=Topo($("#topo1"),k=>{let i=INFO[k];if(!i){const [a,b,c]=k.split("-"),S=SEDE[b];
+  if(a==="r")i=[`R-${b.toUpperCase()}, ${S.n}`,t1mode==="base"?`Router único de la sede, con un solo enlace por ISP-A y túnel GRE sin cifrar.`:`Gateway de las VLAN, firewall y extremo de los túneles. ${S.area}. Conexión: ${S.w}.`];
+  else if(a==="sw")i=[`SW-${b.toUpperCase()}, ${S.n}`,t1mode==="base"?"Switch sin VLAN: todos los equipos comparten la misma red.":"Switch con 802.1Q: separa ADMIN, OPERACIONES e INVITADOS."];
+  else{const v={adm:["ADMIN",1,"sistema de guías, base de datos en solo lectura e Internet"],ops:["OPERACIONES",2,"solo el sistema de guías"],inv:["INVITADOS",3,"solo Internet"]}[c];
+   i=[`${v[0]}, ${S.n}`,t1mode==="base"?"Está en la red plana de la sede: alcanza todos los servicios internos.":`VLAN ${v[1]}0, red 10.10.${S.base+v[1]}.0/24. Acceso permitido: ${v[2]}.`]}}
+  $("#topoInfo").innerHTML=`<strong>${i[0]}</strong><span>${i[1]}</span>`});
+seg("#topoSeg",v=>{t1mode=v;t1.mode(v);t1.flow(["pc-aqp-ops","sw-aqp","r-aqp","isp-a","r-hq1","sw-hq","srv-app"]);
+  $("#topoInfo").innerHTML=v==="base"?"<strong>Línea base</strong><span>Un router en Lima, un proveedor y redes planas. Haz clic en cualquier equipo para ver qué hace.</span>":"<strong>Solución</strong><span>Se suman R-HQ2, ISP-B y el NOC. La banda celeste marca los túneles cifrados T1 a T6.</span>"},"base");
+enter.topologia=()=>t1.start();leave.topologia=()=>t1.stop();
+
+/* ---------- simulador de fallas ---------- */
+const t2=Topo($("#topo2"));t2.mode("sol");
+const AQ=["pc-aqp-ops","sw-aqp","r-aqp","isp-a","r-hq1","sw-hq","srv-app"], AB=["pc-aqp-ops","sw-aqp","r-aqp","isp-b","r-hq2","sw-hq","srv-app"];
+const SC=[
+ {b:"Se cae R-HQ1 en la LAN",p:["pc-hq-adm","sw-hq","r-hq1","isp-a","inet"],f:["sw-hq","r-hq1"],q:["pc-hq-adm","sw-hq","r-hq2","r-hq1","isp-a","inet"],o:1.5,t:"VRRP pasó la dirección .1 a R-HQ2. Los equipos no cambiaron nada."},
+ {b:"Arequipa pierde ISP-A",p:AQ,f:["isp-a","r-aqp"],q:AB,o:.7,t:"BFD avisó a OSPF y el tráfico pasó del túnel T2 al T3, por ISP-B."},
+ {b:"Lima pierde ISP-A",p:["pc-hq-adm","sw-hq","r-hq1","isp-a","inet"],f:["r-hq1","isp-a"],q:["pc-hq-adm","sw-hq","r-hq1","r-hq2","isp-b","isp-a","inet"],o:1.01,t:"BGP cambió la salida a ISP-B para las conexiones nuevas."},
+ {b:"Cusco pierde su único enlace",p:["pc-cus-ops","sw-cus","r-cus","isp-a","r-hq1","sw-hq","srv-app"],f:["isp-a","r-cus"],q:null,o:16.1,x:4,t:"Sin enlace alterno, Cusco queda aislado. A los 16,1 s terminó la prueba y aún no volvía."}];
+let simR=0,simT=[];
+function simStop(){cancelAnimationFrame(simR);simT.forEach(clearTimeout);simT=[]}
+function sim(i){simStop();const c=SC[i];$$("#simBtns .btn").forEach((b,j)=>b.style.background=j===i?"var(--sol-soft)":"");
+  t2.fail(null);t2.flow(c.p);$("#simClock").textContent="0,0 s";$("#simClock").style.color="";$("#simTxt").textContent="Servicio normal por el camino principal.";
+  simT.push(setTimeout(()=>{t2.fail(c.f);$("#simClock").style.color="#dc3c3d";$("#simTxt").textContent="Falla. Los paquetes se pierden"+(c.x?` (reloj acelerado ${c.x} veces).`:" (reloj en tiempo real).");const t0=performance.now();
+    const f=t=>{const v=Math.max(0,(t-t0)/1000*(c.x||1));if(v>=c.o){$("#simClock").textContent=(c.q?"":"≥ ")+es(c.o)+" s";if(c.q){t2.flow(c.q);$("#simClock").style.color="var(--sol-ink)"}$("#simTxt").textContent=c.t;return}
+      $("#simClock").textContent=es(v)+" s";simR=requestAnimationFrame(f)};simR=requestAnimationFrame(f)},calm?600:2600))}
+SC.forEach((c,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=c.b;b.onclick=()=>sim(i);$("#simBtns").append(b)});
+enter.p2sim=()=>{simStop();t2.fail(null);t2.flow(AQ);$$("#simBtns .btn").forEach(b=>b.style.background="");$("#simClock").textContent="0,0 s";$("#simClock").style.color="";$("#simTxt").textContent="Arequipa consulta el sistema de guías en Lima. Elige una falla.";t2.start()};
+leave.p2sim=()=>{simStop();t2.stop()};
+
+/* ---------- direccionamiento ---------- */
+const VL=[[10,"ADMIN",1],[20,"OPERACIONES",2],[30,"INVITADOS",3],[50,"SERVIDORES",5],[99,"GESTIÓN",9]];let aS="aqp",aV=1;
+function addr(){const S=SEDE[aS];if(VL[aV][0]===50&&aS!=="hq")aV=0;const V=VL[aV],o=S.base+V[2],v6=(+S.ss?S.ss.replace(/^0/,""):"")+V[0];
+  $$("#pSede button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===aS));$$("#pVlan button").forEach((b,i)=>{b.setAttribute("aria-pressed",i===aV);b.disabled=VL[i][0]===50&&aS!=="hq"});
+  const bits=[10,10,o,0].map(n=>n.toString(2).padStart(8,"0")).join("").split("").map((b,i)=>`<i class="${i<16?"":i<20?"a":i<24?"b":"h"}${i%8===7&&i<31?" oct":""}">${b}</i>`).join("");
+  $("#addrOut").innerHTML=`<p class="addr"><span class="g">10.10.</span>${o}<span class="g">.0/24</span></p><div class="bits">${bits}</div>
+  <div class="key"><span style="--c:#e5eaf0">Empresa, /16</span><span style="--c:var(--sol-soft)">Sede, 4 bits</span><span style="--c:var(--base-soft)">VLAN, 4 bits</span><span style="--c:#fff">Equipos</span></div>
+  <p class="small" style="margin-top:12px">${S.base} de ${S.n} más ${V[2]} de ${V[1]} da ${o}. El gateway es 10.10.${o}.1${aS==="hq"?", una IP virtual VRRP":""}.</p>
+  <p class="addr" style="font-size:54px;margin-top:40px"><span class="g">fd00:acd:0:</span><span class="a">${S.ss.replace(/^0/,"")}</span><span class="b">${V[0]}</span><span class="g">::/64</span></p>
+  <p class="small" style="margin-top:12px">En IPv6 se lee directo: sede <b class="sol">${S.ss}</b>, VLAN <b class="base">${V[0]}</b>. ${V[0]===10&&aS==="hq"?"Los equipos la reciben por DHCPv6.":V[0]===20||V[0]===30?"Los equipos la configuran solos con SLAAC.":""}</p>
+  <p class="small" style="margin-top:24px">${S.area}. Resumen: <span class="mono">${S.sum}</span> y <span class="mono">${S.v6s}</span></p>`}
+for(const k in SEDE){const b=document.createElement("button");b.dataset.k=k;b.textContent=SEDE[k].n;b.onclick=()=>{aS=k;addr()};$("#pSede").append(b)}
+VL.forEach((v,i)=>{const b=document.createElement("button");b.textContent=`${v[0]} ${v[1]}`;b.onclick=()=>{aV=i;addr()};$("#pVlan").append(b)});addr();
+
+/* ---------- OSPF y BGP ---------- */
+function box(s,x,y,w,h,t,sub,o={}){const g=el("g",{},s);el("rect",{x,y,width:w,height:h,rx:6,fill:o.f||"#fff",stroke:o.s||"#12243a","stroke-width":2},g);el("text",{x:x+w/2,y:y+h/2+(sub?-5:7),"text-anchor":"middle",style:`font:600 ${o.z||22}px var(--disp);fill:${o.c||"#12243a"}`},g,t);if(sub)el("text",{x:x+w/2,y:y+h/2+21,"text-anchor":"middle",style:`font-size:17px;fill:${o.c||"#4d5f73"}`},g,sub);return g}
+seg("#rutSeg",v=>{const s=svg($("#areas"),870,520);
+  const A=[["Área 10","Arequipa",20,["33","34","35","41"],"10.10.32.0/19"],["Área 20","Juliaca y Cusco",225,["65","66","67","73","81","82","83","89"],"10.10.64.0/19"]];
+  A.forEach(([a,b,y,r,sum])=>{const h=a==="Área 10"?170:270;el("rect",{x:0,y,width:300,height:h,rx:8,fill:"#f1f5f9"},s);el("text",{x:18,y:y+32,style:"font:600 22px var(--disp)"},s,a);el("text",{x:18,y:y+58,style:"font-size:18px;fill:#4d5f73"},s,b);
+    r.forEach((n,i)=>{const cx=18+(i%2)*138,cy=y+76+(i>>1)*44;el("rect",{x:cx,y:cy,width:128,height:34,rx:4,fill:"#fff",stroke:"#c4ced9"},s);el("text",{x:cx+64,y:cy+23,"text-anchor":"middle",style:"font:16px var(--mono)"},s,`10.10.${n}.0`)});
+    const my=y+h/2;if(v==="si")el("path",{d:`M300 ${my}L375 ${my}`,stroke:"#257de0","stroke-width":5},s);else r.forEach((n,i)=>el("path",{d:`M300 ${my+(i-r.length/2+.5)*11}L375 ${my+(i-r.length/2+.5)*11}`,stroke:"#7c8da0","stroke-width":2},s))});
+  box(s,375,60,120,390,"R-HQ1","R-HQ2",{f:"#12243a",c:"#fff"});el("path",{d:"M495 255L560 255",stroke:"#12243a","stroke-width":4},s);
+  el("rect",{x:560,y:20,width:300,height:475,rx:8,fill:"#f1f5f9"},s);el("text",{x:578,y:52,style:"font:600 22px var(--disp)"},s,"Tabla en Callao");
+  const R=v==="si"?["10.10.32.0/19","10.10.64.0/19"]:A.flatMap(a=>a[3].map(n=>`10.10.${n}.0/24`));
+  R.forEach((r,i)=>el("text",{x:578,y:v==="si"?100+i*38:88+i*27,style:`font:${v==="si"?24:19}px var(--mono)`},s,r));
+  el("text",{x:578,y:470,style:"font:600 34px var(--disp)"},s,`${R.length} rutas`)},"no");
+{const s=svg($("#bgp"),540,330);[[120,"#257de0",5],[420,"#7c8da0",3]].forEach(([x,c,w])=>el("path",{d:`M${x} 75L${x} 225`,stroke:c,"stroke-width":w},s));el("path",{d:"M210 45L330 45",stroke:"#7c8da0","stroke-width":3},s);
+ box(s,30,10,180,72,"ISP-A","AS 64501",{f:"#e5eaf0"});box(s,330,10,180,72,"ISP-B","AS 64502",{f:"#e5eaf0"});el("rect",{x:4,y:205,width:532,height:120,rx:8,fill:"#f1f5f9"},s);
+ el("path",{d:"M190 252L350 252",stroke:"#12243a","stroke-width":3},s);box(s,50,225,140,54,"R-HQ1",0,{f:"#12243a",c:"#fff"});box(s,350,225,140,54,"R-HQ2",0,{f:"#12243a",c:"#fff"});
+ el("text",{x:270,y:312,"text-anchor":"middle",style:"font-size:18px"},s,"ANDES CARGO, AS 65100");el("text",{x:270,y:242,"text-anchor":"middle",style:"font-size:17px"},s,"iBGP");
+ el("text",{x:134,y:150,style:"font-size:18px"},s,"eBGP, preferido");el("text",{x:406,y:150,"text-anchor":"end",style:"font-size:18px"},s,"eBGP, respaldo")}
+
+/* ---------- P1 ---------- */
+seg("#p1Seg",v=>{const b=v==="base";
+ $("#p1Term").innerHTML=b?`<span class="d">isp-a# tcpdump -nn -A -s0 -i eth3</span>
+06:45:39.147274 IP 198.51.100.10 > 198.51.100.2: GREv0, length 312: IP 10.10.33.11.42400 > 10.10.1.50.8080: HTTP: POST /guias HTTP/1.1
+Host: 10.10.1.50:8080
+content-type: application/json
+
+{"origen": "AQP", "destino": "LIM", "remitente": <mark>"CONFIDENCIAL-ANDES-014536"</mark>, "destinatario": "cliente", "peso_kg": 3}`
+ :`<span class="d">isp-a# tcpdump -nn -A -s0 -i eth3</span>
+06:52:14.303771 IP 198.51.100.2 > 198.51.100.10: ESP(spi=0xcd5ff352,seq=0x455), length 96
+06:52:14.303905 IP 198.51.100.10 > 198.51.100.2: ESP(spi=0xcd39646f,seq=0x45e), length 96
+06:52:14.401269 IP 198.51.100.10 > 198.51.100.2: ESP(spi=0xcd39646f,seq=0x45f), length 92
+<span class="d">E..p..@.@2...3d .3d..9do...\\.0..@ ......I.n4....\`A........xP....["..'n.lY.yN.Ct.I.G......}n..)......&gt;CJ.G .Z....</span>`;
+ $("#p1Enc").innerHTML=(b?[["IP pública",""],["GRE",""],["IP privada","x"],["TCP","x"],["Datos de la guía","x"]]:[["IP pública",""],["ESP",""],["GRE","c"],["IP privada","c"],["TCP","c"],["Datos de la guía","c"]]).map(x=>`<div class="${x[1]}">${x[0]}</div>`).join("");
+ $("#p1EncT").textContent=b?"En naranja, lo que el proveedor puede leer: direcciones internas y contenido.":"En celeste, lo que viaja cifrado. El proveedor solo ve los dos extremos del túnel.";
+ $("#p1Num").textContent=b?"16":"0";$("#p1NumT").textContent=b?"paquetes GRE en claro capturados. El nombre del remitente se lee completo.":"paquetes en claro. Los 241 paquetes del túnel capturados son ESP."},"base");
+
+/* ---------- trazas de ping ---------- */
+const TR=[
+ {b:"Se cae el gateway de Lima",x:17,m:17,r:[["Línea base",160,41,160,"base","12,0 s"],["Solución, con VRRP",160,40,54,"sol","1,5 s"]],t:"Con VRRP el corte fue de 1,5 s. La línea base no volvió dentro de la prueba, porque no tiene otro router."},
+ {b:"Arequipa pierde ISP-A",x:21,m:21,r:[["Línea base",200,40,145,"base","10,6 s"],["Solución, con BFD",200,40,46,"sol","0,7 s"]],t:"La falla duró 12 s. La línea base esperó a que se reparara; la solución cambió de túnel en 0,7 s."},
+ {b:"Con BFD y sin BFD",x:68,m:68,r:[["Solución sin BFD",650,39,336,"sol","29,8 s"],["Solución con BFD",200,40,46,"sol","0,7 s"]],t:"El túnel de respaldo es el mismo en los dos casos. Lo que cambia es cuánto tarda OSPF en enterarse: por eso BFD es imprescindible."},
+ {b:"Cusco, enlace único",x:21,m:21,r:[["Línea base",200,40,124,"base","8,5 s"],["Solución",200,40,200,"sol","al menos 16,1 s"]],t:"La falla duró 10 s. La solución no volvió antes del final de la prueba: tras la reparación debe renegociar IKE y rehacer la vecindad OSPF."}];
+TR.forEach((t,i)=>{const b=document.createElement("button");b.dataset.v=i;b.textContent=t.b;$("#trSeg").append(b)});
+const trSet=seg("#trSeg",v=>{const T=TR[v],s=svg($("#trace"),1456,390),x0=230,W=1200,X=q=>x0+q*.1035/T.m*W;
+ T.r.forEach((r,i)=>{const y=30+i*165,h=90;el("text",{x:0,y:y+40,style:"font:600 23px var(--disp)"},s,r[0].split(", ")[0].replace(" sin BFD","").replace(" con BFD",""));const sb=r[0].match(/(con|sin) \w+/);if(sb)el("text",{x:0,y:y+68,style:"font-size:20px;fill:#4d5f73"},s,sb[0]);
+  const g=el("rect",{x:X(r[2]-1)+3,y,width:X(r[3])-X(r[2]-1)-3,height:h,fill:"#f1f5f9","data-tip":`${r[0]}: ${r[3]-r[2]+1} de ${r[1]} pings perdidos`},s);
+  let d="";for(let n=1;n<=r[1];n++)if(n<r[2]||n>r[3])d+=`M${X(n).toFixed(1)} ${y}v${h}`;
+  const p=el("path",{d,stroke:r[4]==="base"?"#f47230":"#257de0","stroke-width":T.m>40?1.1:3},s);
+  if(!calm){const id="c"+v+i,c=el("clipPath",{id},s),rc=el("rect",{x:x0,y,width:0,height:h},c);p.setAttribute("clip-path",`url(#${id})`);const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1500));rc.setAttribute("width",k*W+10);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>rc.setAttribute("width",W+10),1700)}
+  const wide=X(r[3])-X(r[2])>230;el("text",{x:wide?(X(r[2])+X(r[3]))/2:X(r[2]),y:wide?y+55:y+h+27,"text-anchor":wide?"middle":"start",style:"font:600 26px var(--disp)"},s,(wide?"":"↑ ")+r[5]+" sin servicio")});
+ const st=T.m>40?10:2;el("path",{d:`M${x0} 350H${x0+W}`,stroke:"#c2c2c2"},s);for(let k=0;k<=T.m;k+=st)el("text",{x:x0+k/T.m*W,y:376,"text-anchor":"middle",style:"font-size:18px;fill:#4d5f73"},s,k+(k===0?" s":""));
+ el("path",{d:`M${X(39.5)} 10V350`,stroke:"#4d5f73","stroke-width":1.5,"stroke-dasharray":"6 4"},s);el("text",{x:X(39.5)-8,y:20,"text-anchor":T.m>40?"end":"end",style:"font-size:18px;fill:#4d5f73"},s,"Falla");
+ $("#trTxt").textContent=T.t;trCur=v},"0");var trCur="0";
+enter.p2med=()=>trSet(trCur||"0");
+
+/* ---------- barras ---------- */
+const bars=(box,rows,max,lw,wpx,tipu)=>{box.innerHTML=`<div class="bars">${rows.map(r=>`<div style="width:${lw}px;font-size:21px;padding:9px 0">${r[0]}</div><div style="display:grid;gap:2px">${r.slice(1).map(b=>`<div class="bl" data-tip="${r[0].replace(/<[^>]*>/g," ")}: ${b[2]||es(b[0])}${tipu}"><div class="bar ${b[1]}" data-w="${b[0]/max*wpx}"></div>${b[2]||es(b[0])}</div>`).join("")}</div>`).join("")}</div>`};
+const grow=q=>()=>{const b=$$(q+" .bar");b.forEach(x=>x.style.width=0);b[0]&&b[0].offsetWidth;b.forEach(x=>x.style.width=x.dataset.w+"px")};
+
+/* ---------- P3 ---------- */
+const F=[["Enlace de Cusco caído","SedeCaida",24.4,21.4,"El gateway de la sede deja de responder al sondeo ICMP."],["Túnel T4 bloqueado","TunelIPsecCaido",20.4,36.6,"La métrica propia del túnel IPsec pasa a cero."],["Sesión BGP con ISP-A caída","BGPCaido",20.4,11.4,"El vecino BGP deja de estar establecido."],["Sistema de guías sin respuesta","AppGuiasNoDisponible",20.4,6.2,"El sondeo HTTP a la aplicación falla."],["Latencia de 200 ms en Arequipa","LatenciaAlta",25.5,12.4,"La respuesta del gateway supera 150 ms durante 15 s."]];
+$("#mttd").innerHTML=F.map((f,i)=>`<button class="ep mt" data-i="${i}" style="grid-template-columns:320px 1fr;align-items:center;padding:13px 10px;font-size:21px"><span>${f[0]}</span><span class="bl"><span class="bar bs" data-w="${f[2]/30*300}"></span>${es(f[2])}</span></button>`).join("");
+let pipeN={},pTok=[];
+{const s=svg($("#pipe"),660,470);const ln=(k,d)=>pipeN[k]=el("path",{d,stroke:"#7c8da0","stroke-width":3,fill:"none"},s);
+ ln("a","M140 100V210");ln("b","M480 100V165Q480 185 460 185H250V210");ln("c","M290 250H430");ln("d","M170 290V370");ln("e","M540 290V370");
+ box(s,20,20,250,82,"Routers","FRR, interfaces e IPsec");box(s,370,20,270,82,"Sondeos blackbox","ICMP, HTTP y TCP");
+ pipeN.P=box(s,20,205,290,88,"Prometheus","consulta cada 5 s",{f:"#12243a",c:"#fff"});pipeN.A=box(s,430,205,210,88,"Alertmanager","agrupa y envía",{f:"#12243a",c:"#fff"});
+ box(s,20,370,290,82,"Grafana","panel del NOC");box(s,400,370,240,82,"API netops","registra hora de alerta")}
+function pickF(i){const f=F[i];$$(".mt").forEach((b,j)=>b.style.background=j===i?"var(--sol-soft)":"");$("#mttdInfo").innerHTML=`<strong>${f[1]}</strong><p style="margin-top:4px">${f[4]} Alerta a los ${es(f[2])} s; se cierra ${es(f[3])} s después de reparar.</p>`;
+ pTok.forEach(clearTimeout);["a","b","c","d","e"].forEach(k=>{pipeN[k].style.stroke="";pipeN[k].style.strokeWidth=""});
+ const src=(i===1||i===2)?"a":"b";[[src,0],["d",450],["c",450],["e",900]].forEach(([k,t])=>pTok.push(setTimeout(()=>{pipeN[k].style.stroke="#257de0";pipeN[k].style.strokeWidth=7},calm?0:t)))}
+$$(".mt").forEach((b,i)=>b.onclick=()=>pickF(i));
+enter.p3=()=>{grow("#mttd")();pickF(0)};
+
+/* ---------- P4 ---------- */
+const M=[["Sistema de guías, IPv4",1,1,0],["Sistema de guías, IPv6",1,1,0],["Base de datos",1,0,0],["Internet",1,0,1],["SSH al router",0,0,0],["Equipos de otra sede",0,0,0],["Equipos ADMIN de su sede",null,0,0]];
+const PORTS=["10.10.1.50:8080","10.10.1.51:5432",...["1","3","4","5","6"].flatMap(r=>["22","9100","9342"].map(p=>`10.255.255.${r}:${p}`))];
+$("#ports").innerHTML=PORTS.map(p=>`<span>${p}</span>`).join("");
+seg("#p4Seg",v=>{const b=v==="base";$("#mx").innerHTML=`<thead><tr><th>Intento de acceso</th><th>ADMIN</th><th>OPERACIONES</th><th>INVITADOS</th></tr></thead><tbody>`+M.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(a=>a===null?`<td><div class="cell" style="color:#4d5f73">No aplica</div></td>`:b&&!a?`<td><div class="cell bad">✕ Pasa sin permiso</div></td>`:a?`<td><div class="cell ok">✓ Permitido</div></td>`:`<td><div class="cell">✓ Bloqueado</div></td>`).join("")}</tr>`).join("")+"</tbody>";
+ $("#p4Pct").textContent=b?"35":"100";$("#p4Ports").textContent=b?"17 servicios visibles con Nmap desde INVITADOS":"0 servicios visibles con Nmap desde INVITADOS";$("#ports").classList.toggle("off",!b)},"base");
+
+/* ---------- código ---------- */
+const CODE=[["Inventario",`TUNNELS = [
+  (1, "r-hq1", "r-cd",  "isp-a", 10),
+  (2, "r-hq1", "r-aqp", "isp-a", 10),
+  (3, "r-hq2", "r-aqp", "isp-b", 100),
+  (4, "r-hq1", "r-jul", "isp-a", 10),
+  (5, "r-hq2", "r-jul", "isp-b", 100),
+  (6, "r-hq1", "r-cus", "isp-a", 10)]`,"scripts/generate.py. Seis líneas definen los seis túneles; de aquí salen las configuraciones de GRE, OSPF e IPsec."],
+["IPsec",`children {
+  gre {
+    mode = transport
+    local_ts = dynamic[gre]
+    remote_ts = dynamic[gre]
+    esp_proposals = aes256gcm16-ecp384
+    rekey_time = 1h
+    start_action = trap
+    dpd_action = trap
+  }
+}`,"configs/andes/r-aqp/swanctl.conf. Con trap, el primer paquete dispara la negociación y nada sale en claro."],
+["VRRP",`vrrp_instance VLAN10 {
+  interface eth2.10
+  virtual_router_id 10
+  priority 150
+  advert_int 0.5
+  unicast_src_ip 10.10.1.2
+  unicast_peer { 10.10.1.3 }
+  virtual_ipaddress {
+    10.10.1.1/24 dev eth2.10
+  }
+}`,"configs/andes/r-hq1/keepalived.conf. Hay una instancia por VLAN; R-HQ2 usa prioridad 100."],
+["BFD",`bfd
+ profile rapido
+  detect-multiplier 3
+  receive-interval 300
+  transmit-interval 300
+
+interface gre2
+ description T2 hacia r-aqp via ISP-A
+ ip ospf area 10
+ ip ospf cost 10
+ ip ospf bfd profile rapido`,"configs/andes/r-hq1/frr.conf. Tres avisos perdidos de 300 ms bastan para declarar caído el túnel."],
+["Firewall",`chain forward {
+  type filter hook forward priority filter; policy drop;
+  # OPERACIONES: solo app-guias
+  ip saddr @ops4 ip daddr @app4 tcp dport 8080 accept
+  # INVITADOS: solo Internet
+  ip saddr @inv4 ip daddr != @priv4 accept
+}`,"configs/andes/r-aqp/nftables.nft. Lo que no está permitido se descarta."]];
+CODE.forEach((c,i)=>{const b=document.createElement("button");b.dataset.v=i;b.textContent=c[0];$("#codSeg").append(b)});
+seg("#codSeg",v=>{$("#codTerm").textContent=CODE[v][1];$("#codTxt").textContent=CODE[v][2]},"0");
+{const s=svg($("#iac"),560,590);const a=(x,y,X,Y)=>el("path",{d:`M${x} ${y}L${X} ${Y}`,stroke:"#7c8da0","stroke-width":3},s);
+ a(280,90,280,140);[95,280,465].forEach(x=>{a(280,140,x,140);a(x,140,x,185);a(x,265,x,310)});a(95,310,465,310);a(280,310,280,350);a(280,440,280,490);
+ box(s,110,10,340,82,"generate.py","inventario único",{f:"#257de0",s:"#257de0",c:"#fff",z:26});box(s,5,180,180,88,"Topología","38 nodos");box(s,195,180,170,88,"Configuración","por equipo",{z:21});box(s,375,180,180,88,"Monitoreo","objetivos y panel");
+ box(s,110,350,340,90,"Containerlab","despliega con un comando",{f:"#12243a",c:"#fff",z:26});box(s,20,490,520,90,"Contenedores Docker","FRR, strongSwan, keepalived y nftables reales",{z:26})}
+
+/* ---------- API ---------- */
+$("#eps").innerHTML=[["GET","/status","Salud de cada sede"],["GET","/tunnels","Estado de los túneles IPsec"],["GET","/routers/{r}/ospf","Vecinos y rutas"],["GET","/routers/{r}/bgp","Sesiones con los proveedores"],["POST","/routers/{r}/drain","Vaciar un túnel antes de intervenir"],["POST","/routers/{r}/undrain","Volver al costo original"],["POST","/backup","Guardar la configuración de todos"]].map(e=>`<div class="ep"><b>${e[0]}</b><code>${e[1]}</code><em>${e[2]}</em></div>`).join("");
+let dOn=null;
+{const s=svg($("#drainFig"),900,350);const P={a:"M150 175C260 175 260 75 400 75H500C640 75 640 175 750 175",b:"M150 175C260 175 260 275 400 275H500C640 275 640 175 750 175"};
+ const pa=el("path",{d:P.a,fill:"none"},s),pb2=el("path",{d:P.b,fill:"none"},s);const dg=el("g",{},s);
+ box(s,20,140,150,70,"R-AQP","Arequipa",{f:"#12243a",c:"#fff"});box(s,730,140,150,70,"Lima","sistema de guías",{f:"#12243a",c:"#fff"});
+ el("text",{x:450,y:40,"text-anchor":"middle",style:"font:600 23px var(--disp)"},s,"T2, por ISP-A");const ca=el("text",{x:450,y:112,"text-anchor":"middle",style:"font-size:21px"},s);
+ el("text",{x:450,y:248,"text-anchor":"middle",style:"font:600 23px var(--disp)"},s,"T3, por ISP-B");el("text",{x:450,y:312,"text-anchor":"middle",style:"font-size:21px"},s,"costo 100");
+ let raf=0,D=[],last=0,acc=0,cur=pa;
+ const tick=t=>{const dt=Math.min(50,t-last);last=t;acc+=dt;if(acc>150){acc=0;D.push({p:cur,L:cur.getTotalLength(),d:0,c:el("circle",{r:8,fill:"#257de0",stroke:"#fff","stroke-width":2},dg)})}
+  D=D.filter(o=>{o.d+=dt*.36;if(o.d>=o.L){o.c.remove();return false}const q=o.p.getPointAtLength(o.d);o.c.setAttribute("cx",q.x);o.c.setAttribute("cy",q.y);return true});raf=requestAnimationFrame(tick)};
+ dOn=(v,first)=>{cur=v?pb2:pa;ca.textContent=v?"costo 1000":"costo 10";[[pa,!v],[pb2,v]].forEach(([p,on])=>{p.setAttribute("stroke",on?"#257de0":"#c4ced9");p.setAttribute("stroke-width",on?6:4)});
+  $("#drainTerm").textContent=first?"Tráfico normal por T2. Pulsa Drenar T2.":v?`POST /routers/r-aqp/drain?tunel=gre2\n10.10.5.0/24 via "ospf", metric 110\n* 10.255.0.4, via gre3`:`POST /routers/r-aqp/undrain?tunel=gre2\nEl tráfico vuelve a T2 en 0,4 s.`};
+ enter.api=()=>{dOn(false,true);if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(tick)}};leave.api=()=>{cancelAnimationFrame(raf);raf=0;D.forEach(o=>o.c.remove());D=[]};dOn(false,true)}
+$("#drain").onclick=()=>dOn(true);$("#undrain").onclick=()=>dOn(false);
+
+/* ---------- resultados ---------- */
+bars($("#resBars"),[["Cae el gateway de Lima",[12,"bb"],[1.5,"bs"]],["Arequipa pierde ISP-A",[10.6,"bb"],[.7,"bs"]],["Internet en Lima sin ISP-A, conexiones nuevas",[15.1,"bb"],[1.01,"bs"]],["Arequipa al sistema de guías, con Lima sin ISP-A",[13.6,"bb"],[.9,"bs"]]],16,330,480," s");
+$("#resTab").innerHTML=`<thead><tr><th>Indicador</th><th class="num">Línea base</th><th class="num">Solución</th></tr></thead><tbody>`+[["Datos legibles en el ISP","Sí","No"],["Extremos de túnel IPsec","0","12"],["Fallas detectadas","0 de 5","5 de 5"],["Accesos según política","35 %","100 %"],["Servicios vistos por invitados","17","0"],["Pruebas aprobadas","1 de 13","10 de 13"]].map(r=>`<tr style="height:68px"><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num"><b>${r[2]}</b></td></tr>`).join("")+"</tbody>";
+$("#resAll").innerHTML=`<thead><tr><th>Prueba</th><th>Qué se comprobó</th><th>Línea base</th><th>Solución</th><th>Dato de la solución</th></tr></thead><tbody>`+[
+["PR-01","Confidencialidad en el ISP","No cumple","Cumple","0 paquetes en claro"],["PR-02","Estado de los túneles IPsec","No cumple","Cumple","12 extremos activos; T2 vuelve en 2,4 s"],["PR-03","Rendimiento TCP","Medido","Medido","807,9 Mbps (base: 1073,9)"],["PR-04","Falla del gateway de Lima","No cumple","Cumple","1,5 s"],["PR-05","Falla de ISP-A en Arequipa","No cumple","Cumple","0,7 s con BFD; 29,8 s sin BFD"],["PR-06","Falla de ISP-A en Lima","No cumple","Cumple","1,0 s en conexiones nuevas"],["PR-07","Falla del enlace único de Cusco","Contraste","Contraste","al menos 16,1 s (base: 8,5)"],["PR-08","Detección de fallas","No cumple","Cumple","5 de 5; media de 22,2 s"],["PR-09","Matriz de accesos","No cumple","Cumple","100 de 100 casos"],["PR-10","Nmap desde INVITADOS","No cumple","Cumple","0 servicios visibles"],["PR-11","Conectividad IPv4 e IPv6","Cumple","Cumple","30 de 30 en cada versión"],["PR-12","Calidad con WAN degradada","Medido","Medido","jitter 16,0 ms (base: 18,6)"],["PR-13","Drenado de túnel por API","No aplica","Cumple","0 pings perdidos de 140"]
+].map(r=>`<tr>${r.map((c,i)=>`<td>${i===3||i===2?(c==="Cumple"?"✓ ":c==="No cumple"?"✕ ":"")+c:c}</td>`).join("")}</tr>`).join("")+"</tbody>";
+seg("#resSeg",v=>{$("#resG").hidden=v!=="g";$("#resT").hidden=v!=="t";if(v==="g")grow("#resBars")()},"g");
+enter.resultados=grow("#resBars");
+bars($("#thr"),[["Línea base",[1073.9,"bb"]],["Solución",[807.9,"bs"]]],1100,130,440," Mbps");
+bars($("#cus"),[["Línea base",[8.5,"bb"]],["Solución",[16.1,"bs","≥ 16,1"]]],17,130,440," s");
+enter.costos=()=>{grow("#thr")();grow("#cus")()};
+
+/* ---------- ampliación: EtherChannel, QoS y SD-WAN ---------- */
+/* paquetes animados: cada emisor tiene ruta p, velocidad v (px/ms), intervalo e (ms), color c y punto de pérdida x (0 a 1) */
+function Pk(g,emit){let raf=0,D=[],last=0;const acc=new Map();
+ const step=dt=>{
+  emit().forEach((q,i)=>{const a=(acc.get(i)||0)+dt;if(a>q.e){acc.set(i,0);D.push({q,L:q.p.getTotalLength(),d:0,c:el("circle",{r:8,fill:q.cs?q.cs[(q.n=(q.n||0)+1)%q.cs.length]:q.c||"#257de0",stroke:"#fff","stroke-width":2},g)})}else acc.set(i,a)});
+  D=D.filter(o=>{o.d+=dt*(o.q.v||.36);if(o.d>=o.L*(o.q.x||1)){o.c.remove();return false}const z=o.q.p.getPointAtLength(o.d);o.c.setAttribute("cx",z.x);o.c.setAttribute("cy",z.y);return true})};
+ const f=t=>{step(Math.min(50,t-last));last=t;raf=requestAnimationFrame(f)};
+ return{start(){if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(f)}},warm(){for(let i=0;i<200;i++)step(40)},pause(){cancelAnimationFrame(raf);raf=0},stop(){cancelAnimationFrame(raf);raf=0;D.forEach(o=>o.c.remove());D=[]}}}
+const cross=(s,x,y)=>{const m=el("g",{transform:`translate(${x} ${y})`,style:"display:none"},s);el("circle",{r:19,fill:"#dc3c3d",stroke:"#fff","stroke-width":3},m);el("path",{d:"M-7-7L7 7M7-7L-7 7",stroke:"#fff","stroke-width":5,"stroke-linecap":"round"},m);return m};
+/* líneas medidas, con cursor que lee ambas series */
+function lines(boxq,w,h,o){const s=svg($(boxq),w,h),x0=62,y1=h-40,X=t=>x0+(t-o.a)/(o.b-o.a)*(w-x0-12),Y=v=>y1-v/o.max*(y1-14);
+ o.yt.forEach(v=>{el("path",{d:`M${x0} ${Y(v)}H${w-12}`,stroke:v?"#e1e0d9":"#c2c2c2"},s);el("text",{x:x0-10,y:Y(v)+6,"text-anchor":"end",style:"font-size:18px;fill:#4d5f73"},s,v)});
+ o.xt.forEach(t=>el("text",{x:X(t),y:h-12,"text-anchor":"middle",style:"font-size:18px;fill:#4d5f73"},s,t+(t===0?" s":"")));
+ if(o.mark){el("path",{d:`M${X(0)} 8V${y1}`,stroke:"#4d5f73","stroke-width":1.5,"stroke-dasharray":"6 4"},s);el("text",{x:X(0)+8,y:20,style:"font-size:18px;fill:#4d5f73"},s,o.mark)}
+ o.s.forEach(q=>{el("path",{d:"M"+q.d.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L"),fill:"none",stroke:q.c,"stroke-width":2.5,"stroke-linejoin":"round"},s);el("text",{x:X(q.l[0]),y:Y(q.l[1]),style:"font:600 21px var(--disp);paint-order:stroke;stroke:#fff;stroke-width:5px"},s,q.n);el("path",{d:`M${X(q.l[0])-26} ${Y(q.l[1])-7}h20`,stroke:q.c,"stroke-width":5},s)});
+ const cr=el("path",{stroke:"#12243a",d:""},s),hit=el("rect",{x:x0,y:0,width:w-x0-12,height:y1,fill:"transparent"},s);
+ hit.addEventListener("pointermove",e=>{const r=hit.getBoundingClientRect(),t=o.a+(e.clientX-r.left)/r.width*(o.b-o.a);cr.setAttribute("d",`M${X(t)} 0V${y1}`);
+  hit.dataset.tip=`A los ${es(t)} s. `+o.s.map(q=>{const p=q.d.reduce((m,z)=>Math.abs(z[0]-t)<Math.abs(m[0]-t)?z:m);return `${q.n}: ${es(p[1])} ms`}).join(". ")});
+ hit.addEventListener("pointerleave",()=>cr.setAttribute("d",""))}
+
+/* EtherChannel */
+{const s=svg($("#ethFig"),960,200),c1="M425 82C480 40 560 40 615 82",c2="M425 118C480 160 560 160 615 118";
+ const wire=[c1,c2].map(d=>el("path",{d,fill:"none",stroke:"#7c8da0","stroke-width":5},s));
+ el("path",{d:"M170 100H290M750 100H790",stroke:"#7c8da0","stroke-width":4},s);
+ const full=[c1,c2].map((d,i)=>el("path",{d:`M170 100H290L425 ${i?118:82}${d.slice(d.indexOf("C"))}L750 100H790`,fill:"none"},s));
+ el("ellipse",{cx:520,cy:100,rx:16,ry:62,fill:"none",stroke:"#257de0","stroke-width":3},s);
+ el("text",{x:520,y:20,"text-anchor":"middle",style:"font:600 20px var(--disp)"},s,"po1");
+ el("text",{x:462,y:34,"text-anchor":"end",style:"font-size:18px"},s,"cable 1");el("text",{x:462,y:178,"text-anchor":"end",style:"font-size:18px"},s,"cable 2");
+ const g=el("g",{},s);
+ box(s,0,65,170,70,"OPERACIONES","Lima",{z:19});box(s,290,65,135,70,"SW-HQ2","nuevo",{f:"#12243a",c:"#fff"});box(s,615,65,135,70,"SW-HQ",0,{f:"#12243a",c:"#fff"});box(s,790,65,168,70,"app-guías","servidor");
+ const X1=cross(s,585,62),X2=cross(s,585,138);let em=[],T=[];const E=(i,x)=>[{p:full[i],e:190,v:.4,x}];
+ const pk=Pk(g,()=>em);
+ const st=(a,b,e,t)=>{[a,b].forEach((k,i)=>{wire[i].setAttribute("stroke",k?"#c4ced9":"#7c8da0");wire[i].setAttribute("stroke-dasharray",k?"8 8":"");[X1,X2][i].style.display=k?"":"none"});em=e;$("#ethTxt").textContent=t};
+ const run=v=>{T.forEach(clearTimeout);T=[];st(0,0,E(1),"Enlace sano: esta conversación usa el cable 2.");const at=(ms,f)=>T.push(setTimeout(f,calm?0:ms));
+  if(v==="corte")at(1800,()=>st(0,1,E(0),"Cable 2 cortado: el tráfico pasa al cable 1. Se recibieron los 80 pings; también al cortar el cable 1."));
+  if(v==="mudo"){at(1800,()=>st(0,1,E(1,.57),"El cable 2 parece conectado, pero no pasa datos. LACP deja de recibir sus avisos…"));at(4800,()=>st(0,1,E(0),"A los 3,0 s LACP retiró el cable 2 y el servicio volvió por el cable 1."))}
+  if(v==="ambos")at(1800,()=>st(1,1,E(1,.57),"Sin ningún cable no hay servicio: volvió al reconectarlos, 5,2 s después. Así falla un enlace único."))};
+ let sel="corte";seg("#ethSeg",v=>{sel=v;run(v)},"corte");
+ enter.ether=()=>{pk.start();run(sel)};leave.ether=()=>{T.forEach(clearTimeout);pk.stop()};
+ const r=svg($("#ethTr"),960,270),rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),x0=250,X=n=>x0+n*.105/12.6*700;
+ [["Un cable cortado",80,[],"0,0 s sin servicio"],["Un cable en silencio",120,rg(21,50),"3,0 s"],["Los dos cortados",100,[...rg(21,72),94,95],"5,2 s"]].forEach(([n,N,m,l],i)=>{const y=26+i*72;
+  el("text",{x:0,y:y+33,style:"font:600 21px var(--disp)"},r,n);
+  if(m.length){el("rect",{x:X(21)-2,y,width:X(m.filter(k=>k<90).pop())-X(21)+4,height:52,fill:"#f1f5f9","data-tip":`${n}: ${m.length} de ${N} pings perdidos`},r);el("text",{x:(X(21)+X(m.filter(k=>k<90).pop()))/2,y:y+33,"text-anchor":"middle",style:"font:600 21px var(--disp)"},r,l)}
+  else el("text",{x:X(N)+14,y:y+33,style:"font:600 21px var(--disp)"},r,l);
+  let d="";for(let k=1;k<=N;k++)if(!m.includes(k))d+=`M${X(k).toFixed(1)} ${y}v52`;el("path",{d,stroke:"#257de0","stroke-width":2.6},r)});
+ el("path",{d:`M${X(20.5)} 6V238`,stroke:"#4d5f73","stroke-width":1.5,"stroke-dasharray":"6 4"},r);el("text",{x:X(20.5)-8,y:17,"text-anchor":"end",style:"font-size:18px;fill:#4d5f73"},r,"Falla");
+ for(let k=0;k<=12;k+=2)el("text",{x:x0+k/12.6*700,y:262,"text-anchor":"middle",style:"font-size:18px;fill:#4d5f73"},r,k+(k?"":" s"))}
+
+/* QoS */
+const MD={"qos|QoS off":[[0.0,357.8],[0.36,365.9],[0.72,315.9],[1.04,325.2],[1.37,339.0],[1.7,343.3],[2.05,347.0],[2.39,351.2],[2.75,358.0],[3.11,366.2],[3.47,368.6],[3.84,366.3],[4.21,363.3],[4.57,365.4],[4.93,336.2],[5.27,296.8],[5.57,318.8],[5.89,336.2],[6.22,356.8],[6.58,359.4],[6.94,299.1],[7.24,319.2],[7.56,327.4],[7.89,338.5],[8.22,346.8],[8.57,353.6],[8.93,366.3],[9.29,368.6],[9.66,355.3],[10.02,355.4],[10.37,367.4],[10.74,331.9],[11.07,339.9],[11.41,361.2],[11.77,360.6]],"qos|QoS on":[[0.0,14.0],[0.1,12.6],[0.2,12.4],[0.3,13.6],[0.4,13.8],[0.5,12.3],[0.6,11.9],[0.7,11.9],[0.8,11.6],[0.9,11.7],[1.0,12.0],[1.1,12.6],[1.2,11.5],[1.3,12.0],[1.4,12.3],[1.5,12.1],[1.6,12.3],[1.7,11.6],[1.8,12.2],[1.9,12.0],[2.0,11.9],[2.1,11.6],[2.2,11.6],[2.3,11.5],[2.4,11.7],[2.5,11.4],[2.6,11.5],[2.7,11.4],[2.8,11.6],[2.9,13.6],[3.0,21.4],[3.1,14.4],[3.2,12.3],[3.3,11.8],[3.4,11.8],[3.5,13.6],[3.6,12.6],[3.7,11.8],[3.8,12.7],[3.9,12.0],[4.0,12.2],[4.1,12.1],[4.2,12.4],[4.3,14.7],[4.4,11.7],[4.5,11.5],[4.61,14.0],[4.7,12.0],[4.81,12.6],[4.91,12.0],[5.01,12.6],[5.11,12.2],[5.21,11.8],[5.31,14.2],[5.41,12.9],[5.51,11.8],[5.61,12.0],[5.71,12.0],[5.81,12.5],[5.91,11.8],[6.01,11.9],[6.11,12.1],[6.21,12.8],[6.31,11.8],[6.41,12.7],[6.51,11.8],[6.61,11.9],[6.71,11.7],[6.81,13.3],[6.91,11.9],[7.01,11.8],[7.11,11.5],[7.21,11.8],[7.31,11.6],[7.41,11.8],[7.51,12.2],[7.61,15.5],[7.71,14.4],[7.81,12.3],[7.91,11.8],[8.01,11.8],[8.11,11.4],[8.21,13.0],[8.31,13.4],[8.41,14.9],[8.51,13.3],[8.61,11.4],[8.71,12.0],[8.81,14.2],[8.91,11.6],[9.01,11.9],[9.11,12.4],[9.21,11.5],[9.31,11.9],[9.41,11.8],[9.51,11.4],[9.61,11.8],[9.71,11.8],[9.81,11.8],[9.91,17.1],[10.01,11.7],[10.11,11.8],[10.21,11.6],[10.31,11.6],[10.41,11.4],[10.51,11.7],[10.61,12.0],[10.71,11.7],[10.81,11.5],[10.91,11.8],[11.01,12.2],[11.11,11.6],[11.21,11.4],[11.31,12.0],[11.41,11.7],[11.51,11.8],[11.61,12.0],[11.71,11.6],[11.81,11.7],[11.91,12.0]],"sd|sin_sdwan":[[-3.0,14.9],[-2.8,12.3],[-2.6,11.9],[-2.4,12.9],[-2.2,12.3],[-2.0,13.8],[-1.8,12.4],[-1.6,13.6],[-1.4,12.2],[-1.2,12.0],[-1.0,12.3],[-0.8,12.6],[-0.6,12.9],[-0.4,12.1],[-0.2,12.1],[0.0,460.6],[0.46,473.0],[0.93,457.4],[1.39,465.5],[1.86,457.2],[2.32,483.0],[2.8,476.4],[3.27,461.0],[3.74,446.9],[4.18,454.9],[4.64,460.5],[5.1,483.5],[5.58,465.8],[6.05,479.0],[6.53,457.1],[6.99,456.4],[7.44,485.4],[7.93,486.1],[8.41,444.7],[8.86,452.5],[9.31,476.4],[9.79,457.6],[10.25,469.5],[10.72,439.2],[11.15,456.6],[11.61,476.3],[12.09,473.7],[12.56,463.6],[13.03,441.9],[13.47,469.9],[13.94,453.2],[14.39,920.5],[15.31,488.4],[15.8,454.8],[16.26,471.7],[16.73,490.3],[17.22,458.7],[17.68,490.0],[18.17,483.8],[18.65,456.5],[19.11,1475.7],[20.58,474.4]],"sd|con_sdwan":[[-3.0,14.5],[-2.8,12.7],[-2.6,11.9],[-2.4,11.5],[-2.2,11.7],[-2.0,13.9],[-1.8,11.3],[-1.6,11.6],[-1.4,12.4],[-1.2,12.5],[-1.0,12.6],[-0.8,12.0],[-0.6,12.1],[-0.4,11.6],[-0.2,11.8],[0.0,435.1],[0.44,474.9],[0.91,1452.3],[2.36,463.4],[2.83,900.2],[3.73,309.4],[4.04,11.8],[4.24,11.8],[4.44,11.7],[4.64,11.8],[4.84,12.2],[5.04,12.2],[5.24,12.2],[5.44,11.7],[5.64,11.9],[5.84,12.1],[6.04,14.0],[6.24,12.5],[6.44,12.4],[6.64,11.9],[6.84,12.1],[7.04,12.2],[7.24,12.3],[7.44,12.4],[7.64,11.8],[7.84,12.7],[8.04,12.7],[8.24,13.5],[8.44,11.9],[8.64,12.0],[8.84,14.9],[9.04,12.5],[9.24,11.7],[9.44,12.0],[9.64,11.8],[9.84,12.2],[10.04,12.5],[10.24,12.4],[10.44,14.1],[10.64,13.2],[10.84,12.9],[11.04,12.6],[11.24,12.3],[11.44,13.8],[11.64,12.7],[11.84,12.2],[12.04,12.0],[12.24,11.9],[12.44,12.1],[12.64,11.9],[12.84,12.8],[13.04,11.8],[13.24,12.0],[13.44,12.0],[13.64,11.9],[13.84,12.1],[14.04,12.6],[14.24,11.4],[14.44,11.8],[14.64,11.9],[14.84,12.4],[15.04,12.1],[15.24,11.6],[15.44,12.6],[15.64,11.9],[15.85,12.0],[16.04,13.3],[16.24,11.2],[16.44,11.6],[16.64,12.2],[16.85,12.0],[17.05,11.7],[17.25,11.8],[17.45,17.6],[17.65,11.9],[17.85,12.1],[18.05,12.2],[18.25,11.8],[18.45,12.4],[18.65,12.0],[18.85,12.2],[19.05,12.0],[19.25,11.8],[19.45,12.3],[19.65,11.7],[19.85,11.8],[20.05,12.5],[20.25,11.8],[20.45,12.4],[20.65,14.4],[20.85,12.5]]};
+{const s=svg($("#qosFig"),660,330),A="#257de0",G="#8296ab";let em=[],pk;
+ const draw=v=>{pk&&pk.stop();s.innerHTML="";$("#qosH").textContent=v==="si"?"Cuatro colas con prioridad":"Una sola cola: primero en llegar, primero en salir";
+  if(v==="no"){el("rect",{x:4,y:105,width:490,height:110,rx:8,fill:"#f1f5f9"},s);const ps=[135,160,185].map(y=>el("path",{d:`M20 ${y}H440L530 160H650`,fill:"none"},s));
+   el("text",{x:4,y:88,style:"font-size:20px"},s,"Las consultas de guías esperan su turno en la fila");
+   el("circle",{cx:14,cy:258,r:8,fill:A},s);el("text",{x:32,y:265,style:"font-size:20px"},s,"Sistema de guías");el("circle",{cx:224,cy:258,r:8,fill:G},s);el("text",{x:242,y:265,style:"font-size:20px"},s,"Invitados");
+   em=[{p:ps[0],e:230,v:.085,c:G},{p:ps[1],e:290,v:.085,cs:[G,G,A,G,G]},{p:ps[2],e:250,v:.085,c:G}]}
+  else{const R=[["Control de red","garantiza 10 %, máximo 30 %"],["Sistema de guías","garantiza 40 %, máximo 95 %"],["Resto","garantiza 40 %, máximo 100 %"],["Invitados","garantiza 10 %, máximo 100 %"]];
+   const ps=R.map((r,i)=>{const y=34+i*82;el("rect",{x:4,y:y-30,width:490,height:70,rx:8,fill:i===1?"#d6e7fb":"#f1f5f9"},s);el("text",{x:18,y:y-2,style:"font:600 20px var(--disp)"},s,`${i+1}. ${r[0]}`);el("text",{x:18,y:y+25,style:"font-size:18px;fill:#4d5f73"},s,r[1]);return el("path",{d:`M285 ${y+5}H470L545 165H650`,fill:"none"},s)});
+   em=[{p:ps[0],e:1700,v:.4,c:"#12243a"},{p:ps[1],e:900,v:.4,c:A},{p:ps[3],e:260,v:.085,c:G}]}
+  const g=el("g",{},s);el("path",{d:"M530 190V205H655M530 140V125H655",fill:"none",stroke:"#12243a","stroke-width":3},s);el("text",{x:592,y:232,"text-anchor":"middle",style:"font:600 19px var(--disp)"},s,"WAN 50 Mbps");
+  pk=Pk(g,()=>em);pk.warm();if($("#qos").classList.contains("on"))pk.start()};
+ seg("#qosSeg",draw,"no");enter.qos=()=>pk.start();leave.qos=()=>pk.pause();
+ lines("#qosCh",740,350,{a:0,b:12,max:400,yt:[0,100,200,300,400],xt:[0,2,4,6,8,10,12],s:[{n:"Sin QoS",c:"#f47230",d:MD["qos|QoS off"],l:[5,255]},{n:"Con QoS",c:"#257de0",d:MD["qos|QoS on"],l:[5,38]}]})}
+
+/* SD-WAN */
+{const s=svg($("#sdFig"),740,400);
+ const P={a:"M130 265C200 265 210 185 300 185H440C530 185 540 265 610 265",b:"M130 265C200 265 210 345 300 345H440C530 345 540 265 610 265"};
+ const pa=el("path",{d:P.a,fill:"none"},s),pb3=el("path",{d:P.b,fill:"none"},s);
+ const ctl=el("g",{},s);el("path",{d:"M260 80C150 100 70 150 66 228M480 80C590 100 670 150 674 228",fill:"none",stroke:"#6aabf1","stroke-width":2.5,"stroke-dasharray":"7 6"},ctl);box(ctl,225,14,290,78,"Controlador SD-WAN","mide y elige, desde el NOC",{s:"#257de0"});
+ const g=el("g",{},s);
+ box(s,2,230,128,70,"R-AQP","Arequipa",{f:"#12243a",c:"#fff"});box(s,610,230,128,70,"Lima","guías",{f:"#12243a",c:"#fff"});
+ const la=el("text",{x:370,y:160,"text-anchor":"middle",style:"font:600 21px var(--disp)"},s),lb=el("text",{x:370,y:382,"text-anchor":"middle",style:"font:600 21px var(--disp)"},s);
+ let em=[],T=[],on=false,bad=false,alt=false;const pk=Pk(g,()=>em);
+ const show=t=>{[[pa,!alt],[pb3,alt]].forEach(([p,k])=>{p.setAttribute("stroke",k?(bad&&!alt?"#f47230":"#257de0"):"#c4ced9");p.setAttribute("stroke-width",k?6:4)});
+  ctl.style.opacity=on?1:.12;la.textContent="T2, por ISP-A: "+(bad?"+150 ms y 3 % de pérdida":"sano");lb.textContent="T3, por ISP-B: sano";
+  em=[bad&&!alt?{p:pa,e:420,v:.07,c:"#f47230"}:{p:alt?pb3:pa,e:170,v:.36}];$("#sdTxt").textContent=t};
+ const clr=()=>{T.forEach(clearTimeout);T=[]},at=(ms,f)=>T.push(setTimeout(f,calm?0:ms));
+ const reset=()=>{clr();bad=alt=false;show(on?"El controlador mide T2 y T3 todo el tiempo. Pulsa ISP-A se vuelve lento.":"Tráfico normal por T2. Pulsa ISP-A se vuelve lento.")};
+ $("#sdBad").onclick=()=>{if(bad)return;clr();bad=true;if(!on)return show("El enlace está lento, pero sigue arriba. BFD no ve ninguna falla y el tráfico se queda en T2: cada consulta tarda unos 474 ms.");
+  if(alt)return show("El tráfico sigue por T3.");show("El controlador detecta que T2 no cumple la calidad exigida…");at(4900,()=>{alt=true;show("A los 4,9 s cambió el costo de OSPF y el tráfico pasó a T3. Las consultas vuelven a tardar 12 ms.")})};
+ $("#sdFix").onclick=()=>{if(!bad)return;clr();bad=false;if(!alt)return show("ISP-A reparado. El tráfico sigue por T2.");show("ISP-A reparado. El controlador espera 5 mediciones buenas seguidas para no ir y venir (animación acelerada)…");at(3000,()=>{alt=false;show("El tráfico regresó a T2. En la prueba tardó 14,5 s desde la reparación.")})};
+ seg("#sdSeg",v=>{on=v==="si";reset()},"no");
+ enter.sdwan=()=>{reset();pk.start()};leave.sdwan=()=>{clr();pk.stop()};
+ lines("#sdCh",660,340,{a:-3,b:21,max:1700,yt:[0,500,1000,1500],xt:[0,5,10,15,20],mark:"ISP-A lento",s:[{n:"Sin SD-WAN",c:"#f47230",d:MD["sd|sin_sdwan"],l:[8,620]},{n:"Con SD-WAN",c:"#257de0",d:MD["sd|con_sdwan"],l:[8,110]}]})}
+
+/* ---------- demo ---------- */
+const DEMO={sol:[["El ISP no puede leer","Primero la captura y, en otra terminal, el registro. Solo debe aparecer ESP.",`docker exec clab-andes2-isp-a tcpdump -nn -A -s0 -c 20 -i eth3
+docker exec clab-andes2-pc-aqp-adm curl -s -XPOST http://10.10.5.10:8080/guias -H 'content-type: application/json' -d '{"origen":"AQP","destino":"LIM","remitente":"SECRETO-DEMO","destinatario":"cliente","peso_kg":3}'`],
+["Cae el gateway y el ping sigue","Con el ping en marcha, baja la interfaz en otra terminal. Al terminar, vuelve a subirla.",`docker exec clab-andes2-pc-hq-adm ping -n -i 0.1 -c 160 192.0.2.18
+docker exec clab-andes2-r-hq1 ip link set eth2 down
+docker exec clab-andes2-r-hq1 ip link set eth2 up`],
+["Mantenimiento sin corte","El tráfico pasa a T3 y luego vuelve a T2.",`curl -X POST "http://localhost:8010/routers/r-aqp/drain?tunel=gre2"
+curl -X POST "http://localhost:8010/routers/r-aqp/undrain?tunel=gre2"`]
+],
+amp:[["Se corta un cable","La primera línea en una terminal; las demás en otra, una por una.",`docker exec clab-andes2-pc-hq-ops ping 10.10.5.10
+docker exec clab-andes2-sw-hq ip link set eth3 down
+docker exec clab-andes2-sw-hq ip link set eth3 up`],
+["Los invitados llenan el enlace","Mira el valor time del ping: baja en cuanto se activa QoS. SD-WAN se pausa para mostrar solo QoS.",`docker exec clab-andes2-pc-aqp-ops ping 10.10.5.10
+docker exec -d clab-andes2-inet iperf3 -s
+curl -X POST "http://localhost:8011/sdwan/modo?activar=false"
+docker exec clab-andes2-r-aqp bash //etc/andes/qos.sh off
+docker exec -d clab-andes2-pc-aqp-inv iperf3 -c 192.0.2.18 -P 8 -t 60
+docker exec clab-andes2-r-aqp bash //etc/andes/qos.sh on
+curl -X POST "http://localhost:8011/sdwan/modo?activar=true"`],
+["ISP-A se vuelve lento","Espera el cambio de ISP, mira la decisión y repara el enlace con la última línea.",`docker exec clab-andes2-pc-aqp-ops ping 10.10.5.10
+docker exec clab-andes2-isp-a tc qdisc replace dev eth3 root netem delay 150ms
+curl http://localhost:8011/sdwan/eventos
+docker exec clab-andes2-isp-a tc qdisc del dev eth3 root`]]};
+seg("#demoSeg",v=>{$("#demos").innerHTML="";DEMO[v].forEach((d,i)=>{const e=document.createElement("div");e.className="demo";e.innerHTML=`<div><h3>${i+1}. ${d[0]}</h3><p class="small" style="margin-top:8px">${d[1]}</p></div><div class="term"><button class="copy">Copiar</button><div style="padding-right:96px"></div></div>`;$(".term div",e).textContent=d[2];
+ $(".copy",e).onclick=async ev=>{const b=ev.currentTarget;let ok=true;try{await navigator.clipboard.writeText(d[2])}catch(_){const t=document.createElement("textarea");t.value=d[2];document.body.append(t);t.select();ok=document.execCommand("copy");t.remove()}b.textContent=ok?"Copiado":"No se pudo copiar";setTimeout(()=>b.textContent="Copiar",1500)};$("#demos").append(e)})},"sol");
+
+/* ---------- navegación ---------- */
+const S=$$(".s"),nav=$("#nav");let cur=-1,pw=null,t0=null;
+S.forEach((s,i)=>{const b=document.createElement("button");b.className="t";b.setAttribute("aria-label",`${i+1}. ${s.dataset.title}`);b.dataset.tip=s.dataset.title;b.onclick=()=>go(i);nav.append(b);
+ const li=document.createElement("li"),lb=document.createElement("button");lb.textContent=s.dataset.title;lb.onclick=()=>{$("#ov").close();go(i)};li.append(lb);$("#ovl").append(li)});
+nav.insertAdjacentHTML("beforeend",'<span class="n"></span><button class="a" id="oBtn">Índice</button>');$("#oBtn").onclick=()=>$("#ov").showModal();
+function go(i){i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;$("#tip").style.opacity=0;const old=S[cur];if(old){old.classList.remove("on");old.inert=true;leave[old.id]&&leave[old.id]()}
+ cur=i;const s=S[i];s.inert=false;s.classList.add("on");enter[s.id]&&enter[s.id]();$("#stage").classList.toggle("dark",s.id==="portada"||s.id==="cierre");
+ $$("#nav .t").forEach((b,j)=>{b.classList.toggle("past",j<i);j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});$("#nav .n").textContent=`${i+1} de ${S.length}`;
+ try{history.replaceState(null,"","#"+s.id)}catch(_){}
+ if(i>0&&!t0)t0=Date.now();notes()}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$("#stage").style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener("resize",fit);fit();S.forEach(s=>s.inert=true);
+function key(e){if($("#ov").open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(["ArrowRight","PageDown"].includes(k)||(k===" "&&!(e.target.closest&&e.target.closest("button")))){e.preventDefault();go(cur+1)}
+ else if(["ArrowLeft","PageUp"].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==="Home")go(0);else if(k==="End")go(S.length-1);
+ else if(k==="f"||k==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(k==="o"||k==="O")$("#ov").showModal();else if(k==="p"||k==="P")presenter()}
+addEventListener("keydown",key);
+let tx=null;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(cur+(d<0?1:-1));tx=null});
+addEventListener("hashchange",()=>{const i=S.findIndex(s=>"#"+s.id===location.hash);if(i>=0)go(i)});
+
+/* ventana del expositor */
+const mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function presenter(){if(pw&&!pw.closed){pw.focus();return}pw=open("","expositor","width=820,height=640");if(!pw){alert("El navegador bloqueó la ventana del expositor. Permite las ventanas emergentes.");return}
+ pw.document.title="Expositor";pw.document.body.innerHTML='<div style="font:24px/1.5 Segoe UI,sans-serif;padding:20px 28px;color:#12243a"><p style="font-size:44px;margin:0" id="c"></p><p id="g" style="margin:0;color:#4d5f73;font-size:18px"></p><h1 id="h" style="font-size:30px"></h1><p id="x"></p><p id="y" style="color:#4d5f73;font-size:19px"></p><p style="font-size:17px"><button id="r" style="font:inherit;padding:6px 14px">Reiniciar tiempo</button></p></div>';
+ pw.document.getElementById("r").onclick=()=>{t0=Date.now();notes()};pw.addEventListener("keydown",e=>{if(["p","P","f","F","o","O"].includes(e.key))return;key(e)});notes()}
+function notes(){if(!pw||pw.closed)return;const d=pw.document,s=S[cur],acc=S.slice(0,cur+1).reduce((a,x)=>a+ +x.dataset.t,0);d.getElementById("c").textContent=t0?mm((Date.now()-t0)/1000):"0:00";d.getElementById("g").textContent=`Deberías terminar esta diapositiva en ${mm(acc)}. Total previsto: ${mm(S.reduce((a,x)=>a+ +x.dataset.t,0))}`;d.getElementById("h").textContent=`${cur+1}. ${s.dataset.title}`;d.getElementById("x").textContent=s.dataset.n;d.getElementById("y").textContent=S[cur+1]?"Sigue: "+S[cur+1].dataset.title:"Última diapositiva"}
+setInterval(notes,1000);
+
+/* ayudas al pasar el cursor */
+const tip=$("#tip");addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;const r=tip.getBoundingClientRect();tip.style.left=Math.min(innerWidth-r.width-8,e.clientX+14)+"px";tip.style.top=Math.max(8,e.clientY-r.height-12)+"px"});
+
+addEventListener("beforeprint",()=>{$$("#trace [clip-path]").forEach(p=>p.removeAttribute("clip-path"));$$(".bar").forEach(b=>b.style.width=b.dataset.w+"px");$$(".prob").forEach(d=>d.classList.add("show"))});
+go(Math.max(0,S.findIndex(s=>"#"+s.id===location.hash)));
+</script>
+</body>
+</html>

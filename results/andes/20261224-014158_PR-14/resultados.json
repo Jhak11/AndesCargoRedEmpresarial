@@ -1,0 +1,53 @@
+[
+ {
+  "condicion": "pc-aqp-inv sube datos a Internet con 8 flujos TCP; pc-aqp-ops usa app-guias. Mismo limite de 50 Mbps en ambos casos",
+  "esperado": "con QoS: p95 al menos 3 veces menor, sin perdida, y los invitados conservan > 30 Mbps",
+  "sin_qos": {
+   "reposo": {
+    "n": 50,
+    "fallidos": 0,
+    "p50_ms": 12.3,
+    "p95_ms": 15.8,
+    "max_ms": 19.14
+   },
+   "saturado": {
+    "n": 35,
+    "fallidos": 0,
+    "p50_ms": 353.6,
+    "p95_ms": 368.6,
+    "max_ms": 368.64
+   },
+   "ping_perdida_pct": 0.8,
+   "jitter_ms": 2.11,
+   "invitados_mbps": 47.5
+  },
+  "con_qos": {
+   "reposo": {
+    "n": 50,
+    "fallidos": 0,
+    "p50_ms": 12.4,
+    "p95_ms": 15.2,
+    "max_ms": 17.46
+   },
+   "saturado": {
+    "n": 120,
+    "fallidos": 0,
+    "p50_ms": 11.9,
+    "p95_ms": 14.4,
+    "max_ms": 21.42
+   },
+   "ping_perdida_pct": 0.0,
+   "jitter_ms": 0.05,
+   "invitados_mbps": 47.4
+  },
+  "resultado": "SIN QoS: mediana 353.6 / p95 368.6 ms (en reposo 15.8), jitter 2.11 ms, perdida 0.8 %, invitados 47.5 Mbps | CON QoS: mediana 11.9 / p95 14.4 ms (en reposo 15.2), jitter 0.05 ms, perdida 0.0 %, invitados 47.4 Mbps",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-14_qos.txt",
+  "id": "PR-14",
+  "problema": "QoS",
+  "titulo": "app-guias con la WAN de Arequipa saturada por invitados (sin y con QoS)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:41:58+00:00",
+  "duracion_s": 49.0
+ }
+]

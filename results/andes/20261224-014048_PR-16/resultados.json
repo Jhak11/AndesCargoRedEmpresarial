@@ -1,0 +1,36 @@
+[
+ {
+  "condicion": "ISP-A -> Arequipa con +150 ms (+/- 10) y 3 % de perdida: el enlace sigue arriba",
+  "esperado": "sin SD-WAN: BFD no lo ve como falla y app sigue lenta; con SD-WAN: desvio a T3 (ISP-B) en < 15 s y retorno",
+  "sin_sdwan": {
+   "desvio_s": null,
+   "app_estable": {
+    "n": 16,
+    "fallidos": 0,
+    "p50_ms": 473.7,
+    "p95_ms": 1475.7,
+    "max_ms": 1475.7
+   }
+  },
+  "con_sdwan": {
+   "desvio_s": 4.9,
+   "app_estable": {
+    "n": 46,
+    "fallidos": 0,
+    "p50_ms": 12.0,
+    "p95_ms": 13.3,
+    "max_ms": 17.56
+   }
+  },
+  "retorno_s": 14.5,
+  "resultado": "SIN SD-WAN: desvio no, app mediana 473.7 / p95 1475.7 ms | CON SD-WAN: desvio en 4.9 s, app mediana 12.0 / p95 13.3 ms, retorno 14.5 s tras reparar",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-16_sdwan.txt",
+  "id": "PR-16",
+  "problema": "SD-WAN",
+  "titulo": "ISP-A lento hacia Arequipa, sin caerse (sin y con SD-WAN)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:40:48+00:00",
+  "duracion_s": 67.6
+ }
+]

@@ -1,0 +1,92 @@
+# ANDES CARGO - reglas de alerta (P3: deteccion automatica de fallas)
+# Intervalo de muestreo/evaluacion: 5 s. "for" define cuanto debe persistir la condicion.
+groups:
+  - name: andes-red
+    rules:
+      - alert: SedeCaida
+        expr: probe_success{job="icmp", rol="gateway"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Sede {{ $labels.site }}: el gateway {{ $labels.instance }} no responde"
+
+      - alert: RouterSinMetricas
+        expr: up{job="node"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Router {{ $labels.router }} ({{ $labels.site }}) no responde al monitoreo"
+
+      - alert: TunelIPsecCaido
+        expr: andes_ipsec_sa_up == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Tunel IPsec {{ $labels.conn }} caido en {{ $labels.router }}"
+
+      - alert: VecinoOSPFPerdido
+        # el numero de adyacencias del router es menor que hace 1 minuto
+        expr: sum by (router, site) (frr_ospf_neighbor_adjacencies) < sum by (router, site) (frr_ospf_neighbor_adjacencies offset 1m)
+        for: 0s
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.router }} perdio adyacencias OSPF (actual {{ $value }})"
+
+      - alert: BFDSesionCaida
+        expr: frr_bfd_peer_state == 0
+        for: 5s
+        labels: { severity: warning }
+        annotations:
+          summary: "BFD caido en {{ $labels.router }} hacia {{ $labels.peer }} ({{ $labels.iface }})"
+
+      - alert: BGPCaido
+        expr: frr_bgp_peer_state != 1
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Sesion BGP {{ $labels.router }} -> {{ $labels.peer }} no establecida"
+
+      - alert: EnlaceFueraDeSLA
+        # SD-WAN: el tunel responde, pero incumple latencia, jitter o perdida
+        expr: andes_sdwan_sla_ok == 0
+        for: 5s
+        labels: { severity: warning }
+        annotations:
+          summary: "Sede {{ $labels.site }}: {{ $labels.tunel }} ({{ $labels.isp }}) fuera de SLA"
+
+  - name: andes-servicios
+    rules:
+      - alert: AppGuiasNoDisponible
+        expr: probe_success{job="http"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "app-guias no responde ({{ $labels.instance }})"
+
+      - alert: BaseDatosNoDisponible
+        expr: probe_success{job="tcp"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Base de datos no responde en {{ $labels.instance }}"
+
+      - alert: EquipoNoResponde
+        expr: probe_success{job="icmp", rol!="gateway"} == 0
+        for: 15s
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.rol }} {{ $labels.instance }} ({{ $labels.site }}) no responde"
+
+      - alert: LatenciaAlta
+        expr: probe_icmp_duration_seconds{phase="rtt", rol="gateway"} > 0.15
+        for: 15s
+        labels: { severity: warning }
+        annotations:
+          summary: "Latencia alta hacia {{ $labels.site }}: {{ $value | humanizeDuration }}"
+
+      - alert: SalidaInternetCaida
+        expr: probe_success{job="inet"} == 0
+        for: 20s
+        labels: { severity: warning }
+        annotations:
+          summary: "La sede central no tiene salida a Internet"

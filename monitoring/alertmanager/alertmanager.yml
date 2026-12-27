@@ -1,0 +1,13 @@
+# ANDES CARGO - Alertmanager: todas las alertas se envian al webhook de netops-api,
+# que las registra con marca de tiempo (results/netops/alertas.jsonl) -> evidencia de MTTD/MTTR.
+route:
+  receiver: netops
+  group_by: [alertname, site, router]
+  group_wait: 0s
+  group_interval: 5s
+  repeat_interval: 1h
+receivers:
+  - name: netops
+    webhook_configs:
+      - url: http://127.0.0.1:8000/alerts
+        send_resolved: true

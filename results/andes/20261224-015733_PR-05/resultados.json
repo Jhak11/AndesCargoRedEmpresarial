@@ -1,0 +1,33 @@
+[
+ {
+  "condicion": "ping cada 100 ms pc-aqp-ops -> app-guias; se descarta el trafico ISP-A -> Arequipa (netem 100 %)",
+  "esperado": "conmutacion a T3 (ISP-B) en < 1-2 s con BFD",
+  "falla": "2026-12-24T06:57:37.807+00:00",
+  "espera_inicial_s": 0.4,
+  "con_bfd": {
+   "enviados": 200,
+   "recibidos": 193,
+   "perdidos": 7,
+   "perdida_pct": 3.5,
+   "corte_max_s": 0.7
+  },
+  "retorno_a_principal_s": 0.4,
+  "sin_bfd": {
+   "enviados": 650,
+   "recibidos": 279,
+   "perdidos": 371,
+   "perdida_pct": 57.1,
+   "corte_max_s": 37.1
+  },
+  "retorno_a_principal_sin_bfd_s": 0.4,
+  "resultado": "con BFD: corte 0.7 s; sin BFD (solo OSPF dead-interval 40 s): corte 37.1 s; retorno a T2 tras reparar: 0.4 s",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-05_ping.txt",
+  "id": "PR-05",
+  "problema": "P2",
+  "titulo": "Falla del enlace ISP-A en Arequipa: conmutacion al tunel de respaldo (con y sin BFD)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:57:33+00:00",
+  "duracion_s": 104.4
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "condicion": "pc-aqp-adm registra una guia en app-guias (HQ); captura en ISP-A hacia Arequipa",
+  "esperado": "solo ESP; el contenido no es legible",
+  "resultado": "dato sensible visible en el ISP: NO; paquetes ESP=482, GRE en claro=0",
+  "respuesta_app": "{\"codigo\":\"AC-01818951\",\"estado\":\"REGISTRADO\"}",
+  "marca": "CONFIDENCIAL-ANDES-014307",
+  "paquetes_esp": 482,
+  "paquetes_gre_claro": 0,
+  "dato_visible": false,
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-01_captura_isp.txt",
+  "id": "PR-01",
+  "problema": "P1",
+  "titulo": "Confidencialidad del trafico entre sedes (captura en el ISP)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:43:07+00:00",
+  "duracion_s": 10.4
+ }
+]

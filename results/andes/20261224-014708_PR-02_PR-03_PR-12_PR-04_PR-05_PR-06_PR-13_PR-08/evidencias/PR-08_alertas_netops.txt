@@ -1,0 +1,707 @@
+[
+ {
+  "recibido": "2026-12-24T06:51:01.781+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.5",
+   "job": "icmp",
+   "rol": "switch",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:50:26.814Z",
+  "fin": "2026-12-24T06:50:56.814Z",
+  "resumen": "switch 10.10.89.5 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:01.786+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cd-adm",
+   "instance": "10.10.17.10",
+   "job": "icmp",
+   "rol": "adm",
+   "severity": "warning",
+   "site": "cd"
+  },
+  "inicio": "2026-12-24T06:50:31.814Z",
+  "fin": "2026-12-24T06:50:56.814Z",
+  "resumen": "adm 10.10.17.10 (cd) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:01.786+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cd-ops",
+   "instance": "10.10.18.10",
+   "job": "icmp",
+   "rol": "ops",
+   "severity": "warning",
+   "site": "cd"
+  },
+  "inicio": "2026-12-24T06:50:31.814Z",
+  "fin": "2026-12-24T06:50:56.814Z",
+  "resumen": "ops 10.10.18.10 (cd) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:01.786+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cd-inv",
+   "instance": "10.10.19.10",
+   "job": "icmp",
+   "rol": "inv",
+   "severity": "warning",
+   "site": "cd"
+  },
+  "inicio": "2026-12-24T06:50:26.814Z",
+  "fin": "2026-12-24T06:50:56.814Z",
+  "resumen": "inv 10.10.19.10 (cd) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:01.786+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "instance": "10.10.25.5",
+   "job": "icmp",
+   "rol": "switch",
+   "severity": "warning",
+   "site": "cd"
+  },
+  "inicio": "2026-12-24T06:50:31.814Z",
+  "fin": "2026-12-24T06:50:56.814Z",
+  "resumen": "switch 10.10.25.5 (cd) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:02.186+00:00",
+  "estado": "resolved",
+  "alerta": "SedeCaida",
+  "labels": {
+   "alertname": "SedeCaida",
+   "empresa": "andes-cargo",
+   "instance": "10.10.25.1",
+   "job": "icmp",
+   "rol": "gateway",
+   "severity": "critical",
+   "site": "cd"
+  },
+  "inicio": "2026-12-24T06:50:22.224Z",
+  "fin": "2026-12-24T06:50:57.224Z",
+  "resumen": "Sede cd: el gateway 10.10.25.1 no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:02.190+00:00",
+  "estado": "resolved",
+  "alerta": "SedeCaida",
+  "labels": {
+   "alertname": "SedeCaida",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.1",
+   "job": "icmp",
+   "rol": "gateway",
+   "severity": "critical",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:50:27.224Z",
+  "fin": "2026-12-24T06:50:57.224Z",
+  "resumen": "Sede cus: el gateway 10.10.89.1 no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:32.181+00:00",
+  "estado": "firing",
+  "alerta": "RouterSinMetricas",
+  "labels": {
+   "alertname": "RouterSinMetricas",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.6:9100",
+   "job": "node",
+   "router": "r-cus",
+   "severity": "critical",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:27.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Router r-cus (cus) no responde al monitoreo"
+ },
+ {
+  "recibido": "2026-12-24T06:51:36.774+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-adm",
+   "instance": "10.10.81.10",
+   "job": "icmp",
+   "rol": "adm",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "adm 10.10.81.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:36.774+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-ops",
+   "instance": "10.10.82.10",
+   "job": "icmp",
+   "rol": "ops",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "ops 10.10.82.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:36.774+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.5",
+   "job": "icmp",
+   "rol": "switch",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "switch 10.10.89.5 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:37.182+00:00",
+  "estado": "firing",
+  "alerta": "SedeCaida",
+  "labels": {
+   "alertname": "SedeCaida",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.1",
+   "job": "icmp",
+   "rol": "gateway",
+   "severity": "critical",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:32.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Sede cus: el gateway 10.10.89.1 no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:41.775+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-adm",
+   "instance": "10.10.81.10",
+   "job": "icmp",
+   "rol": "adm",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "adm 10.10.81.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:41.775+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-ops",
+   "instance": "10.10.82.10",
+   "job": "icmp",
+   "rol": "ops",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "ops 10.10.82.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:41.775+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-inv",
+   "instance": "10.10.83.10",
+   "job": "icmp",
+   "rol": "inv",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:36.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "inv 10.10.83.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:41.775+00:00",
+  "estado": "firing",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.5",
+   "job": "icmp",
+   "rol": "switch",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "switch 10.10.89.5 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:52.182+00:00",
+  "estado": "resolved",
+  "alerta": "RouterSinMetricas",
+  "labels": {
+   "alertname": "RouterSinMetricas",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.6:9100",
+   "job": "node",
+   "router": "r-cus",
+   "severity": "critical",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:27.224Z",
+  "fin": "2026-12-24T06:51:47.224Z",
+  "resumen": "Router r-cus (cus) no responde al monitoreo"
+ },
+ {
+  "recibido": "2026-12-24T06:51:56.774+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-adm",
+   "instance": "10.10.81.10",
+   "job": "icmp",
+   "rol": "adm",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "2026-12-24T06:51:51.814Z",
+  "resumen": "adm 10.10.81.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:56.774+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-ops",
+   "instance": "10.10.82.10",
+   "job": "icmp",
+   "rol": "ops",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "2026-12-24T06:51:51.814Z",
+  "resumen": "ops 10.10.82.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:56.774+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "host": "pc-cus-inv",
+   "instance": "10.10.83.10",
+   "job": "icmp",
+   "rol": "inv",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:36.814Z",
+  "fin": "2026-12-24T06:51:51.814Z",
+  "resumen": "inv 10.10.83.10 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:56.774+00:00",
+  "estado": "resolved",
+  "alerta": "EquipoNoResponde",
+  "labels": {
+   "alertname": "EquipoNoResponde",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.5",
+   "job": "icmp",
+   "rol": "switch",
+   "severity": "warning",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:31.814Z",
+  "fin": "2026-12-24T06:51:51.814Z",
+  "resumen": "switch 10.10.89.5 (cus) no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:51:57.182+00:00",
+  "estado": "resolved",
+  "alerta": "SedeCaida",
+  "labels": {
+   "alertname": "SedeCaida",
+   "empresa": "andes-cargo",
+   "instance": "10.10.89.1",
+   "job": "icmp",
+   "rol": "gateway",
+   "severity": "critical",
+   "site": "cus"
+  },
+  "inicio": "2026-12-24T06:51:32.224Z",
+  "fin": "2026-12-24T06:51:52.224Z",
+  "resumen": "Sede cus: el gateway 10.10.89.1 no responde"
+ },
+ {
+  "recibido": "2026-12-24T06:52:07.181+00:00",
+  "estado": "firing",
+  "alerta": "VecinoOSPFPerdido",
+  "labels": {
+   "alertname": "VecinoOSPFPerdido",
+   "empresa": "andes-cargo",
+   "router": "r-hq1",
+   "severity": "warning",
+   "site": "hq"
+  },
+  "inicio": "2026-12-24T06:52:02.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "r-hq1 perdio adyacencias OSPF (actual 6)"
+ },
+ {
+  "recibido": "2026-12-24T06:52:07.194+00:00",
+  "estado": "firing",
+  "alerta": "VecinoOSPFPerdido",
+  "labels": {
+   "alertname": "VecinoOSPFPerdido",
+   "empresa": "andes-cargo",
+   "router": "r-jul",
+   "severity": "warning",
+   "site": "jul"
+  },
+  "inicio": "2026-12-24T06:52:02.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "r-jul perdio adyacencias OSPF (actual 1)"
+ },
+ {
+  "recibido": "2026-12-24T06:52:17.177+00:00",
+  "estado": "firing",
+  "alerta": "TunelIPsecCaido",
+  "labels": {
+   "alertname": "TunelIPsecCaido",
+   "conn": "t4-r-hq1",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.5:9100",
+   "job": "node",
+   "router": "r-jul",
+   "severity": "critical",
+   "site": "jul"
+  },
+  "inicio": "2026-12-24T06:52:12.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Tunel IPsec t4-r-hq1 caido en r-jul"
+ },
+ {
+  "recibido": "2026-12-24T06:52:17.184+00:00",
+  "estado": "firing",
+  "alerta": "EnlaceFueraDeSLA",
+  "labels": {
+   "alertname": "EnlaceFueraDeSLA",
+   "empresa": "andes-cargo",
+   "instance": "127.0.0.1:8001",
+   "isp": "isp-a",
+   "job": "sdwan",
+   "severity": "warning",
+   "site": "jul",
+   "tunel": "gre4"
+  },
+  "inicio": "2026-12-24T06:52:12.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Sede jul: gre4 (isp-a) fuera de SLA"
+ },
+ {
+  "recibido": "2026-12-24T06:52:22.176+00:00",
+  "estado": "firing",
+  "alerta": "TunelIPsecCaido",
+  "labels": {
+   "alertname": "TunelIPsecCaido",
+   "conn": "t4-r-jul",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.1:9100",
+   "job": "node",
+   "router": "r-hq1",
+   "severity": "critical",
+   "site": "hq"
+  },
+  "inicio": "2026-12-24T06:52:17.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Tunel IPsec t4-r-jul caido en r-hq1"
+ },
+ {
+  "recibido": "2026-12-24T06:52:22.183+00:00",
+  "estado": "resolved",
+  "alerta": "VecinoOSPFPerdido",
+  "labels": {
+   "alertname": "VecinoOSPFPerdido",
+   "empresa": "andes-cargo",
+   "router": "r-hq1",
+   "severity": "warning",
+   "site": "hq"
+  },
+  "inicio": "2026-12-24T06:52:02.224Z",
+  "fin": "2026-12-24T06:52:17.224Z",
+  "resumen": "r-hq1 perdio adyacencias OSPF (actual 6)"
+ },
+ {
+  "recibido": "2026-12-24T06:52:32.177+00:00",
+  "estado": "resolved",
+  "alerta": "TunelIPsecCaido",
+  "labels": {
+   "alertname": "TunelIPsecCaido",
+   "conn": "t4-r-hq1",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.5:9100",
+   "job": "node",
+   "router": "r-jul",
+   "severity": "critical",
+   "site": "jul"
+  },
+  "inicio": "2026-12-24T06:52:12.224Z",
+  "fin": "2026-12-24T06:52:27.224Z",
+  "resumen": "Tunel IPsec t4-r-hq1 caido en r-jul"
+ },
+ {
+  "recibido": "2026-12-24T06:52:37.177+00:00",
+  "estado": "resolved",
+  "alerta": "TunelIPsecCaido",
+  "labels": {
+   "alertname": "TunelIPsecCaido",
+   "conn": "t4-r-jul",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.1:9100",
+   "job": "node",
+   "router": "r-hq1",
+   "severity": "critical",
+   "site": "hq"
+  },
+  "inicio": "2026-12-24T06:52:17.224Z",
+  "fin": "2026-12-24T06:52:32.224Z",
+  "resumen": "Tunel IPsec t4-r-jul caido en r-hq1"
+ },
+ {
+  "recibido": "2026-12-24T06:52:37.184+00:00",
+  "estado": "resolved",
+  "alerta": "VecinoOSPFPerdido",
+  "labels": {
+   "alertname": "VecinoOSPFPerdido",
+   "empresa": "andes-cargo",
+   "router": "r-jul",
+   "severity": "warning",
+   "site": "jul"
+  },
+  "inicio": "2026-12-24T06:52:02.224Z",
+  "fin": "2026-12-24T06:52:32.224Z",
+  "resumen": "r-jul perdio adyacencias OSPF (actual 1)"
+ },
+ {
+  "recibido": "2026-12-24T06:52:37.201+00:00",
+  "estado": "resolved",
+  "alerta": "EnlaceFueraDeSLA",
+  "labels": {
+   "alertname": "EnlaceFueraDeSLA",
+   "empresa": "andes-cargo",
+   "instance": "127.0.0.1:8001",
+   "isp": "isp-a",
+   "job": "sdwan",
+   "severity": "warning",
+   "site": "jul",
+   "tunel": "gre4"
+  },
+  "inicio": "2026-12-24T06:52:12.224Z",
+  "fin": "2026-12-24T06:52:32.224Z",
+  "resumen": "Sede jul: gre4 (isp-a) fuera de SLA"
+ },
+ {
+  "recibido": "2026-12-24T06:52:52.176+00:00",
+  "estado": "firing",
+  "alerta": "BGPCaido",
+  "labels": {
+   "afi": "ipv4",
+   "alertname": "BGPCaido",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.1:9342",
+   "job": "frr",
+   "local_as": "65100",
+   "peer": "198.51.100.1",
+   "peer_as": "64501",
+   "router": "r-hq1",
+   "safi": "unicast",
+   "severity": "critical",
+   "site": "hq",
+   "vrf": "default"
+  },
+  "inicio": "2026-12-24T06:52:47.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Sesion BGP r-hq1 -> 198.51.100.1 no establecida"
+ },
+ {
+  "recibido": "2026-12-24T06:53:07.178+00:00",
+  "estado": "resolved",
+  "alerta": "BGPCaido",
+  "labels": {
+   "afi": "ipv4",
+   "alertname": "BGPCaido",
+   "empresa": "andes-cargo",
+   "instance": "10.255.255.1:9342",
+   "job": "frr",
+   "local_as": "65100",
+   "peer": "198.51.100.1",
+   "peer_as": "64501",
+   "router": "r-hq1",
+   "safi": "unicast",
+   "severity": "critical",
+   "site": "hq",
+   "vrf": "default"
+  },
+  "inicio": "2026-12-24T06:52:47.224Z",
+  "fin": "2026-12-24T06:53:02.224Z",
+  "resumen": "Sesion BGP r-hq1 -> 198.51.100.1 no establecida"
+ },
+ {
+  "recibido": "2026-12-24T06:53:26.764+00:00",
+  "estado": "firing",
+  "alerta": "AppGuiasNoDisponible",
+  "labels": {
+   "alertname": "AppGuiasNoDisponible",
+   "empresa": "andes-cargo",
+   "instance": "http://10.10.5.10:8080/health",
+   "job": "http",
+   "rol": "app-guias",
+   "severity": "critical",
+   "site": "hq"
+  },
+  "inicio": "2026-12-24T06:53:21.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "app-guias no responde (http://10.10.5.10:8080/health)"
+ },
+ {
+  "recibido": "2026-12-24T06:53:36.767+00:00",
+  "estado": "resolved",
+  "alerta": "AppGuiasNoDisponible",
+  "labels": {
+   "alertname": "AppGuiasNoDisponible",
+   "empresa": "andes-cargo",
+   "instance": "http://10.10.5.10:8080/health",
+   "job": "http",
+   "rol": "app-guias",
+   "severity": "critical",
+   "site": "hq"
+  },
+  "inicio": "2026-12-24T06:53:21.814Z",
+  "fin": "2026-12-24T06:53:31.814Z",
+  "resumen": "app-guias no responde (http://10.10.5.10:8080/health)"
+ },
+ {
+  "recibido": "2026-12-24T06:53:52.171+00:00",
+  "estado": "firing",
+  "alerta": "EnlaceFueraDeSLA",
+  "labels": {
+   "alertname": "EnlaceFueraDeSLA",
+   "empresa": "andes-cargo",
+   "instance": "127.0.0.1:8001",
+   "isp": "isp-a",
+   "job": "sdwan",
+   "severity": "warning",
+   "site": "aqp",
+   "tunel": "gre2"
+  },
+  "inicio": "2026-12-24T06:53:47.224Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Sede aqp: gre2 (isp-a) fuera de SLA"
+ },
+ {
+  "recibido": "2026-12-24T06:54:01.763+00:00",
+  "estado": "firing",
+  "alerta": "LatenciaAlta",
+  "labels": {
+   "alertname": "LatenciaAlta",
+   "empresa": "andes-cargo",
+   "instance": "10.10.41.1",
+   "job": "icmp",
+   "phase": "rtt",
+   "rol": "gateway",
+   "severity": "warning",
+   "site": "aqp"
+  },
+  "inicio": "2026-12-24T06:53:56.814Z",
+  "fin": "0001-01-01T00:00:00Z",
+  "resumen": "Latencia alta hacia aqp: 200.4ms"
+ },
+ {
+  "recibido": "2026-12-24T06:54:16.763+00:00",
+  "estado": "resolved",
+  "alerta": "LatenciaAlta",
+  "labels": {
+   "alertname": "LatenciaAlta",
+   "empresa": "andes-cargo",
+   "instance": "10.10.41.1",
+   "job": "icmp",
+   "phase": "rtt",
+   "rol": "gateway",
+   "severity": "warning",
+   "site": "aqp"
+  },
+  "inicio": "2026-12-24T06:53:56.814Z",
+  "fin": "2026-12-24T06:54:11.814Z",
+  "resumen": "Latencia alta hacia aqp: 200.5ms"
+ },
+ {
+  "recibido": "2026-12-24T06:54:22.172+00:00",
+  "estado": "resolved",
+  "alerta": "EnlaceFueraDeSLA",
+  "labels": {
+   "alertname": "EnlaceFueraDeSLA",
+   "empresa": "andes-cargo",
+   "instance": "127.0.0.1:8001",
+   "isp": "isp-a",
+   "job": "sdwan",
+   "severity": "warning",
+   "site": "aqp",
+   "tunel": "gre2"
+  },
+  "inicio": "2026-12-24T06:53:47.224Z",
+  "fin": "2026-12-24T06:54:17.224Z",
+  "resumen": "Sede aqp: gre2 (isp-a) fuera de SLA"
+ }
+]

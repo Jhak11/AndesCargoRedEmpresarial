@@ -1,0 +1,108 @@
+# GENERADO por scripts/generate.py - Prometheus del NOC (VLAN 99, 10.10.9.20)
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+  external_labels: { empresa: andes-cargo }
+rule_files: [/etc/prometheus/alerts.yml]
+alerting:
+  alertmanagers: [ { static_configs: [ { targets: ['127.0.0.1:9093'] } ] } ]
+scrape_configs:
+  - job_name: prometheus
+    static_configs: [ { targets: ['127.0.0.1:9090'] } ]
+  - job_name: node
+    static_configs:
+      - { targets: ['10.255.255.1:9100'], labels: { router: r-hq1, site: hq } }
+      - { targets: ['10.255.255.2:9100'], labels: { router: r-hq2, site: hq } }
+      - { targets: ['10.255.255.3:9100'], labels: { router: r-cd, site: cd } }
+      - { targets: ['10.255.255.4:9100'], labels: { router: r-aqp, site: aqp } }
+      - { targets: ['10.255.255.5:9100'], labels: { router: r-jul, site: jul } }
+      - { targets: ['10.255.255.6:9100'], labels: { router: r-cus, site: cus } }
+  - job_name: frr
+    static_configs:
+      - { targets: ['10.255.255.1:9342'], labels: { router: r-hq1, site: hq } }
+      - { targets: ['10.255.255.2:9342'], labels: { router: r-hq2, site: hq } }
+      - { targets: ['10.255.255.3:9342'], labels: { router: r-cd, site: cd } }
+      - { targets: ['10.255.255.4:9342'], labels: { router: r-aqp, site: aqp } }
+      - { targets: ['10.255.255.5:9342'], labels: { router: r-jul, site: jul } }
+      - { targets: ['10.255.255.6:9342'], labels: { router: r-cus, site: cus } }
+  - job_name: sdwan
+    scrape_interval: 5s
+    static_configs: [ { targets: ['127.0.0.1:8001'] } ]
+  - job_name: icmp
+    scrape_interval: 5s
+    metrics_path: /probe
+    params: { module: [icmp] }
+    static_configs:
+      - { targets: ['10.10.9.1'], labels: { site: hq, rol: gateway } }
+      - { targets: ['10.10.9.5'], labels: { site: hq, rol: switch } }
+      - { targets: ['10.10.9.6'], labels: { site: hq, rol: switch-acceso } }
+      - { targets: ['10.10.25.1'], labels: { site: cd, rol: gateway } }
+      - { targets: ['10.10.25.5'], labels: { site: cd, rol: switch } }
+      - { targets: ['10.10.41.1'], labels: { site: aqp, rol: gateway } }
+      - { targets: ['10.10.41.5'], labels: { site: aqp, rol: switch } }
+      - { targets: ['10.10.73.1'], labels: { site: jul, rol: gateway } }
+      - { targets: ['10.10.73.5'], labels: { site: jul, rol: switch } }
+      - { targets: ['10.10.89.1'], labels: { site: cus, rol: gateway } }
+      - { targets: ['10.10.89.5'], labels: { site: cus, rol: switch } }
+      - { targets: ['10.10.1.10'], labels: { site: hq, rol: adm, host: pc-hq-adm } }
+      - { targets: ['10.10.2.10'], labels: { site: hq, rol: ops, host: pc-hq-ops } }
+      - { targets: ['10.10.3.10'], labels: { site: hq, rol: inv, host: pc-hq-inv } }
+      - { targets: ['10.10.5.10'], labels: { site: hq, rol: srv-app, host: srv-app } }
+      - { targets: ['10.10.5.20'], labels: { site: hq, rol: srv-db, host: srv-db } }
+      - { targets: ['10.10.9.20'], labels: { site: hq, rol: noc, host: noc } }
+      - { targets: ['10.10.17.10'], labels: { site: cd, rol: adm, host: pc-cd-adm } }
+      - { targets: ['10.10.18.10'], labels: { site: cd, rol: ops, host: pc-cd-ops } }
+      - { targets: ['10.10.19.10'], labels: { site: cd, rol: inv, host: pc-cd-inv } }
+      - { targets: ['10.10.33.10'], labels: { site: aqp, rol: adm, host: pc-aqp-adm } }
+      - { targets: ['10.10.34.10'], labels: { site: aqp, rol: ops, host: pc-aqp-ops } }
+      - { targets: ['10.10.35.10'], labels: { site: aqp, rol: inv, host: pc-aqp-inv } }
+      - { targets: ['10.10.65.10'], labels: { site: jul, rol: adm, host: pc-jul-adm } }
+      - { targets: ['10.10.66.10'], labels: { site: jul, rol: ops, host: pc-jul-ops } }
+      - { targets: ['10.10.67.10'], labels: { site: jul, rol: inv, host: pc-jul-inv } }
+      - { targets: ['10.10.81.10'], labels: { site: cus, rol: adm, host: pc-cus-adm } }
+      - { targets: ['10.10.82.10'], labels: { site: cus, rol: ops, host: pc-cus-ops } }
+      - { targets: ['10.10.83.10'], labels: { site: cus, rol: inv, host: pc-cus-inv } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: '127.0.0.1:9115' }
+  - job_name: icmp6
+    scrape_interval: 5s
+    metrics_path: /probe
+    params: { module: [icmp6] }
+    static_configs:
+      - { targets: ['fd00:acd:0:150::10'], labels: { site: hq, rol: srv-app } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: '127.0.0.1:9115' }
+  - job_name: http
+    scrape_interval: 5s
+    metrics_path: /probe
+    params: { module: [http_2xx] }
+    static_configs:
+      - { targets: ['http://10.10.5.10:8080/health'], labels: { site: hq, rol: app-guias } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: '127.0.0.1:9115' }
+  - job_name: tcp
+    scrape_interval: 5s
+    metrics_path: /probe
+    params: { module: [tcp_connect] }
+    static_configs:
+      - { targets: ['10.10.5.20:5432'], labels: { site: hq, rol: srv-db } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: '127.0.0.1:9115' }
+  - job_name: inet
+    scrape_interval: 10s
+    metrics_path: /probe
+    params: { module: [http_2xx] }
+    static_configs:
+      - { targets: ['http://192.0.2.18/'], labels: { site: internet, rol: salida-internet } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: '127.0.0.1:9115' }

@@ -1,0 +1,217 @@
+Routing entry for 0.0.0.0/0
+  Known via "bgp", distance 200, metric 0, best
+  Last update 00:00:14 ago
+    10.255.255.2 (recursive), weight 1
+  *   10.255.1.1, via eth3, weight 1
+
+BGP router identifier 10.255.255.1, local AS number 65100 VRF default vrf-id 0
+BGP table version 13
+RIB entries 8, using 1024 bytes of memory
+Peers 2, using 33 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.255.255.2    4      65100        16        14       13    0    0 00:08:00            5        1 iBGP r-hq2
+198.51.100.1    4      64501        19        19        0    0    0 00:00:14         Idle        0 ISP-A
+
+Total number of neighbors 2
+
+1798095006.362 OK
+1798095006.612 OK
+1798095006.862 OK
+1798095007.112 OK
+1798095007.363 OK
+1798095007.613 OK
+1798095007.863 OK
+1798095008.113 OK
+1798095008.363 OK
+1798095008.613 OK
+1798095008.863 OK
+1798095009.114 OK
+1798095009.364 OK
+1798095009.614 OK
+1798095009.864 OK
+1798095010.114 OK
+1798095010.364 FAIL
+1798095011.371 OK
+1798095011.621 OK
+1798095011.871 OK
+1798095012.121 OK
+1798095012.371 OK
+1798095012.621 OK
+1798095012.871 OK
+1798095013.122 OK
+1798095013.372 OK
+1798095013.622 OK
+1798095013.872 OK
+1798095014.122 OK
+1798095014.370 OK
+1798095014.621 OK
+1798095014.871 OK
+1798095015.121 OK
+1798095015.371 OK
+1798095015.621 OK
+1798095015.872 OK
+1798095016.122 OK
+1798095016.372 OK
+1798095016.622 OK
+1798095016.872 OK
+1798095017.122 OK
+1798095017.372 OK
+1798095017.623 OK
+1798095017.873 OK
+1798095018.123 OK
+1798095018.373 OK
+1798095018.623 OK
+1798095018.873 OK
+1798095019.123 OK
+1798095019.373 OK
+1798095019.624 OK
+1798095019.874 OK
+1798095020.124 OK
+1798095020.374 OK
+1798095020.624 OK
+1798095020.874 OK
+1798095021.124 OK
+1798095021.375 OK
+1798095021.625 OK
+1798095021.875 OK
+1798095022.125 OK
+1798095022.375 OK
+1798095022.625 OK
+1798095022.875 OK
+1798095023.126 OK
+1798095023.376 OK
+1798095023.626 OK
+1798095023.876 OK
+1798095024.126 OK
+1798095024.376 OK
+1798095024.626 OK
+1798095024.877 OK
+1798095025.127 OK
+1798095025.377 OK
+1798095025.627 OK
+1798095025.877 OK
+1798095026.127 OK
+1798095026.377 OK
+1798095026.627 OK
+1798095026.878 OK
+1798095027.128 OK
+1798095027.378 OK
+1798095027.628 OK
+1798095027.878 OK
+1798095028.128 OK
+1798095028.379 OK
+1798095028.629 OK
+1798095028.879 OK
+1798095029.129 OK
+1798095029.379 OK
+1798095029.629 OK
+1798095029.879 OK
+1798095030.130 OK
+1798095030.380 OK
+1798095030.630 OK
+1798095030.880 OK
+1798095031.130 OK
+
+
+PING 192.0.2.18 (192.0.2.18) 56(84) bytes of data.
+[1798095006.289000] 64 bytes from 192.0.2.18: icmp_seq=1 ttl=62 time=0.116 ms
+[1798095006.389735] 64 bytes from 192.0.2.18: icmp_seq=2 ttl=62 time=0.106 ms
+[1798095006.497793] 64 bytes from 192.0.2.18: icmp_seq=3 ttl=62 time=0.120 ms
+[1798095006.601752] 64 bytes from 192.0.2.18: icmp_seq=4 ttl=62 time=0.103 ms
+[1798095006.705855] 64 bytes from 192.0.2.18: icmp_seq=5 ttl=62 time=0.089 ms
+[1798095006.809769] 64 bytes from 192.0.2.18: icmp_seq=6 ttl=62 time=0.100 ms
+[1798095006.913760] 64 bytes from 192.0.2.18: icmp_seq=7 ttl=62 time=0.085 ms
+[1798095007.017867] 64 bytes from 192.0.2.18: icmp_seq=8 ttl=62 time=0.136 ms
+[1798095007.125742] 64 bytes from 192.0.2.18: icmp_seq=9 ttl=62 time=0.067 ms
+[1798095007.229812] 64 bytes from 192.0.2.18: icmp_seq=10 ttl=62 time=0.090 ms
+[1798095007.333807] 64 bytes from 192.0.2.18: icmp_seq=11 ttl=62 time=0.103 ms
+[1798095007.437843] 64 bytes from 192.0.2.18: icmp_seq=12 ttl=62 time=0.102 ms
+[1798095007.545755] 64 bytes from 192.0.2.18: icmp_seq=13 ttl=62 time=0.076 ms
+[1798095007.653741] 64 bytes from 192.0.2.18: icmp_seq=14 ttl=62 time=0.094 ms
+[1798095007.757757] 64 bytes from 192.0.2.18: icmp_seq=15 ttl=62 time=0.084 ms
+[1798095007.861903] 64 bytes from 192.0.2.18: icmp_seq=16 ttl=62 time=0.098 ms
+[1798095007.965686] 64 bytes from 192.0.2.18: icmp_seq=17 ttl=62 time=0.085 ms
+[1798095008.069748] 64 bytes from 192.0.2.18: icmp_seq=18 ttl=62 time=0.083 ms
+[1798095008.173740] 64 bytes from 192.0.2.18: icmp_seq=19 ttl=62 time=0.089 ms
+[1798095008.277733] 64 bytes from 192.0.2.18: icmp_seq=20 ttl=62 time=0.088 ms
+[1798095008.381925] 64 bytes from 192.0.2.18: icmp_seq=21 ttl=62 time=0.074 ms
+[1798095008.485746] 64 bytes from 192.0.2.18: icmp_seq=22 ttl=62 time=0.088 ms
+[1798095008.589706] 64 bytes from 192.0.2.18: icmp_seq=23 ttl=62 time=0.085 ms
+[1798095008.693804] 64 bytes from 192.0.2.18: icmp_seq=24 ttl=62 time=0.165 ms
+[1798095008.797704] 64 bytes from 192.0.2.18: icmp_seq=25 ttl=62 time=0.083 ms
+[1798095008.901717] 64 bytes from 192.0.2.18: icmp_seq=26 ttl=62 time=0.082 ms
+[1798095009.005770] 64 bytes from 192.0.2.18: icmp_seq=27 ttl=62 time=0.115 ms
+[1798095009.109786] 64 bytes from 192.0.2.18: icmp_seq=28 ttl=62 time=0.128 ms
+[1798095009.213763] 64 bytes from 192.0.2.18: icmp_seq=29 ttl=62 time=0.083 ms
+[1798095009.317722] 64 bytes from 192.0.2.18: icmp_seq=30 ttl=62 time=0.090 ms
+[1798095009.421774] 64 bytes from 192.0.2.18: icmp_seq=31 ttl=62 time=0.081 ms
+[1798095009.525766] 64 bytes from 192.0.2.18: icmp_seq=32 ttl=62 time=0.078 ms
+[1798095009.629695] 64 bytes from 192.0.2.18: icmp_seq=33 ttl=62 time=0.070 ms
+[1798095009.733702] 64 bytes from 192.0.2.18: icmp_seq=34 ttl=62 time=0.091 ms
+[1798095009.837842] 64 bytes from 192.0.2.18: icmp_seq=35 ttl=62 time=0.092 ms
+[1798095009.941689] 64 bytes from 192.0.2.18: icmp_seq=36 ttl=62 time=0.079 ms
+[1798095010.049711] 64 bytes from 192.0.2.18: icmp_seq=37 ttl=62 time=0.085 ms
+[1798095010.157753] 64 bytes from 192.0.2.18: icmp_seq=38 ttl=62 time=0.116 ms
+[1798095010.265716] 64 bytes from 192.0.2.18: icmp_seq=39 ttl=62 time=0.096 ms
+[1798095011.105854] From 10.10.9.2 icmp_seq=47 Destination Net Unreachable
+[1798095026.583803] 64 bytes from 192.0.2.18: icmp_seq=195 ttl=62 time=0.108 ms
+[1798095026.687846] 64 bytes from 192.0.2.18: icmp_seq=196 ttl=62 time=0.090 ms
+[1798095026.791819] 64 bytes from 192.0.2.18: icmp_seq=197 ttl=62 time=0.092 ms
+[1798095026.895833] 64 bytes from 192.0.2.18: icmp_seq=198 ttl=62 time=0.104 ms
+[1798095027.003796] 64 bytes from 192.0.2.18: icmp_seq=199 ttl=62 time=0.083 ms
+[1798095027.107815] 64 bytes from 192.0.2.18: icmp_seq=200 ttl=62 time=0.093 ms
+[1798095027.211817] 64 bytes from 192.0.2.18: icmp_seq=201 ttl=62 time=0.094 ms
+[1798095027.315822] 64 bytes from 192.0.2.18: icmp_seq=202 ttl=62 time=0.085 ms
+[1798095027.419803] 64 bytes from 192.0.2.18: icmp_seq=203 ttl=62 time=0.074 ms
+[1798095027.523809] 64 bytes from 192.0.2.18: icmp_seq=204 ttl=62 time=0.094 ms
+[1798095027.627805] 64 bytes from 192.0.2.18: icmp_seq=205 ttl=62 time=0.110 ms
+[1798095027.731818] 64 bytes from 192.0.2.18: icmp_seq=206 ttl=62 time=0.082 ms
+[1798095027.835803] 64 bytes from 192.0.2.18: icmp_seq=207 ttl=62 time=0.104 ms
+[1798095027.943819] 64 bytes from 192.0.2.18: icmp_seq=208 ttl=62 time=0.084 ms
+[1798095028.047891] 64 bytes from 192.0.2.18: icmp_seq=209 ttl=62 time=0.084 ms
+[1798095028.151823] 64 bytes from 192.0.2.18: icmp_seq=210 ttl=62 time=0.075 ms
+[1798095028.255949] 64 bytes from 192.0.2.18: icmp_seq=211 ttl=62 time=0.089 ms
+[1798095028.359929] 64 bytes from 192.0.2.18: icmp_seq=212 ttl=62 time=0.086 ms
+[1798095028.463812] 64 bytes from 192.0.2.18: icmp_seq=213 ttl=62 time=0.072 ms
+[1798095028.567801] 64 bytes from 192.0.2.18: icmp_seq=214 ttl=62 time=0.079 ms
+[1798095028.671876] 64 bytes from 192.0.2.18: icmp_seq=215 ttl=62 time=0.079 ms
+[1798095028.775798] 64 bytes from 192.0.2.18: icmp_seq=216 ttl=62 time=0.097 ms
+[1798095028.883830] 64 bytes from 192.0.2.18: icmp_seq=217 ttl=62 time=0.088 ms
+[1798095028.988035] 64 bytes from 192.0.2.18: icmp_seq=218 ttl=62 time=0.116 ms
+[1798095029.091791] 64 bytes from 192.0.2.18: icmp_seq=219 ttl=62 time=0.091 ms
+[1798095029.199855] 64 bytes from 192.0.2.18: icmp_seq=220 ttl=62 time=0.092 ms
+[1798095029.303907] 64 bytes from 192.0.2.18: icmp_seq=221 ttl=62 time=0.095 ms
+[1798095029.411757] 64 bytes from 192.0.2.18: icmp_seq=222 ttl=62 time=0.075 ms
+[1798095029.519940] 64 bytes from 192.0.2.18: icmp_seq=223 ttl=62 time=0.130 ms
+[1798095029.627795] 64 bytes from 192.0.2.18: icmp_seq=224 ttl=62 time=0.105 ms
+[1798095029.731827] 64 bytes from 192.0.2.18: icmp_seq=225 ttl=62 time=0.084 ms
+[1798095029.835800] 64 bytes from 192.0.2.18: icmp_seq=226 ttl=62 time=0.089 ms
+[1798095029.939802] 64 bytes from 192.0.2.18: icmp_seq=227 ttl=62 time=0.086 ms
+[1798095030.043917] 64 bytes from 192.0.2.18: icmp_seq=228 ttl=62 time=0.086 ms
+[1798095030.147845] 64 bytes from 192.0.2.18: icmp_seq=229 ttl=62 time=0.067 ms
+[1798095030.251850] 64 bytes from 192.0.2.18: icmp_seq=230 ttl=62 time=0.084 ms
+[1798095030.355851] 64 bytes from 192.0.2.18: icmp_seq=231 ttl=62 time=0.090 ms
+[1798095030.463867] 64 bytes from 192.0.2.18: icmp_seq=232 ttl=62 time=0.152 ms
+[1798095030.568005] 64 bytes from 192.0.2.18: icmp_seq=233 ttl=62 time=0.192 ms
+[1798095030.671748] 64 bytes from 192.0.2.18: icmp_seq=234 ttl=62 time=0.089 ms
+[1798095030.775846] 64 bytes from 192.0.2.18: icmp_seq=235 ttl=62 time=0.087 ms
+[1798095030.880052] 64 bytes from 192.0.2.18: icmp_seq=236 ttl=62 time=0.273 ms
+[1798095030.987873] 64 bytes from 192.0.2.18: icmp_seq=237 ttl=62 time=0.096 ms
+[1798095031.095780] 64 bytes from 192.0.2.18: icmp_seq=238 ttl=62 time=0.105 ms
+[1798095031.203805] 64 bytes from 192.0.2.18: icmp_seq=239 ttl=62 time=0.096 ms
+[1798095031.307860] 64 bytes from 192.0.2.18: icmp_seq=240 ttl=62 time=0.091 ms
+[1798095031.411821] 64 bytes from 192.0.2.18: icmp_seq=241 ttl=62 time=0.102 ms
+[1798095031.515828] 64 bytes from 192.0.2.18: icmp_seq=242 ttl=62 time=0.121 ms
+[1798095031.619798] 64 bytes from 192.0.2.18: icmp_seq=243 ttl=62 time=0.086 ms
+[1798095031.723837] 64 bytes from 192.0.2.18: icmp_seq=244 ttl=62 time=0.082 ms
+[1798095031.831892] 64 bytes from 192.0.2.18: icmp_seq=245 ttl=62 time=0.175 ms
+[1798095031.935931] 64 bytes from 192.0.2.18: icmp_seq=246 ttl=62 time=0.097 ms
+[1798095032.039850] 64 bytes from 192.0.2.18: icmp_seq=247 ttl=62 time=0.092 ms
+[1798095032.147853] 64 bytes from 192.0.2.18: icmp_seq=248 ttl=62 time=0.085 ms
+[1798095032.251822] 64 bytes from 192.0.2.18: icmp_seq=249 ttl=62 time=0.112 ms
+[1798095032.359828] 64 bytes from 192.0.2.18: icmp_seq=250 ttl=62 time=0.087 ms
+
+--- 192.0.2.18 ping statistics ---
+250 packets transmitted, 95 received, +1 errors, 62% packet loss, time 26071ms
+rtt min/avg/max/mdev = 0.067/0.097/0.273/0.027 ms

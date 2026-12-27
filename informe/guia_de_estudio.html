@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de estudio: cómo funciona la red de ANDES CARGO</title>
+<style>
+:root{--ink:#12243a;--ink2:#4d5f73;--line:#d9e0e8;--soft:#f1f5f9;--night:#0d1f35;--sol:#257de0;--sol-soft:#d6e7fb;--sol-ink:#1757ac;--base:#f47230;--base-soft:#fde3d5;--base-ink:#a83f0c;
+--disp:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;--body:"Segoe UI",system-ui,-apple-system,sans-serif;--mono:"Cascadia Mono","Consolas",ui-monospace,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font:17px/1.65 var(--body);color:var(--ink);background:#fff}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:44px}h2{font-size:33px;margin-bottom:14px}h3{font-size:22px;margin:34px 0 8px}
+p{margin:0 0 14px}a{color:var(--sol-ink)}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:270px minmax(0,900px);gap:64px;max-width:1300px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 0;font-size:16px}
+nav b{font-family:var(--disp);font-size:20px;display:block;margin-bottom:12px}
+nav a{display:block;padding:5px 12px;color:var(--ink2);text-decoration:none;border-radius:6px}
+nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--sol-soft);color:var(--ink);font-weight:600}
+main{padding:52px 0 120px}section{padding-top:64px}
+main>p,section>p,section>ul,section>ol,details p{max-width:740px}
+li{margin-bottom:7px}
+code,.mono{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.lead{font-size:20px;color:var(--ink2)}
+.idea{background:var(--sol-soft);border-radius:10px;padding:16px 20px;margin:18px 0;max-width:740px}
+.idea p:last-child{margin:0}
+.fig{margin:20px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:700px;height:auto}
+svg text{font-family:var(--body);fill:var(--ink)}
+.cap{font-size:15px;color:var(--ink2);max-width:740px}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button,.btn{font:17px var(--disp);color:inherit;background:#fff;border:0;padding:8px 18px;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{border:2px solid var(--ink);border-radius:8px}.btn:hover{background:var(--soft)}.btn:disabled{opacity:.35;cursor:default}
+.nd{cursor:pointer}.nd rect{fill:#fff;stroke:var(--ink);stroke-width:2}.nd.rt rect{fill:var(--ink)}.nd.rt text{fill:#fff}.nd.isp rect{fill:#e5eaf0}
+.nd.pick rect{stroke:var(--sol);stroke-width:5}.nd text{text-anchor:middle;dominant-baseline:central;font-size:15px;pointer-events:none}
+.nd:focus-visible{outline:none}.nd:focus-visible rect{stroke:var(--sol);stroke-width:5}
+.out{border-top:2px solid var(--ink);padding:12px 0;min-height:112px;max-width:900px}.out strong{font-family:var(--disp);font-size:21px;display:block}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:16px 0}th{text-align:left;color:var(--ink2);font-weight:600;border-bottom:2px solid var(--ink);padding:7px 10px}td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.tw{overflow-x:auto}.tw table{min-width:620px}
+details{border-top:1px solid var(--line);max-width:820px}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 4px;font-weight:600}summary:hover{background:var(--soft)}details>div{padding:0 4px 12px 20px}
+pre{background:var(--night);color:#dbe6f2;border-radius:10px;padding:16px 20px;font:15px/1.6 var(--mono);overflow-x:auto;margin:12px 0;max-width:820px}
+pre mark{background:#2b5f9e;color:#fff;padding:1px 3px}pre i{font-style:normal;color:#8fa5bb}
+.see{margin:20px 0 0}
+.lay{display:flex;gap:3px;font-family:var(--disp);font-size:16px;margin:14px 0;min-height:76px}
+.lay div{background:#e5eaf0;padding:9px 12px;line-height:1.3;flex:0 1 auto;min-width:0}.lay div small{display:block;font:13px var(--mono);overflow-wrap:anywhere}
+.lay .d{background:var(--soft);flex:1 1 90px;box-shadow:inset 0 0 0 1px var(--line)}.lay .g{background:var(--base-soft)}.lay .o{background:#cfd8e2}.lay .c{background:var(--ink);color:#fff;flex:1 1 200px}
+.steps{border:2px solid var(--line);border-radius:12px;padding:20px 24px;margin:22px 0}
+.steps .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.steps h4{font:600 24px/1.25 var(--disp);margin:14px 0 6px}.steps #jT{min-height:112px;max-width:780px}
+input[type=search]{font:17px var(--body);padding:10px 14px;border:2px solid var(--ink);border-radius:8px;width:min(420px,100%)}
+dl.gl{margin:18px 0;max-width:820px}dl.gl div{display:grid;grid-template-columns:170px 1fr;gap:16px;border-top:1px solid var(--line);padding:9px 0}dl.gl dt{font-weight:600}dl.gl dd{margin:0}
+@media(max-width:980px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:20px 0 0;columns:2}nav b{column-span:all}main{padding-top:24px}h1{font-size:34px}h2{font-size:27px}.lay{flex-direction:column}dl.gl div{grid-template-columns:1fr;gap:0}}
+@media(max-width:520px){nav{columns:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}.wrap{display:block}section{padding-top:30px}pre,.steps,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body><div class="wrap">
+<nav id="toc" aria-label="Contenido"><b>Contenido</b></nav>
+<main>
+<h1>Cómo funciona la red de ANDES CARGO</h1>
+<p class="lead" style="margin-top:14px">Guía de estudio para entender cada pieza y poder explicarla con tus palabras. Los datos y salidas de comandos salen de tu laboratorio, versión 2.</p>
+<div class="idea"><p><b>La red en una frase.</b> Cinco sedes necesitan usar un sistema que está en Lima, y la red debe lograr tres cosas: que <b>lleguen</b>, que <b>nadie lea ni toque lo que no debe</b> y que <b>siga funcionando si algo falla</b>. Cada tecnología de esta guía resuelve una parte de eso.</p></div>
+<p>Si tienes poco tiempo, lee <a href="#mapa">El mapa</a>, <a href="#tuneles">Los túneles</a> y <a href="#fallas">Quién actúa en cada falla</a>.</p>
+
+<section id="mapa" data-t="El mapa"><h2>El mapa de la red</h2>
+<p>Haz clic en cualquier equipo para saber qué es y qué hace. Luego cambia de <b>Cables</b> a <b>Túneles</b>: es la misma red vista de dos maneras, y esa diferencia es la clave para entender los túneles.</p>
+<div class="seg" id="mSeg"><button data-v="c">Cables (lo físico)</button><button data-v="t">Túneles (lo lógico)</button></div>
+<div class="fig" id="map"></div><div class="out" id="mOut" aria-live="polite"></div></section>
+
+<section id="equipos" data-t="Los equipos"><h2>Los equipos</h2>
+<div class="tw"><table><thead><tr><th>Equipo</th><th>Qué hace</th><th>En tu red</th></tr></thead><tbody>
+<tr><td><b>PC</b></td><td>El equipo de un usuario.</td><td>15: una de ADMIN, una de OPERACIONES y una de INVITADOS en cada sede.</td></tr>
+<tr><td><b>Switch</b></td><td>Une equipos <b>dentro</b> de una sede. Trabaja con direcciones MAC y separa las VLAN.</td><td>6: uno por sede y dos en Lima.</td></tr>
+<tr><td><b>Router</b></td><td>Une redes <b>distintas</b> y decide por dónde sale cada paquete. Trabaja con direcciones IP.</td><td>6: dos en Lima y uno en cada agencia. También son firewall y extremo de los túneles.</td></tr>
+<tr><td><b>ISP</b></td><td>El proveedor de Internet. Es una red ajena: la usas, pero no la controlas ni confías en ella.</td><td>2 simulados: ISP-A (principal) e ISP-B (respaldo).</td></tr>
+<tr><td><b>Servidores</b></td><td>Ofrecen un servicio a los usuarios.</td><td>app-guías (<code>10.10.5.10</code>) y la base de datos PostgreSQL (<code>10.10.5.20</code>).</td></tr>
+<tr><td><b>NOC</b></td><td>Centro de monitoreo: vigila la red y avisa.</td><td><code>10.10.9.20</code>, con Prometheus, Grafana, Alertmanager, la API netops y el controlador SD-WAN.</td></tr>
+</tbody></table></div>
+<p>Las sedes no son iguales. Arequipa y Juliaca tienen <b>dos</b> proveedores. Callao y Cusco tienen <b>uno solo</b>: si falla, quedan aisladas. En Cusco se hizo a propósito para comparar.</p></section>
+
+<section id="direcciones" data-t="Direcciones IP"><h2>Las direcciones IP</h2>
+<p>Una dirección IP es como una dirección postal. La parte izquierda dice <b>en qué red</b> está el equipo; la derecha dice <b>cuál equipo</b> es. En <code>10.10.34.10/24</code>, el <code>/24</code> indica que los tres primeros números son la red (<code>10.10.34</code>) y el último es el equipo (<code>10</code>).</p>
+<p>Tu red usa un truco para no memorizar nada: el tercer número es <b>sede + VLAN</b>.</p>
+<div class="tw"><table><thead><tr><th>Sede</th><th>Número base</th><th>ADMIN (+1)</th><th>OPERACIONES (+2)</th><th>INVITADOS (+3)</th><th>GESTIÓN (+9)</th></tr></thead><tbody id="ipT"></tbody></table></div>
+<p>Lima tiene además la VLAN de SERVIDORES (+5): <code>10.10.5.0/24</code>.</p>
+<h3>Tres tipos de direcciones que no debes confundir</h3>
+<ul><li><b>Privadas</b> (<code>10.10.x.x</code>): las usan los equipos de la empresa. No sirven en Internet.</li>
+<li><b>Públicas</b> (<code>198.51.100.x</code> y <code>203.0.113.x</code>): las da cada ISP al router, una por enlace. Con ellas se construyen los túneles.</li>
+<li><b>De túnel</b> (<code>10.255.0.x</code>): las usan los dos extremos de cada túnel para hablarse.</li></ul>
+<h3>Gateway</h3><p>Es la puerta de salida de una red: la dirección del router dentro de ella, aquí siempre terminada en <code>.1</code>. Cuando una PC quiere llegar a una dirección que no es de su red, le entrega el paquete al gateway.</p>
+<h3>IPv6</h3><p>La red funciona con IPv4 e IPv6 a la vez. En <code>fd00:acd:0:1120::/64</code>, <code>11</code> es Arequipa y <code>20</code> es la VLAN. Las PC se la configuran solas con el prefijo que anuncia el router (SLAAC). La excepción es ADMIN de Lima, que la recibe por DHCPv6.</p></section>
+
+<section id="vlan" data-t="VLAN y switches"><h2>VLAN: varias redes en un mismo switch</h2>
+<p>Sin VLAN, todos los equipos de un switch están en la misma red y un invitado puede tocar cualquier equipo. Una <b>VLAN</b> divide el switch en varios switches virtuales separados.</p>
+<div class="fig" id="vFig"></div>
+<ul><li><b>Puerto de acceso:</b> va a una PC y pertenece a una sola VLAN. La PC no sabe que existen las VLAN.</li>
+<li><b>Puerto troncal:</b> va al router y lleva todas las VLAN por un solo cable. Para no mezclarlas, el switch pone a cada trama una <b>etiqueta 802.1Q</b> con el número de VLAN.</li>
+<li><b>Subinterfaz:</b> el router separa ese cable en puertos virtuales, por ejemplo <code>eth3.20</code> para la VLAN 20. Cada una es el gateway de su VLAN.</li></ul>
+<p>Consecuencia importante: para pasar de una VLAN a otra hay que pasar <b>por el router</b>, y ahí está el firewall, que decide si se permite.</p>
+<div class="see"><details><summary>Compruébalo: las VLAN del switch de Arequipa</summary><div><pre><i>docker exec clab-andes2-sw-aqp bridge vlan</i>
+eth1   10, 20, 30, 99     <i>← troncal, hacia el router</i>
+eth2   10 PVID Untagged   <i>← PC de ADMIN</i>
+eth3   20 PVID Untagged   <i>← PC de OPERACIONES</i>
+eth4   30 PVID Untagged   <i>← PC de INVITADOS</i></pre><p>Salida resumida.</p></div></details></div></section>
+
+<section id="tuneles" data-t="Los túneles"><h2>Los túneles, paso a paso</h2>
+<h3 style="margin-top:0">El problema</h3>
+<p>Una PC de Arequipa (<code>10.10.34.10</code>) quiere hablar con el servidor de Lima (<code>10.10.5.10</code>). Entre ambos está el ISP, y hay dos dificultades:</p>
+<ol><li><b>El ISP no sabe llegar a <code>10.10.5.10</code>.</b> Es una dirección privada de tu empresa: para él no existe.</li><li><b>El ISP puede leer todo</b> lo que pasa por sus equipos.</li></ol>
+<div class="idea"><p><b>La idea: un sobre dentro de otro.</b> Quieres enviar una carta interna que dice «para la oficina 5». El correo no conoce tus oficinas. Entonces la metes en un sobre que dice «de la sede Arequipa a la sede Lima», direcciones que el correo sí conoce. En Lima abren el sobre y entregan la carta en la oficina 5.</p><p>Eso es un túnel: <b>poner un paquete dentro de otro paquete</b>. No hay ningún cable especial.</p></div>
+<h3>Los dos ingredientes: GRE e IPsec</h3>
+<div class="tw"><table><thead><tr><th></th><th>GRE</th><th>IPsec</th></tr></thead><tbody>
+<tr><td><b>En la comparación</b></td><td>El sobre</td><td>La caja fuerte donde viaja</td></tr>
+<tr><td><b>Resuelve</b></td><td>Que el paquete llegue</td><td>Que nadie lo lea ni lo altere</td></tr>
+<tr><td><b>Cómo</b></td><td>Agrega una cabecera con las direcciones públicas de los dos routers</td><td>Cifra todo lo que va después de esa cabecera</td></tr>
+<tr><td><b>Por sí solo</b></td><td>Funciona, pero el ISP lee el contenido (así era la línea base)</td><td>Cifra, pero en este laboratorio no da una interfaz donde usar OSPF</td></tr></tbody></table></div>
+<p>Por eso se usan juntos: <b>GRE sobre IPsec</b>.</p>
+
+<h3>Sigue un paquete real</h3>
+<p>Este es un ping de Arequipa a Lima, capturado en cada punto de tu red. Una consulta de guías hace el mismo viaje. Avanza y fíjate en cómo cambia el paquete.</p>
+<div class="steps"><div class="top"><span class="mono" id="jN"></span><span><button class="btn" id="jP">Anterior</button> <button class="btn" id="jX">Siguiente</button></span></div>
+<div class="fig" id="jFig" style="margin:14px 0 0"></div><h4 id="jH"></h4><div id="jT" aria-live="polite"></div><div class="lay" id="jL"></div><p class="cap" id="jC" style="margin:0"></p></div>
+<p>Dos números lo resumen. El paquete medía <b>528 bytes</b> en la PC y <b>588</b> en el ISP: esos 60 son el sobre y la caja fuerte. Y el servidor lo recibió con <b>TTL 62</b>: salió con 64 y cada router resta 1. Solo se contaron R-AQP y R-HQ1. Para el paquete interior, <b>el ISP no existió</b>.</p>
+
+<h3>Entonces, ¿qué es <code>gre2</code>?</h3>
+<p>Es una interfaz del router, como <code>eth1</code>, pero virtual. El router la usa como si fuera un cable directo a Lima. Compara:</p>
+<div class="tw"><table><thead><tr><th>Interfaz de R-AQP</th><th>Qué es</th><th>Dirección</th><th>Al otro lado</th></tr></thead><tbody>
+<tr><td><code>eth1</code></td><td>Cable real a ISP-A</td><td><code>198.51.100.10</code> (pública)</td><td>ISP-A</td></tr>
+<tr><td><code>eth2</code></td><td>Cable real a ISP-B</td><td><code>203.0.113.6</code> (pública)</td><td>ISP-B</td></tr>
+<tr><td><code>gre2</code> (T2)</td><td>Túnel que viaja por <code>eth1</code></td><td><code>10.255.0.3</code> (de túnel)</td><td>R-HQ1, <code>10.255.0.2</code></td></tr>
+<tr><td><code>gre3</code> (T3)</td><td>Túnel que viaja por <code>eth2</code></td><td><code>10.255.0.5</code> (de túnel)</td><td>R-HQ2, <code>10.255.0.4</code></td></tr></tbody></table></div>
+<p>Crear el túnel son dos líneas. En <code>local</code> y <code>remote</code> están las direcciones del sobre:</p>
+<pre>ip link add gre2 type gre <mark>local 198.51.100.10 remote 198.51.100.2</mark> ttl 64 tos inherit
+ip link set gre2 mtu 1400 up</pre>
+<p>El <code>mtu 1400</code> deja espacio para el sobre: un cable normal acepta 1500 bytes, y si el paquete interior midiera 1500, con el sobre ya no cabría.</p>
+
+<h3>Los seis túneles</h3>
+<div class="tw"><table id="tT"></table></div>
+<p>Todos terminan en Lima: es un diseño en <b>estrella</b>. El costo indica la preferencia: 10 es el principal y 100, el respaldo.</p>
+
+<h3>Cómo se ponen de acuerdo los routers para cifrar</h3>
+<ol><li><b>Se identifican.</b> Cada router muestra su certificado X.509, como un DNI firmado por una autoridad propia de la empresa. Así no hay contraseñas compartidas.</li>
+<li><b>Crean una clave secreta.</b> Con un intercambio Diffie-Hellman (ECP-384) ambos calculan la misma clave sin enviarla por la red. De estos dos pasos se encarga <b>IKEv2</b>.</li>
+<li><b>Abren un canal cifrado en cada sentido.</b> Cada canal se llama <b>SA</b> y tiene un número, el SPI. Los datos viajan en paquetes <b>ESP</b> cifrados con AES-256-GCM, que además detecta si alguien los modificó.</li>
+<li><b>Renuevan la clave</b> cada hora aproximadamente.</li></ol>
+<p>Además, el firewall descarta cualquier paquete GRE que no haya llegado cifrado. Si IPsec fallara, el túnel dejaría de funcionar antes que enviar datos en claro.</p>
+<div class="see"><details><summary>Compruébalo: el canal cifrado es el mismo que ve el ISP</summary><div><pre><i>docker exec clab-andes2-r-aqp swanctl --list-sas</i>
+t2-r-hq1: ESTABLISHED, IKEv2
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384
+  gre: INSTALLED, TRANSPORT
+    out <mark>cfa370b4</mark>, 16577677 bytes, 68297 packets
+
+<i>Captura dentro del ISP-A:</i>
+198.51.100.10 > 198.51.100.2: ESP(spi=0x<mark>cfa370b4</mark>,seq=0x1160d), length 568</pre><p>El número marcado coincide: es el mismo canal visto desde el router y desde el ISP. A ti te saldrá otro, porque cambia al renovar la clave.</p></div></details></div>
+
+<h3>Dudas frecuentes sobre los túneles</h3>
+<details><summary>¿El túnel es un cable aparte?</summary><div><p>No. T2 viaja por el mismo cable que va a ISP-A. Si ese cable se corta, T2 cae con él. Por eso el respaldo T3 va por <b>otro</b> proveedor.</p></div></details>
+<details><summary>¿Túnel y VPN son lo mismo?</summary><div><p>Casi. Un túnel solo mete un paquete dentro de otro. Una VPN es una red privada sobre una red ajena; aquí se logra con túneles más cifrado. «VPN de sitio a sitio con GRE sobre IPsec» es el nombre completo.</p></div></details>
+<details><summary>¿Todo el tráfico pasa por el túnel?</summary><div><p>No. Solo el que va <b>a otra sede</b>. Cuando un invitado de Arequipa navega por Internet, sale directo por ISP-A con NAT, sin pasar por Lima.</p></div></details>
+<details><summary>¿Cómo hablan dos agencias entre sí?</summary><div><p>No hay túnel directo entre agencias: el camino pasa por Lima. Además, el firewall no permite que los usuarios lleguen a equipos de otra sede; solo a los servicios de Lima que les corresponden.</p></div></details>
+<details><summary>¿Por qué no usar solo IPsec?</summary><div><p>OSPF necesita una interfaz entre los routers para descubrir a sus vecinos. IPsec puede ofrecerla con interfaces XFRM, pero el kernel de WSL2 no las tiene. GRE da esa interfaz e IPsec la cifra.</p></div></details>
+<details><summary>¿Qué es «modo transporte»?</summary><div><p>IPsec puede agregar su propio sobre (modo túnel) o usar el que ya existe (modo transporte). Como GRE ya puso el sobre, basta el modo transporte y se ahorran bytes.</p></div></details>
+</section>
+
+<section id="ospf" data-t="OSPF: elegir el camino"><h2>OSPF: cómo se elige el camino</h2>
+<p>Con los túneles ya hay caminos. Falta que cada router sepa cuál usar. <b>OSPF</b> es el protocolo con el que los routers de la empresa se cuentan qué redes conocen y calculan la ruta más barata, como un GPS que se actualiza solo.</p>
+<div class="fig" id="oFig"></div>
+<p>Cada enlace tiene un <b>costo</b> y gana la suma menor. De Arequipa al servidor: por T2 es 10 del túnel + 10 de la red de Lima = <b>20</b>; por T3 es 100 + 10 = <b>110</b>. Gana T2. Si T2 desaparece, OSPF usa T3.</p>
+<ul><li><b>Vecinos:</b> dos routers que se saludan con OSPF. El estado <code>Full</code> significa que ya compartieron todo.</li>
+<li><b>Áreas:</b> OSPF divide la red en zonas. Lima y Callao están en el área 0 (la central), Arequipa en la 10, Juliaca y Cusco en la 20.</li>
+<li><b>Resumen:</b> en vez de anunciar cada red de Arequipa, los routers de Lima anuncian una sola: <code>10.10.32.0/19</code>. Las tablas quedan más cortas.</li></ul>
+<div class="see"><details><summary>Compruébalo: qué camino usa Arequipa</summary><div><pre><i>docker exec clab-andes2-r-aqp ip route get 10.10.5.10</i>
+10.10.5.10 via 10.255.0.2 dev <mark>gre2</mark>
+
+<i>docker exec clab-andes2-r-aqp vtysh -c "show ip ospf neighbor"</i>
+10.255.255.1   Full/-   gre2      <i>← R-HQ1</i>
+10.255.255.2   Full/-   gre3      <i>← R-HQ2</i></pre><p>Segunda salida resumida.</p></div></details></div></section>
+
+<section id="bfd" data-t="BFD: detectar rápido"><h2>BFD: enterarse rápido de una caída</h2>
+<p>OSPF también detecta caídas, pero puede tardar hasta 40 segundos: espera ese tiempo sin saludos antes de dar por perdido a un vecino. <b>BFD</b> es un pulso muy rápido entre los dos extremos del túnel: un aviso cada 0,3 segundos. Si faltan 3 seguidos, le avisa a OSPF.</p>
+<p>La diferencia medida al cortar ISP-A en Arequipa: <b>0,7 s</b> sin servicio con BFD y <b>37,1 s</b> sin él. En las pruebas del proyecto original fueron 0,7 s y 29,8 s.</p>
+<div class="idea"><p><b>Para recordar.</b> BFD <b>detecta</b>, OSPF <b>decide</b>. BFD no conoce rutas; solo dice «este enlace murió».</p></div></section>
+
+<section id="bgp" data-t="BGP y NAT: salir a Internet"><h2>BGP y NAT: la salida a Internet</h2>
+<p><b>BGP</b> es el protocolo con el que hablan empresas y proveedores distintos. Cada uno es un <b>sistema autónomo (AS)</b> con su número: ANDES es 65100, ISP-A es 64501 e ISP-B es 64502.</p>
+<p>¿Por qué no OSPF también aquí? OSPF comparte todo el detalle de la red, y eso solo conviene entre routers propios. BGP permite decidir qué se anuncia y a quién se prefiere:</p>
+<ul><li><b>Para salir</b> se prefiere ISP-A (<code>local-preference 200</code>, contra 100 de ISP-B).</li>
+<li><b>Para entrar</b> se desalienta ISP-B alargando artificialmente su camino (<code>as-path prepend</code>).</li>
+<li>Solo se anuncia el bloque público de la empresa, <code>192.0.2.128/27</code>. Así los ISP no usan a ANDES como paso entre ellos.</li></ul>
+<p>Solo los dos routers de Lima usan BGP. Las agencias salen con una ruta fija hacia su proveedor.</p>
+<h3>NAT</h3><p>Las direcciones <code>10.10.x.x</code> no sirven en Internet. Al salir, el router cambia la dirección privada por una pública y recuerda el cambio para devolver la respuesta. En Lima, R-HQ1 usa <code>192.0.2.129</code>.</p>
+<p>De ahí sale un límite conocido: si cae ISP-A, las conexiones <b>nuevas</b> salen por ISP-B en 1 segundo, pero las <b>ya abiertas</b> se cortan unos 14 segundos, porque su traducción estaba en R-HQ1.</p></section>
+
+<section id="vrrp" data-t="VRRP: gateway de respaldo"><h2>VRRP: un gateway que no se cae</h2>
+<p>Las PC tienen configurado <b>un</b> gateway. Si ese router muere, no saben ir a otro. En Lima hay dos routers, y <b>VRRP</b> hace que compartan una dirección virtual.</p>
+<div class="fig" id="rFig"></div>
+<p>R-HQ1 (prioridad 150) tiene la dirección <code>.1</code> y avisa cada medio segundo que sigue vivo. Si se calla, R-HQ2 (prioridad 100) toma la <code>.1</code>. Las PC no cambian nada. Al caer el gateway de Lima el corte fue de <b>1,6 s</b> en esta versión (1,5 s en la original).</p>
+<div class="see"><details><summary>Compruébalo: quién tiene la dirección virtual</summary><div><pre><i>docker exec clab-andes2-r-hq1 ip -br addr show eth2.10</i>
+eth2.10  UP  10.10.1.2/24 <mark>10.10.1.1/24</mark>
+
+<i>docker exec clab-andes2-r-hq2 ip -br addr show eth2.10</i>
+eth2.10  UP  10.10.1.3/24</pre></div></details></div></section>
+
+<section id="ether" data-t="EtherChannel"><h2>EtherChannel: dos cables como uno</h2>
+<p>Los usuarios de Lima están en SW-HQ2 y los servidores en SW-HQ. Con un solo cable entre ambos, un corte los separa. Con dos cables sueltos se formaría un bucle, o habría que dejar uno bloqueado. <b>EtherChannel</b> los une en una sola interfaz lógica, <code>po1</code>.</p>
+<p>El protocolo <b>LACP</b> manda un aviso por segundo en cada cable. Así descubre incluso un cable que parece conectado pero no pasa datos.</p>
+<ul><li>Un cable cortado: <b>0,0 s</b> sin servicio.</li><li>Un cable que falla en silencio: <b>3,0 s</b> como máximo en la prueba.</li></ul>
+<p>Cada conversación usa un solo cable. Ganas respaldo y capacidad total, no velocidad para una sola descarga.</p>
+<div class="see"><details><summary>Compruébalo: los dos cables activos</summary><div><pre><i>docker exec clab-andes2-sw-hq grep -E "Number of ports|Slave Interface|MII Status" //proc/net/bonding/po1</i></pre><p>Debe decir <code>Number of ports: 2</code> y mostrar <code>eth3</code> y <code>eth4</code> con estado <code>up</code>.</p></div></details></div></section>
+
+<section id="firewall" data-t="Firewall"><h2>El firewall: quién puede entrar a qué</h2>
+<p>Cada router tiene un firewall (<b>nftables</b>) con una regla de oro: <b>lo que no está permitido, se bloquea</b>. Es el principio de mínimo privilegio.</p>
+<div class="tw"><table><thead><tr><th>Quién</th><th>Sistema de guías</th><th>Base de datos</th><th>Internet</th><th>Routers y otras sedes</th></tr></thead><tbody>
+<tr><td><b>ADMIN</b></td><td>Sí</td><td>Sí</td><td>Sí</td><td>No</td></tr><tr><td><b>OPERACIONES</b></td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr><tr><td><b>INVITADOS</b></td><td>No</td><td>No</td><td>Sí</td><td>No</td></tr><tr><td><b>NOC</b></td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí, para administrar</td></tr></tbody></table></div>
+<ul><li><b>Recuerda conexiones:</b> si una consulta fue permitida, su respuesta pasa sola. Eso es un firewall con estado.</li>
+<li><b>Contra suplantación:</b> si desde la VLAN 30 llega un paquete que dice ser de otra red, se descarta.</li></ul>
+<p>VLAN y firewall se necesitan: la VLAN <b>separa</b> y el firewall <b>decide</b> qué cruza.</p></section>
+
+<section id="qos" data-t="QoS"><h2>QoS: quién pasa primero</h2>
+<p>Cuando el enlace se llena, los paquetes hacen fila. Sin QoS hay una sola fila y una consulta de guías espera detrás de la descarga de un invitado. <b>QoS</b> crea varias filas, como la caja preferencial de un banco.</p>
+<ol><li><b>Marcar.</b> El router mira de dónde viene y a dónde va cada paquete y le pone una marca (<b>DSCP</b>): AF31 a guías, CS1 a invitados, CS6 al control de la red.</li>
+<li><b>Conservar.</b> Al entrar al túnel el contenido se cifra, así que la marca se copia al sobre (<code>tos inherit</code>).</li>
+<li><b>Encolar.</b> En la salida, <b>HTB</b> reparte el ancho de banda por clase y <b>fq_codel</b> evita filas largas.</li></ol>
+<p>Con el enlace lleno, el sistema de guías pasó de <b>354 ms a 12 ms</b>, y los invitados siguieron usando unos 47 Mbps. QoS no aumenta la velocidad: <b>ordena</b> la espera. Y solo ordena lo que la sede envía, no lo que descarga.</p></section>
+
+<section id="sdwan" data-t="SD-WAN"><h2>SD-WAN: esquivar un enlace lento</h2>
+<p>BFD detecta un enlace <b>muerto</b>. Pero un enlace puede estar vivo y funcionar mal: lento o con pérdidas. Para BFD está bien, y OSPF lo sigue usando porque su costo no cambió.</p>
+<p>El <b>controlador SD-WAN</b>, un programa en el NOC, mide sin parar los túneles de Arequipa y Juliaca, las dos sedes que tienen alternativa. Si el principal supera 100 ms de retardo, 30 ms de variación o 5 % de pérdida en dos mediciones seguidas, y el otro está bien, cambia el <b>costo de OSPF</b> para que el tráfico use el otro túnel. Regresa tras cinco mediciones buenas seguidas.</p>
+<ul><li>En la prueba cambió de proveedor en <b>4,9 s</b> y la respuesta bajó de 474 ms a 12 ms.</li>
+<li>Si el controlador se apaga, la red sigue con la última ruta elegida. Decide el camino, pero los datos no pasan por él.</li></ul>
+<p>Es un SD-WAN básico: elige un camino por sede, no por aplicación. No es el producto de Cisco.</p></section>
+
+<section id="noc" data-t="Monitoreo y API"><h2>El monitoreo y la API</h2>
+<div class="tw"><table><thead><tr><th>Herramienta</th><th>Qué hace</th></tr></thead><tbody>
+<tr><td><b>Exportadores</b></td><td>Programas pequeños en cada router que publican sus números: tráfico, túneles, vecinos.</td></tr>
+<tr><td><b>Blackbox</b></td><td>Prueba desde fuera, como un usuario: hace ping y abre la página del sistema.</td></tr>
+<tr><td><b>Prometheus</b></td><td>Pregunta a todos cada 5 segundos, guarda los datos y evalúa las reglas de alerta.</td></tr>
+<tr><td><b>Alertmanager</b></td><td>Recibe las alertas, las agrupa y las envía.</td></tr>
+<tr><td><b>Grafana</b></td><td>Dibuja los datos en el tablero (<code>localhost:3001</code>).</td></tr>
+<tr><td><b>API netops</b></td><td>Permite operar la red con peticiones web, por ejemplo vaciar un túnel antes de darle mantenimiento (<code>localhost:8010/docs</code>).</td></tr></tbody></table></div>
+<p>Las fallas se detectaron en unos <b>22 segundos</b> de media. No es lento por error: la mayoría de las reglas espera de 10 a 15 segundos para confirmar que la falla es real y evitar falsas alarmas. El servicio se recupera antes; la alerta es para las personas.</p></section>
+
+<section id="docker" data-t="Docker y Containerlab"><h2>Docker y Containerlab: dónde vive todo</h2>
+<ul><li><b>Contenedor:</b> un Linux pequeño y aislado. Cada equipo de la red es uno; hay 40 en total.</li>
+<li><b>Containerlab:</b> lee un archivo con la lista de equipos y cables, enciende los contenedores y los conecta.</li>
+<li><b>generate.py:</b> el inventario. De ahí se generan las configuraciones; nadie las escribe a mano. Eso es <b>red como código</b>.</li></ul>
+<p>El laboratorio es virtual, pero el software es real:</p>
+<div class="tw"><table><thead><tr><th>Función</th><th>Programa</th></tr></thead><tbody>
+<tr><td>OSPF, BGP y BFD</td><td>FRRouting (FRR)</td></tr><tr><td>IPsec e IKEv2</td><td>strongSwan</td></tr><tr><td>VRRP</td><td>keepalived</td></tr><tr><td>Firewall y NAT</td><td>nftables</td></tr><tr><td>Túneles GRE, VLAN, EtherChannel y QoS</td><td>El propio kernel de Linux</td></tr></tbody></table></div>
+<p>La interfaz <code>eth0</code> de cada contenedor es la red de administración de Docker. No es parte de la red de la empresa, y el firewall de los routers impide que el tráfico pase por ella.</p></section>
+
+<section id="fallas" data-t="Quién actúa en cada falla"><h2>Quién actúa en cada falla</h2>
+<p>Esta tabla une todo. Si la entiendes, puedes responder casi cualquier pregunta sobre redundancia.</p>
+<div class="tw"><table><thead><tr><th>Qué pasa</th><th>Quién lo nota</th><th>Quién lo resuelve</th><th>Tiempo sin servicio</th></tr></thead><tbody>
+<tr><td>R-HQ1 pierde su conexión con la red de Lima</td><td>VRRP: R-HQ1 deja de avisar</td><td>R-HQ2 toma la dirección <code>.1</code></td><td>1,6 s</td></tr>
+<tr><td>Arequipa pierde ISP-A</td><td>BFD</td><td>OSPF pasa de T2 a T3</td><td>0,7 s</td></tr>
+<tr><td>Lima pierde ISP-A</td><td>BFD avisa a BGP</td><td>BGP sale por ISP-B</td><td>1,0 s (conexiones nuevas)</td></tr>
+<tr><td>ISP-A está lento, no caído</td><td>Controlador SD-WAN</td><td>Cambia el costo y OSPF mueve el tráfico</td><td>No se corta; va lento 4,9 s</td></tr>
+<tr><td>Se corta un cable entre switches</td><td>El switch, al perder la señal</td><td>EtherChannel usa el otro cable</td><td>0,0 s</td></tr>
+<tr><td>El enlace se llena</td><td>Nadie necesita notarlo</td><td>QoS da prioridad a guías</td><td>No se corta</td></tr>
+<tr><td>Cusco pierde su enlace</td><td>BFD y la alerta del NOC</td><td><b>Nadie:</b> no hay otro camino</td><td>Lo que dure la falla y algo más</td></tr>
+<tr><td>Muere R-HQ1 por completo</td><td>VRRP, BFD y el NOC</td><td>R-HQ2 atiende a Lima, Arequipa y Juliaca. <b>Callao y Cusco quedan aisladas:</b> su único túnel termina en R-HQ1</td><td>No se probó</td></tr>
+<tr><td>Muere SW-HQ</td><td>El NOC también queda aislado</td><td><b>Nadie:</b> es un punto único de falla</td><td>Hasta repararlo (no se probó)</td></tr></tbody></table></div></section>
+
+<section id="repaso" data-t="Ponte a prueba"><h2>Ponte a prueba</h2>
+<p>Responde en voz alta antes de abrir cada respuesta.</p><div id="qz"></div></section>
+
+<section id="glosario" data-t="Glosario"><h2>Glosario</h2>
+<input type="search" id="gq" placeholder="Buscar, por ejemplo: SPI" aria-label="Buscar en el glosario"><dl class="gl" id="gl"></dl><p id="g0" hidden>No hay coincidencias.</p></section>
+</main></div>
+<script>
+"use strict";
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p,x)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(x!=null)n.textContent=x;p&&p.append(n);return n};
+const svg=(q,w,h,l)=>{$(q).innerHTML="";return el("svg",{viewBox:`0 0 ${w} ${h}`,role:"group","aria-label":l},$(q))};
+const box=(s,x,y,w,h,t,sub,c="")=>{const g=el("g",{class:"nd "+c,style:"cursor:inherit"},s);el("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:6},g);el("text",{x,y:sub?y-9:y,style:"font-weight:600"},g,t);if(sub)el("text",{x,y:y+11,style:"font-size:13px"},g,sub);return g};
+const txt=(s,x,y,t,o="")=>el("text",{x,y,style:"font-size:15px;"+o},s,t);
+/* índice */
+$$("section").forEach(s=>{const a=document.createElement("a");a.href="#"+s.id;a.textContent=s.dataset.t;$("#toc").append(a)});
+const mark=()=>{let c=null;$$("section").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)c=s.id});$$("#toc a").forEach(a=>a.getAttribute("href")==="#"+c?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};addEventListener("scroll",mark,{passive:true});mark();
+
+/* mapa */
+{const s=svg("#map",1000,600,"Mapa de la red"),N={},C=[],T=[];
+ el("rect",{x:6,y:6,width:334,height:588,rx:10,fill:"#f1f5f9"},s);txt(s,22,34,"Lima, sede central","font:600 18px var(--disp)");
+ const P={"pc-hq":[90,90,136,36,"PC de Lima"],"sw-hq2":[90,190,110,38,"SW-HQ2"],"sw-hq":[90,320,110,38,"SW-HQ"],app:[90,430,136,36,"app-guías"],db:[90,490,136,36,"Base de datos"],noc:[90,550,136,36,"NOC"],"r-hq1":[270,200,100,48,"R-HQ1","rt"],"r-hq2":[270,440,100,48,"R-HQ2","rt"],"isp-a":[500,190,120,56,"ISP-A","isp"],"isp-b":[500,440,120,56,"ISP-B","isp"],inet:[500,60,120,40,"Internet","isp"]};
+ [["cd","Callao"],["cus","Cusco"],["aqp","Arequipa"],["jul","Juliaca"]].forEach(([k,n],i)=>{const y=6+i*149;el("rect",{x:660,y,width:334,height:141,rx:10,fill:"#f1f5f9"},s);txt(s,790,y+28,n,"font:600 18px var(--disp)");P["r-"+k]=[728,y+82,96,46,"R-"+k.toUpperCase(),"rt"];P["sw-"+k]=[842,y+82,96,36,"SW-"+k.toUpperCase()];P["pc-"+k]=[942,y+82,78,36,"3 PC"]});
+ const L=(a,b,dx=0)=>el("line",{x1:P[a][0]+dx,y1:P[a][1],x2:P[b][0]+dx,y2:P[b][1],stroke:"#7c8da0","stroke-width":3},s);
+ L("pc-hq","sw-hq2");L("sw-hq2","sw-hq",-9);L("sw-hq2","sw-hq",9);el("path",{d:"M40 320H14V550M14 430H24M14 490H24M14 550H24",fill:"none",stroke:"#7c8da0","stroke-width":3},s);L("sw-hq","r-hq1");L("sw-hq","r-hq2");L("r-hq1","r-hq2");["cd","cus","aqp","jul"].forEach(k=>{L("r-"+k,"sw-"+k);L("sw-"+k,"pc-"+k)});
+ [["r-hq1","isp-a"],["r-hq2","isp-b"],["isp-a","r-cd"],["isp-a","r-cus"],["isp-a","r-aqp"],["isp-a","r-jul"],["isp-b","r-aqp"],["isp-b","r-jul"],["isp-a","isp-b"],["isp-a","inet"]].forEach(([a,b])=>C.push(L(a,b)));
+ [["T1","r-hq1","cd",120],["T6","r-hq1","cus",205],["T2","r-hq1","aqp",290],["T4","r-hq1","jul",345],["T3","r-hq2","aqp",420],["T5","r-hq2","jul",540]].forEach(([t,a,b,m])=>{const A=P[a],B=P["r-"+b],g=el("g",{},s);el("path",{d:`M${A[0]} ${A[1]}Q480 ${m} ${B[0]} ${B[1]}`,fill:"none",stroke:t==="T3"||t==="T5"?"#6aabf1":"#257de0","stroke-width":5,"stroke-dasharray":t==="T3"||t==="T5"?"12 7":""},g);
+  const q=t==="T3"?.6:t==="T4"?.8:.72,x=(1-q)*(1-q)*A[0]+2*q*(1-q)*480+q*q*B[0],y=(1-q)*(1-q)*A[1]+2*q*(1-q)*m+q*q*B[1];el("rect",{x:x-17,y:y-13,width:34,height:26,rx:5,fill:"#fff",stroke:"#257de0"},g);el("text",{x,y:y+6,"text-anchor":"middle",style:"font:600 16px var(--disp)"},g,t);T.push(g)});
+ const D={"pc-hq":["PC de Lima","Tres equipos: ADMIN, OPERACIONES e INVITADOS, cada uno en su VLAN. Usan como gateway la dirección virtual terminada en .1."],"sw-hq2":["SW-HQ2, switch de usuarios","Conecta las PC de Lima. Se une a SW-HQ con dos cables que trabajan como uno (EtherChannel)."],"sw-hq":["SW-HQ, switch principal de Lima","Conecta los dos routers, los servidores y el NOC. Es un punto único de falla: si muere, Lima queda sin red."],app:["app-guías, 10.10.5.10","El sistema que registra y consulta encomiendas. Es la razón por la que existe toda la red. Escucha en el puerto 8080."],db:["Base de datos, 10.10.5.20","PostgreSQL. Guarda las guías. Solo la alcanzan la aplicación, ADMIN y el NOC."],noc:["NOC, 10.10.9.20","Centro de monitoreo, en la VLAN 99. Aquí viven Prometheus, Grafana, la API netops y el controlador SD-WAN."],
+ "r-hq1":["R-HQ1, router principal de Lima","Tiene el gateway de Lima, habla BGP con ISP-A y es el extremo de los túneles T1, T2, T4 y T6."],"r-hq2":["R-HQ2, router de respaldo de Lima","Toma el gateway si R-HQ1 muere. Habla BGP con ISP-B y es el extremo de los túneles de respaldo T3 y T5."],"isp-a":["ISP-A, proveedor principal","Red ajena (AS 64501). Transporta los paquetes sin poder leer lo que va dentro de los túneles."],"isp-b":["ISP-B, proveedor de respaldo","Red ajena (AS 64502). Solo conecta Lima, Arequipa y Juliaca."],inet:["Internet","Un servidor web simulado, 192.0.2.18, para probar la navegación."],
+ "r-cd":["R-CD, router de Callao","Un solo proveedor y un solo túnel (T1). Está en el área 0 de OSPF, igual que Lima."],"r-cus":["R-CUS, router de Cusco","Un solo proveedor y un solo túnel (T6). Sin respaldo a propósito, para comparar."],"r-aqp":["R-AQP, router de Arequipa","Dos proveedores y dos túneles: T2 por ISP-A (principal) y T3 por ISP-B (respaldo)."],"r-jul":["R-JUL, router de Juliaca","Dos proveedores y dos túneles: T4 por ISP-A (principal) y T5 por ISP-B (respaldo)."]};
+ for(const k in P){const [x,y,w,h,t,c]=P[k],g=el("g",{class:"nd "+(c||""),tabindex:0,role:"button","aria-label":t+(k.length>3&&k.includes("-")?" "+k:"")},s);el("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:6},g);el("text",{x,y},g,t);N[k]=g;
+  const f=()=>{Object.values(N).forEach(n=>n.classList.remove("pick"));g.classList.add("pick");const [a,b]=k.split("-"),d=D[k]||(a==="sw"?[t+", switch de la agencia","Conecta las tres PC de la agencia y separa sus VLAN. Lleva todas las VLAN al router por un solo cable troncal."]:["PC de la agencia","Tres equipos: ADMIN, OPERACIONES e INVITADOS. Cada uno está en su propia VLAN y tiene permisos distintos."]);$("#mOut").innerHTML=`<strong>${d[0]}</strong>${d[1]}`};
+  g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}}
+ const set=v=>{$$("#mSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));const t=v==="t";C.forEach(l=>l.style.opacity=t?.15:1);T.forEach(l=>l.style.display=t?"":"none");["isp-a","isp-b","inet"].forEach(k=>N[k].style.opacity=t?.3:1);Object.values(N).forEach(n=>n.classList.remove("pick"));
+  $("#mOut").innerHTML=t?"<strong>Vista lógica: lo que creen los routers</strong>Cada router de agencia se ve unido directamente a Lima. El proveedor desaparece. Línea continua: túnel principal. Punteada: respaldo.":"<strong>Vista física: los cables que existen</strong>Ninguna agencia tiene un cable directo a Lima. Todas llegan a través de un proveedor."};
+ $$("#mSeg button").forEach(b=>b.onclick=()=>set(b.dataset.v));set("c")}
+
+/* direcciones */
+$("#ipT").innerHTML=[["Lima",0],["Callao",16],["Arequipa",32],["Juliaca",64],["Cusco",80]].map(([n,b])=>`<tr><td><b>${n}</b></td><td>${b}</td>${[1,2,3,9].map(v=>`<td><code>10.10.${b+v}.0</code></td>`).join("")}</tr>`).join("");
+
+/* VLAN */
+{const s=svg("#vFig",900,250,"VLAN en Arequipa");const c=["#257de0","#12243a","#f47230"];
+ [["ADMIN","VLAN 10"],["OPERACIONES","VLAN 20"],["INVITADOS","VLAN 30"]].forEach(([n,v],i)=>{const y=45+i*80;el("path",{d:`M150 ${y}H330`,stroke:c[i],"stroke-width":4},s);box(s,85,y,150,50,n,v);el("path",{d:`M450 ${112+i*13}H720`,stroke:c[i],"stroke-width":4},s)});
+ el("rect",{x:330,y:15,width:120,height:220,rx:8,fill:"#fff",stroke:"#12243a","stroke-width":2},s);el("text",{x:390,y:130,"text-anchor":"middle",style:"font:600 18px var(--disp)"},s,"SW-AQP");
+ el("rect",{x:462,y:98,width:246,height:54,rx:27,fill:"none",stroke:"#7c8da0","stroke-width":2},s);box(s,800,125,160,100,"R-AQP","eth3.10, .20, .30","rt");
+ el("text",{x:585,y:82,"text-anchor":"middle",style:"font-size:15px"},s,"Troncal: un cable, varias VLAN");el("text",{x:240,y:18,"text-anchor":"middle",style:"font-size:15px"},s,"Puertos de acceso")}
+
+/* recorrido */
+const IN=`<div>IP interior<small>10.10.34.10 → 10.10.5.10</small></div><div class="d">Datos<small>el ping o la guía</small></div>`,OUT=`<div class="o">IP exterior (el sobre)<small>198.51.100.10 → 198.51.100.2</small></div>`,
+J=[["La PC entrega el paquete a su gateway","<p>La PC compara: <code>10.10.5.10</code> no es de mi red <code>10.10.34.0/24</code>. Entonces se lo doy a mi gateway, <code>10.10.34.1</code>, que es R-AQP. La PC no sabe nada de túneles.</p>",IN,"Medido en eth3.20 de R-AQP: 528 bytes, TTL 64.",0],
+["R-AQP decide el camino","<p>El firewall revisa que OPERACIONES pueda usar el sistema de guías, y QoS le pone su marca. Luego el router mira su tabla: para <code>10.10.5.10</code>, salir por <code>gre2</code>. Esa interfaz es el túnel T2.</p>",IN,"Medido en gre2 de R-AQP: 528 bytes, TTL 63. Ya pasó por un router.",1],
+["GRE lo mete en un sobre","<p>Como sale por un túnel, el router agrega delante la cabecera GRE y una <b>nueva cabecera IP</b> con las direcciones públicas de los dos routers. El paquete original queda intacto adentro.</p>",OUT+`<div class="g">GRE<small>4 bytes</small></div>`+IN,"Son 24 bytes más: 20 de la IP exterior y 4 de GRE. Este paso ocurre dentro del router y no se ve en ninguna captura.",1],
+["IPsec cierra el sobre con llave","<p>Antes de salir por el cable, IPsec cifra todo lo que va después de la IP exterior. Direcciones internas y datos dejan de ser legibles.</p>",OUT+`<div class="c">ESP: contenido cifrado<small>GRE + IP interior + datos</small></div>`,"Medido en eth1 de R-AQP: 588 bytes, protocolo ESP.",1],
+["El ISP lo transporta sin poder leerlo","<p>ISP-A solo ve la dirección exterior: de Arequipa a Lima. Con eso le basta para entregarlo. No sabe si adentro hay un ping, una guía o un video.</p>",OUT+`<div class="c">ESP: contenido cifrado<small>spi=0xcfa370b4</small></div>`,"Medido en eth3 de ISP-A: 588 bytes, ESP. Es todo lo que ve el proveedor.",2],
+["R-HQ1 abre la caja y el sobre","<p>R-HQ1 comprueba que nadie alteró el paquete, lo descifra y quita el sobre. Aparece el paquete original. Si hubiera llegado GRE sin cifrar, el firewall lo habría descartado.</p>",IN,"Medido en gre2 de R-HQ1: otra vez 528 bytes y TTL 63.",3],
+["El servidor recibe el paquete original","<p>R-HQ1 lo entrega en la VLAN de servidores. app-guías ve que le escribe <code>10.10.34.10</code> y responde. La respuesta hace el mismo viaje al revés.</p>",IN,"Medido en eth2.50 de R-HQ1: 528 bytes, TTL 62. Ida y vuelta: 0,38 ms.",4]];
+{const s=svg("#jFig",860,96,"Recorrido del paquete"),X=[70,250,430,610,790];
+ el("path",{d:"M70 40H790",stroke:"#7c8da0","stroke-width":3},s);const tu=el("path",{d:"M250 40H610",stroke:"#a9cdf7","stroke-width":20},s);el("path",{d:"M250 40H610",stroke:"#7c8da0","stroke-width":3},s);
+ const g=["PC Arequipa","R-AQP","ISP-A","R-HQ1","app-guías"].map((n,i)=>box(s,X[i],40,120,42,n,0,i===1||i===3?"rt":i===2?"isp":""));el("text",{x:430,y:88,"text-anchor":"middle",style:"font-size:15px;fill:#1757ac"},s,"túnel T2");
+ let i=0;const go=k=>{i=k;const j=J[k];g.forEach((q,n)=>q.classList.toggle("pick",n===j[4]));$("#jN").textContent=`Paso ${k+1} de ${J.length}`;$("#jH").textContent=j[0];$("#jT").innerHTML=j[1];$("#jL").innerHTML=j[2];$("#jC").textContent=j[3];$("#jP").disabled=!k;$("#jX").disabled=k===J.length-1};
+ $("#jP").onclick=()=>go(i-1);$("#jX").onclick=()=>go(i+1);go(0)}
+
+/* túneles */
+$("#tT").innerHTML="<thead><tr><th>Túnel</th><th>Une</th><th>Viaja por</th><th>Sobre: agencia → Lima</th><th>Costo</th></tr></thead><tbody>"+[["T1","Callao y R-HQ1","ISP-A","198.51.100.6 → 198.51.100.2",10],["T2","Arequipa y R-HQ1","ISP-A","198.51.100.10 → 198.51.100.2",10],["T3","Arequipa y R-HQ2","ISP-B","203.0.113.6 → 203.0.113.2","100, respaldo"],["T4","Juliaca y R-HQ1","ISP-A","198.51.100.14 → 198.51.100.2",10],["T5","Juliaca y R-HQ2","ISP-B","203.0.113.10 → 203.0.113.2","100, respaldo"],["T6","Cusco y R-HQ1","ISP-A","198.51.100.18 → 198.51.100.2",10]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><code>${r[3]}</code></td><td>${r[4]}</td></tr>`).join("")+"</tbody>";
+
+/* OSPF y VRRP */
+{const s=svg("#oFig",900,230,"Costos OSPF");el("path",{d:"M150 115C230 115 230 50 320 50H480C570 50 570 115 640 115",fill:"none",stroke:"#257de0","stroke-width":6},s);el("path",{d:"M150 115C230 115 230 180 320 180H480C570 180 570 115 640 115",fill:"none",stroke:"#c4ced9","stroke-width":5},s);el("path",{d:"M700 115H770",stroke:"#7c8da0","stroke-width":4},s);
+ box(s,90,115,130,54,"R-AQP","Arequipa","rt");box(s,660,115,130,54,"Lima","R-HQ1 o R-HQ2","rt");box(s,825,115,130,48,"app-guías");
+ [[400,30,"T2 por ISP-A: costo 10"],[400,210,"T3 por ISP-B: costo 100"],[752,72,"red de Lima: 10"]].forEach(([x,y,t])=>el("text",{x,y,"text-anchor":"middle",style:"font:600 16px var(--disp)"},s,t));
+ const r=svg("#rFig",900,190,"VRRP en Lima");el("path",{d:"M160 95H370M530 95L640 45M530 95L640 145",fill:"none",stroke:"#7c8da0","stroke-width":3},r);box(r,90,95,150,54,"PC de Lima","gateway: 10.10.1.1");box(r,450,95,170,60,"10.10.1.1","dirección virtual","isp");box(r,730,45,190,58,"R-HQ1: 10.10.1.2","prioridad 150, activo","rt");box(r,730,145,190,58,"R-HQ2: 10.10.1.3","prioridad 100, en espera","rt")}
+
+/* repaso */
+$("#qz").innerHTML=[["Explica qué es un túnel sin usar palabras técnicas.","Es meter una carta interna en un sobre con direcciones que el correo sí conoce. En el destino abren el sobre y entregan la carta. El correo nunca ve la dirección interna, y si además el sobre va bajo llave, tampoco lee el contenido."],
+["¿Qué hace GRE y qué hace IPsec?","GRE agrega el sobre: permite que el paquete llegue y da una interfaz para OSPF. IPsec cifra: impide leerlo o alterarlo."],
+["¿Qué ve el ISP cuando Arequipa registra una guía?","Solo que 198.51.100.10 envía paquetes ESP a 198.51.100.2, su tamaño y la marca de prioridad. No ve las direcciones internas ni el contenido."],
+["Si se corta ISP-A en Arequipa, ¿qué pasa en orden?","1. Los pulsos de BFD por T2 dejan de llegar. 2. BFD avisa a OSPF. 3. OSPF quita T2 y usa T3, que va por ISP-B hasta R-HQ2. 4. El servicio vuelve en 0,7 segundos."],
+["¿Para qué SD-WAN si ya hay BFD?","BFD solo distingue vivo o muerto. SD-WAN mide la calidad y evita un enlace que está vivo pero lento."],
+["¿Por qué OSPF adentro y BGP afuera?","OSPF comparte todo el detalle y converge rápido: sirve entre routers propios. BGP controla qué se anuncia y a quién se prefiere: sirve con redes ajenas."],
+["¿En qué se diferencian VRRP y EtherChannel?","VRRP protege contra la caída de un router (el gateway). EtherChannel protege contra la caída de un cable entre switches."],
+["¿QoS hace más rápido el enlace?","No. El enlace sigue igual. Decide quién pasa primero cuando está lleno."],
+["¿Un invitado puede llegar a la base de datos?","No. Está en otra VLAN, así que debe pasar por el router, y el firewall solo le permite Internet."],
+["¿Cuáles son los puntos débiles de la red?","Cusco y Callao tienen un solo proveedor y un solo túnel, que termina en R-HQ1: si ese router muere por completo, quedan aisladas. SW-HQ es un punto único de falla. Las conexiones a Internet ya abiertas se cortan si cae ISP-A en Lima. Conviene decirlo tú antes de que lo pregunten."]].map(q=>`<details><summary>${q[0]}</summary><div><p>${q[1]}</p></div></details>`).join("");
+
+/* glosario */
+const GL=[["AES-256-GCM","Método de cifrado usado en los túneles. Además detecta alteraciones."],["Área (OSPF)","Zona en la que se divide la red para que OSPF maneje menos detalle."],["AS","Sistema autónomo: la red de una organización, identificada con un número en BGP."],["BFD","Pulso rápido entre dos routers para detectar una caída en menos de un segundo."],["BGP","Protocolo de rutas entre organizaciones distintas."],["Certificado X.509","Identidad digital de un router, firmada por la autoridad de la empresa."],["Costo","Número que OSPF asigna a un enlace. Se prefiere el camino con la suma menor."],["DSCP","Marca de prioridad en la cabecera IP. La usa QoS."],["ESP","Paquete cifrado de IPsec."],["EtherChannel","Varios cables que funcionan como un solo enlace."],["Firewall","Decide qué tráfico pasa y cuál se bloquea."],["Gateway","Router al que una PC entrega lo que va fuera de su red."],["GRE","Protocolo que mete un paquete dentro de otro. Forma el túnel."],["IKEv2","Negociación en la que dos routers se identifican y acuerdan las claves de IPsec."],["IPsec","Conjunto de protocolos para cifrar tráfico IP."],["Jitter","Cuánto varía el retardo entre un paquete y otro."],["LACP","Protocolo que forma y vigila un EtherChannel."],["Latencia o RTT","Tiempo que tarda un paquete en ir y volver."],["MTU","Tamaño máximo de paquete que acepta una interfaz."],["NAT","Cambio de una dirección privada por una pública al salir a Internet."],["OSPF","Protocolo de rutas entre los routers de la empresa."],["QoS","Prioridad para el tráfico importante cuando el enlace se llena."],["SA","Canal cifrado de IPsec, uno por sentido."],["SD-WAN","Control central que elige el enlace según su calidad."],["SLA","Calidad mínima exigida a un enlace."],["SPI","Número que identifica un canal cifrado (SA)."],["Subinterfaz","Puerto virtual del router para una VLAN, como eth3.20."],["Troncal","Enlace que lleva varias VLAN con etiquetas 802.1Q."],["TTL","Contador que baja 1 en cada router. Al llegar a 0 el paquete se descarta."],["Túnel","Camino lógico entre dos routers a través de una red ajena."],["VLAN","Red separada dentro de un mismo switch."],["VPN","Red privada construida sobre una red ajena."],["VRRP","Permite que dos routers compartan la dirección del gateway."]];
+const nz=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const gf=()=>{const r=GL.filter(g=>nz(g.join(" ")).includes(nz($("#gq").value.trim())));$("#gl").innerHTML=r.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("");$("#g0").hidden=!!r.length};$("#gq").oninput=gf;gf();
+addEventListener("beforeprint",()=>$$("details").forEach(d=>d.open=true));
+</script>
+</body></html>

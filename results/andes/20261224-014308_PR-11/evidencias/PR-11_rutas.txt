@@ -1,0 +1,91 @@
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.10.1.0/24 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.10.2.0/24 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.10.3.0/24 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.10.5.0/24 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.10.9.0/24 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O   10.10.17.0/24 [110/10] is directly connected, eth2.10, weight 1, 00:02:56
+O   10.10.18.0/24 [110/10] is directly connected, eth2.20, weight 1, 00:02:56
+O   10.10.19.0/24 [110/10] is directly connected, eth2.30, weight 1, 00:02:56
+O   10.10.25.0/24 [110/10] is directly connected, eth2.99, weight 1, 00:02:56
+O>* 10.10.32.0/19 [110/30] via 10.255.0.0, gre1, weight 1, 00:01:25
+O>* 10.10.64.0/19 [110/30] via 10.255.0.0, gre1, weight 1, 00:02:41
+O   10.255.0.0/31 [110/10] is directly connected, gre1, weight 1, 00:02:56
+O>* 10.255.0.2/31 [110/20] via 10.255.0.0, gre1, weight 1, 00:01:20
+O>* 10.255.0.4/31 [110/120] via 10.255.0.0, gre1, weight 1, 00:02:41
+                            via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.0.6/31 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.0.8/31 [110/120] via 10.255.0.0, gre1, weight 1, 00:02:41
+                            via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.0.10/31 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.1.0/31 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.1.2/31 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.1.4/31 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.255.1/32 [110/10] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.255.2/32 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O   10.255.255.3/32 [110/0] is directly connected, lo, weight 1, 00:02:56
+O>* 10.255.255.4/32 [110/20] via 10.255.0.0, gre1, weight 1, 00:01:25
+O>* 10.255.255.5/32 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 10.255.255.6/32 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 192.0.2.129/32 [110/10] via 10.255.0.0, gre1, weight 1, 00:02:41
+O>* 192.0.2.130/32 [110/20] via 10.255.0.0, gre1, weight 1, 00:02:41
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIPng, O - OSPFv3, I - IS-IS, B - BGP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* fd00:acd:0:110::/64 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:120::/64 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:130::/64 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:150::/64 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:199::/64 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O   fd00:acd:0:210::/64 [110/10] is directly connected, eth2.10, weight 1, 00:02:54
+O   fd00:acd:0:220::/64 [110/10] is directly connected, eth2.20, weight 1, 00:02:54
+O   fd00:acd:0:230::/64 [110/10] is directly connected, eth2.30, weight 1, 00:02:54
+O   fd00:acd:0:299::/64 [110/10] is directly connected, eth2.99, weight 1, 00:02:54
+O>* fd00:acd:0:1000::/52 [110/30] via fe80::c633:6402, gre1, weight 1, 00:01:25
+O>* fd00:acd:0:2000::/52 [110/30] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:ffff::1/128 [110/10] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:ffff::2/128 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O   fd00:acd:0:ffff::3/128 [110/0] is directly connected, lo, weight 1, 00:02:54
+O>* fd00:acd:0:ffff::4/128 [110/20] via fe80::c633:6402, gre1, weight 1, 00:01:25
+O>* fd00:acd:0:ffff::5/128 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+O>* fd00:acd:0:ffff::6/128 [110/20] via fe80::c633:6402, gre1, weight 1, 00:02:41
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.255.3      1 Full/-          2m46s             33.366s 10.255.0.1      gre1:10.255.0.0                      0     0     0
+10.255.255.4      1 Full/-          2m48s             31.248s 10.255.0.3      gre2:10.255.0.2                      0     0     0
+10.255.255.5      1 Full/-          2m48s             31.395s 10.255.0.7      gre4:10.255.0.6                      0     0     0
+10.255.255.6      1 Full/-          2m46s             33.147s 10.255.0.11     gre6:10.255.0.10                     0     0     0
+10.255.255.2      1 Full/-          2m48s             32.764s 10.255.1.1      eth3:10.255.1.0                      0     0     0
+10.255.255.2      1 Full/-          2m48s             32.764s 10.255.1.3      eth3.110:10.255.1.2                  0     0     0
+10.255.255.2      1 Full/-          2m48s             32.764s 10.255.1.5      eth3.120:10.255.1.4                  0     0     0
+
+Neighbor ID     Pri    DeadTime    State/IfState         Duration I/F[State]
+10.255.255.2      1    00:00:32     Full/PointToPoint    00:02:47 eth3[PointToPoint]
+10.255.255.3      1    00:00:33     Full/PointToPoint    00:02:46 gre1[PointToPoint]
+10.255.255.2      1    00:00:32     Full/PointToPoint    00:02:47 eth3.110[PointToPoint]
+10.255.255.4      1    00:00:31     Full/PointToPoint    00:02:48 gre2[PointToPoint]
+10.255.255.2      1    00:00:32     Full/PointToPoint    00:02:47 eth3.120[PointToPoint]
+10.255.255.5      1    00:00:31     Full/PointToPoint    00:02:48 gre4[PointToPoint]
+10.255.255.6      1    00:00:33     Full/PointToPoint    00:02:46 gre6[PointToPoint]
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.255.1, local AS number 65100 VRF default vrf-id 0
+BGP table version 5
+RIB entries 8, using 1024 bytes of memory
+Peers 2, using 33 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.255.255.2    4      65100         7         6        5    0    0 00:00:55            1        5 iBGP r-hq2
+198.51.100.1    4      64501        12        11        5    0    0 00:02:51            4        1 ISP-A
+
+Total number of neighbors 2

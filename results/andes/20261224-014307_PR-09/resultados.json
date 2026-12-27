@@ -1,0 +1,18 @@
+[
+ {
+  "condicion": "cada PC (ADMIN/OPERACIONES/INVITADOS de las 5 sedes) intenta 7 accesos",
+  "esperado": "100 % de cumplimiento de la matriz de la ficha (seccion 7.10)",
+  "resultado": "cumplimiento 100.0 % (100/100); violaciones: 0",
+  "cumplimiento_pct": 100.0,
+  "casos": 100,
+  "violaciones": [],
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-09_matriz.txt",
+  "id": "PR-09",
+  "problema": "P4",
+  "titulo": "Matriz de accesos (15 equipos x 7 pruebas)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:43:07+00:00",
+  "duracion_s": 130.6
+ }
+]

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANDES CARGO: cómo construimos la red</title>
+<script>
+/* ============ COMPLETAR ANTES DE EXPONER ============
+   Lo que quede vacío ("") simplemente no se muestra.   */
+const DATOS = {
+  institucion: "",
+  integrantes: [],          // ejemplo: ["Apellidos Nombres", "Apellidos Nombres"]
+  docente: "",
+  fecha: "Diciembre de 2026"
+};
+</script>
+<style>
+:root{
+  --ink:#12243a; --ink2:#4d5f73; --line:#d9e0e8; --soft:#f1f5f9; --paper:#fff; --night:#0d1f35;
+  --sol:#257de0; --sol-soft:#d6e7fb; --sol-ink:#1757ac;
+  --base:#f47230; --base-soft:#fde3d5; --base-ink:#a83f0c;
+  --disp:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#091625;font-family:var(--body);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden}
+.s{position:absolute;inset:0;padding:56px 72px 76px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column}
+.s.on{visibility:visible;opacity:1}
+h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:46px;line-height:1.12;max-width:1400px}
+h3{font-size:27px;line-height:1.25}
+p{margin:0;line-height:1.45}
+.lead{font-size:25px;color:var(--ink2);margin-top:10px;max-width:1380px}
+.fill{flex:1;min-height:0;margin-top:26px}
+.cols{display:grid;gap:48px}
+.mono{font-family:var(--mono)}
+.small{font-size:20px;color:var(--ink2);line-height:1.45}
+b.sol{color:var(--sol-ink)} b.base{color:var(--base-ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+
+/* controles */
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:9px 22px;font-size:21px;font-family:var(--disp);border-left:2px solid var(--ink);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-5px}
+.row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:9px 20px;font-size:21px;font-family:var(--disp)}
+.btn:hover{background:var(--soft)}
+
+/* empresa y problemas */
+.sd{border-left:8px solid var(--sol);padding:6px 0 6px 24px;margin-bottom:28px}
+.sd.hq{border-color:var(--base)}
+.sd h3{font-size:32px}.sd p{font-size:25px;color:var(--ink2);margin-top:4px}
+#probs{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:28px}
+.pr{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;overflow:hidden;cursor:pointer}
+.pr .q{flex:1;padding:22px 26px}
+.pr svg{width:88px;height:88px;fill:none;stroke:var(--base-ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.pr h3{margin-top:10px;font-size:32px}.pr .q p{font-size:25px;color:var(--ink2);margin-top:4px}
+.pr .f{background:var(--sol-ink);color:#fff;padding:13px 26px;font:600 23px/1.3 var(--disp);opacity:0;transition:opacity .4s}
+.pr.show .f{opacity:1}
+
+/* navegación inferior */
+#nav{position:absolute;left:72px;right:72px;bottom:20px;height:34px;display:flex;align-items:center;gap:5px;z-index:5}
+#nav button.t{flex:1;height:26px;border:0;background:none;padding:10px 0}
+#nav button.t::before{content:"";display:block;height:5px;border-radius:3px;background:#c4ced9;transition:background .3s}
+#nav button.t.past::before{background:#8296ab}
+#nav button.t[aria-current]::before{background:var(--sol)}
+#nav .n{font-size:18px;color:var(--ink2);margin-left:18px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+#nav .a{border:0;background:none;font-size:18px;color:var(--ink2);padding:4px 8px;text-decoration:underline;text-underline-offset:4px}
+.dark #nav .n,.dark #nav .a{color:#b9c8d8}
+
+/* portada */
+#portada,#cierre{background:var(--night);color:#fff}
+#portada h1{font-size:112px;line-height:.98;letter-spacing:-.01em}
+#portada .sub{font-size:36px;line-height:1.3;margin-top:28px;max-width:720px;color:#dbe6f2;font-family:var(--disp)}
+#portada .meta{margin-top:auto;font-size:22px;line-height:1.55;color:#b9c8d8;max-width:780px}
+#portada .map{position:absolute;right:60px;top:34px;width:640px;height:800px}
+
+/* mapa */
+.map svg,.topo svg,.fig svg{width:100%;height:100%;display:block;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink)}
+.city{cursor:pointer}
+
+/* sedes */
+.sede{display:grid;grid-template-columns:200px 1fr;gap:4px 20px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:15px 16px;font-size:22px}
+.sede strong{font-family:var(--disp);font-size:27px;font-weight:600}
+.sede:hover{background:var(--soft)}
+.sede[aria-pressed=true]{background:var(--sol-soft)}
+.sede span.l{color:var(--ink2);grid-column:2;font-size:20px}
+
+/* problemas */
+.prob{display:grid;grid-template-columns:78px 1fr 1fr;gap:0 34px;align-items:center;border-top:1px solid var(--line);padding:0;height:136px}
+.prob .k{font-family:var(--disp);font-size:44px}
+.prob p{font-size:25px;line-height:1.35}
+.prob p small{display:block;font-size:20px;color:var(--ink2);margin-top:3px}
+.prob .fix{opacity:0;transform:translateX(-14px);transition:.45s;height:100%;display:flex;flex-direction:column;justify-content:center;padding-left:26px;border-left:5px solid var(--sol)}
+.prob.show .fix{opacity:1;transform:none}
+
+/* topología */
+.topo .nd{cursor:pointer}
+.topo .nd rect{fill:#fff;stroke:var(--ink);stroke-width:2}
+.topo .nd.rt rect{fill:var(--ink)} .topo .nd.rt text{fill:#fff}
+.topo .nd.isp rect{fill:#e5eaf0}
+.topo .nd.pick rect{stroke:var(--sol);stroke-width:5}
+.topo .nd text{font-size:18px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.topo .nd:focus-visible{outline:none}.topo .nd:focus-visible rect{stroke:var(--sol);stroke-width:5}
+.topo .grp{fill:var(--soft)} .topo .gl{font-family:var(--disp);font-size:20px;font-weight:600}
+.topo .e{stroke:#7c8da0;stroke-width:3;fill:none;transition:opacity .4s}
+.topo .tube{stroke:#a9cdf7;stroke-width:15;fill:none;transition:opacity .4s;stroke-linecap:round}
+.topo .tl{font-size:17px;font-family:var(--disp);fill:var(--sol-ink);text-anchor:middle;transition:opacity .4s}
+.topo .off{opacity:0!important;pointer-events:none}
+.info{display:flex;gap:28px;align-items:baseline;min-height:62px;border-top:2px solid var(--ink);padding-top:12px;font-size:22px}
+.info strong{font-family:var(--disp);font-size:26px;white-space:nowrap}
+
+/* direccionamiento */
+.addr{font-family:var(--mono);font-size:70px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.addr .a{color:var(--sol-ink)} .addr .b{color:var(--base-ink)} .addr .g{color:#8492a1}
+.bits{display:flex;gap:3px;margin-top:14px}
+.bits i{flex:1;height:46px;display:grid;place-items:center;font:400 20px var(--mono);background:#e5eaf0;font-style:normal}
+.bits i.a{background:var(--sol-soft)} .bits i.b{background:var(--base-soft)} .bits i.h{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:#8492a1}
+.bits i.oct{margin-right:9px}
+.key{display:flex;gap:26px;font-size:20px;margin-top:12px;color:var(--ink2);flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px;background:var(--c)}
+.pickgrid{display:grid;gap:10px}
+.pickgrid button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:11px 16px;text-align:left;font-size:22px}
+.pickgrid button:hover{border-color:#8296ab}
+.pickgrid button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.pickgrid button:disabled{opacity:.4;cursor:not-allowed}
+
+/* terminal */
+.term{background:var(--night);color:#dbe6f2;border-radius:10px;padding:22px 26px;font:18.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;overflow:hidden}
+.term mark{background:var(--base);color:#0b0b0b;padding:1px 4px}
+.term .d{color:#8fa5bb}
+.encap{display:flex;gap:3px;height:66px;font-size:20px;font-family:var(--disp)}
+.encap div{display:grid;place-items:center;background:#e5eaf0;padding:0 20px;flex:1 1 auto;white-space:nowrap}
+.encap div.c{background:var(--sol-soft)} .encap div.x{background:var(--base-soft)}
+
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 24px;font-size:22px;line-height:1.35}
+dl.kv dt{color:var(--ink2)} dl.kv dd{margin:0}
+.big{font-family:var(--disp);font-size:92px;line-height:1}
+.mid{font-family:var(--disp);font-size:54px;line-height:1}
+
+table{border-collapse:collapse;width:100%;font-size:22px}
+th{font-weight:600;text-align:left;color:var(--ink2);font-size:20px;padding:8px 14px;border-bottom:2px solid var(--ink)}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* barras */
+.bars{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center}
+.bar{height:22px;border-radius:0 4px 4px 0;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1);flex:none}
+.bl{display:flex;align-items:center;gap:12px;font-size:21px;height:25px}
+.bb{background:var(--base)} .bs{background:var(--sol)}
+.legend{display:flex;gap:30px;font-size:20px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:9px;vertical-align:-2px;background:var(--c)}
+
+#resBars .bars{row-gap:26px}
+
+/* matriz */
+.mx td{height:60px;padding:5px} .mx td:first-child{padding-left:0;font-size:22px}
+.mx th{text-align:center}.mx th:first-child{text-align:left;padding-left:0}
+.cell{height:48px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px;background:var(--soft);transition:background .4s}
+.cell.ok{background:var(--sol-soft)} .cell.bad{background:var(--base);color:#0b0b0b;font-weight:600}
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ports span{font:16.5px var(--mono);background:var(--base-soft);padding:6px 7px;white-space:nowrap;transition:.4s}
+.ports.off span{background:none;color:#c4ced9;box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through}
+
+.ep{display:grid;grid-template-columns:74px 1fr;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 10px;font-size:20px}
+.ep code{font-family:var(--mono)} .ep em{font-style:normal;color:var(--ink2);grid-column:2;font-size:19px}
+.ep b{font-family:var(--disp)}
+
+.cost{border-top:2px solid var(--ink);padding-top:14px}
+.cost p{font-size:24px;margin-top:12px}
+.demo{display:grid;grid-template-columns:360px 1fr;gap:36px;border-top:1px solid var(--line);padding:16px 0}
+.demo .term{font-size:18px;padding:14px 20px;position:relative;line-height:1.5}
+.copy{position:absolute;right:10px;top:10px;border:1px solid #6b8099;background:var(--night);color:#fff;border-radius:6px;font:17px var(--body);padding:4px 12px}
+.copy:hover{background:#1c3556}
+#cierre h2{font-size:58px}
+#cierre h3{color:#a9cdf7;margin-bottom:12px}
+#cierre li{font-size:25px;line-height:1.4;margin-bottom:14px}
+#cierre ul{padding-left:26px;margin:0}
+
+#tip{position:fixed;z-index:50;background:var(--ink);color:#fff;font-size:16px;line-height:1.4;padding:8px 12px;border-radius:6px;pointer-events:none;max-width:340px;opacity:0;transition:opacity .12s}
+dialog{border:0;border-radius:12px;padding:28px 34px;width:min(820px,92vw);max-height:88vh;color:var(--ink)}
+dialog::backdrop{background:rgba(9,22,37,.7)}
+dialog ol{columns:2;column-gap:36px;padding-left:28px;font-size:18px;line-height:1.35}
+dialog li{margin-bottom:8px;break-inside:avoid}
+dialog li button{border:0;background:none;text-align:left;padding:4px}
+dialog li button:hover{text-decoration:underline}
+kbd{font:15px var(--mono);border:1px solid #8296ab;border-radius:4px;padding:1px 7px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #stage{position:static;transform:none!important;height:auto;overflow:visible}
+  .s{position:relative;height:900px;visibility:visible;opacity:1;break-after:page}
+  #nav,#tip{display:none}
+}
+.pr svg{margin-bottom:6px}
+#pz{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:26px;margin-bottom:10px}
+#pz .pr{cursor:default;padding:30px 28px;justify-content:center}#pz .pr svg{stroke:var(--sol-ink)}#pz .pr p{font-size:24px;color:var(--ink2);margin-top:4px}
+#ar{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:26px;margin-bottom:10px}
+.ar{border:3px solid var(--line);border-radius:10px;padding:24px 26px;opacity:.3;transition:.4s}.ar.on{opacity:1;border-color:var(--sol);background:var(--sol-soft)}
+.ar b{font:600 56px/1 var(--disp);color:var(--sol-ink)}.ar h3{font-size:31px;margin-top:18px}.ar p{font-size:24px;margin-top:6px}
+.rt{display:grid;grid-template-columns:1fr 70px 1fr;gap:36px;align-items:center;border-top:1px solid var(--line);height:145px}.rt p{font-size:29px;line-height:1.3}
+#prs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pp{background:var(--sol-ink);border-radius:8px;height:112px;padding:16px 18px;font:600 22px/1.2 var(--disp)}.pp small{display:block;font:400 18px var(--body);margin-bottom:6px;color:#dbe6f2}
+.pp.m{background:#4d5f73}.pp.c{background:var(--base-ink)}
+/* ---------- modo lectura en el celular ---------- */
+.nota,.hint{display:none}
+html.m,html.m body{height:auto;overflow:visible;overflow-x:clip;background:#fff}
+html.m #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible}
+html.m .s{position:static;visibility:visible;opacity:1;transition:none;display:block;padding:34px 18px 38px;border-bottom:8px solid #e5eaf0}
+html.m h1{font-size:58px!important;margin-top:0!important}
+html.m h2,html.m #cierre h2{font-size:29px;line-height:1.18;margin:0 0 18px!important}
+html.m .s h3{font-size:21px!important;margin:0}
+html.m .s p{font-size:17.5px!important;max-width:none!important}
+html.m .s p.small{font-size:15px!important}
+html.m .s p.big{font-size:54px!important} html.m .s p.mid{font-size:42px!important}
+html.m .cols{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+html.m .cols>div{gap:24px!important;min-width:0}
+html.m .row{flex-wrap:wrap!important;gap:10px!important;margin-top:0!important}
+html.m .btn{font-size:17px;padding:10px 14px}
+html.m .seg{display:flex;max-width:100%;overflow-x:auto;margin-bottom:14px}
+html.m .seg button{flex:1 0 auto;font-size:16px;padding:11px 12px}
+html.m .fill{margin-top:16px!important}
+html.m .fig,html.m .topo{height:auto!important;margin:12px 0!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html.m .fig svg,html.m .topo svg{height:auto;min-width:var(--w,0);overflow:hidden}
+html.m #topo1,html.m #topo2{--w:960px} html.m #tunFig,html.m #rutFig{--w:900px} html.m #fwFig{--w:560px} html.m #ethFig{--w:600px}
+html.m #qosFig,html.m #pipe,html.m #sdFig,html.m #invFig{--w:0} html.m #psFig{--w:640px} html.m #clFig{--w:700px}
+html.m .hint.on{display:block;font-size:14.5px!important;color:var(--sol-ink);margin-top:12px}
+html.m .map{position:static!important;width:auto!important;height:400px!important;margin-top:18px}
+html.m #portada{display:flex;flex-direction:column} html.m #portada .map{order:3;height:380px!important} html.m #portada .meta{order:4;margin-top:20px} html.m #portada .nota{order:5}
+html.m #portada .sub{font-size:22px!important;margin-top:16px}
+html.m .info{display:block;min-height:112px} html.m .info strong{display:block;font-size:21px;white-space:normal}
+html.m #tunTxt,html.m #ethTxt,html.m #sdTxt,html.m #psP{min-height:104px!important}
+html.m .term{font-size:12.5px!important;height:auto!important;padding:14px;word-break:break-word}
+html.m dl.kv{font-size:17.5px!important}
+html.m #probs,html.m #ar{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}
+html.m .pr .q{padding:16px 18px} html.m .pr svg{width:52px;height:52px} html.m .pr .f{opacity:1;font-size:18px;padding:11px 18px} html.m #probAll{display:none}
+html.m #pz{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px} html.m #pz .pr{padding:16px 14px}
+html.m .ar{padding:14px 18px} html.m .ar b{font-size:30px} html.m .ar h3{margin-top:4px}
+html.m .rt{display:block;height:auto;padding:16px 0} html.m .rt svg{width:44px;height:22px;transform:rotate(90deg);margin:8px 0}
+html.m #prs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} html.m .pp{height:auto;min-height:78px;font-size:17px;padding:12px} html.m .pp small{font-size:14px}
+html.m #fin{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 16px!important;margin-top:20px!important} html.m #fin p{font-size:15.5px!important} html.m #fin h3+p{font-size:28px!important}
+html.m .mt{grid-template-columns:minmax(0,1fr)!important;font-size:17px!important}
+html.m .sd{margin-bottom:18px;padding-left:16px}
+html.m .demo{display:block} html.m .demo .term{margin-top:12px} html.m .demo .term div{padding:0!important} html.m .copy{position:static;display:block;margin:0 0 10px auto;font-size:15px}
+html.m .nota{display:block;margin-top:26px;padding:14px 16px;border-radius:8px;background:#fff6e6;color:var(--ink);font-size:16.5px;line-height:1.5}
+html.m .nota b{display:block;font-family:var(--disp);margin-bottom:4px}
+html.m #nav{position:fixed;left:0;right:0;bottom:0;height:46px;padding:0 16px;background:#fff;border-top:1px solid var(--line);justify-content:space-between}
+html.m #nav .t,html.m #tip{display:none} html.m #nav .n{margin:0;text-align:left;font-size:16px;color:var(--ink2)!important} html.m #nav .a{font-size:16px;padding:10px;color:var(--ink)!important}
+html.m #stage{padding-bottom:46px} html.m dialog ol{columns:1} html.m dialog p{display:none} html.m dialog li button{padding:8px 4px}
+@media print{html.m .s{height:auto;break-after:auto}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="s" id="portada" data-t="15" data-title="Portada" data-n="Esta presentación explica cómo se construyó la red, no qué hace. Idea central: la describimos en un archivo y el resto se genera y se despliega con comandos.">
+  <h1 style="margin-top:120px">Cómo<br>construimos<br>la red</h1>
+  <p class="sub">ANDES CARGO: de un archivo de diseño a 40 contenedores conectados</p>
+  <div class="meta" id="meta"></div>
+</section>
+
+<section class="s" id="piezas" data-t="40" data-title="Con qué emulamos cada equipo" data-n="No hay equipos físicos: cada uno es un contenedor Linux. Pero el software es real, no una simulación: FRR, strongSwan y nftables también se usan en redes de producción. Los cables son pares de interfaces virtuales.">
+  <h2>Cada equipo es un contenedor con software real</h2>
+  <div class="fill" id="pz"></div>
+</section>
+
+<section class="s" id="pasos" data-t="60" data-title="Los cinco pasos" data-n="Recorre los cinco pasos con un clic en cada uno. Los comandos se escriben en Git Bash desde la carpeta del proyecto. Para volver a encender la red basta el paso 4.">
+  <h2>La construimos en cinco pasos</h2>
+  <div class="fig" id="psFig" style="height:250px;margin-top:50px"></div>
+  <h3 id="psT" style="font-size:36px;margin-top:36px"></h3>
+  <p id="psP" style="font-size:27px;margin-top:10px;min-height:80px" aria-live="polite"></p>
+  <div class="term" id="psC" style="margin-top:22px;font-size:25px"></div>
+</section>
+
+<section class="s" id="inventario" data-t="35" data-title="Un archivo define la red" data-n="Las seis líneas son reales: definen los seis túneles. De ellas salen el GRE, el IPsec, el costo OSPF y las métricas. Cambiar la red es editar este archivo y volver a generar; nadie edita los routers uno por uno.">
+  <h2>Un solo archivo define toda la red</h2>
+  <div class="fill cols" style="grid-template-columns:690px 1fr;gap:0;align-items:center">
+    <div><h3 class="mono" style="margin-bottom:14px">scripts/generate.py</h3><div class="term" style="font-size:22px"><span class="d"># túnel, Lima, sede, proveedor, costo</span>
+TUNNELS = [
+ (1, "r-hq1", "r-cd",  "isp-a", 10),
+ (2, "r-hq1", "r-aqp", "isp-a", 10),
+ (3, "r-hq2", "r-aqp", "isp-b", 100),
+ (4, "r-hq1", "r-jul", "isp-a", 10),
+ (5, "r-hq2", "r-jul", "isp-b", 100),
+ (6, "r-hq1", "r-cus", "isp-a", 10)]</div></div>
+    <div class="fig" id="invFig" style="height:620px"></div>
+  </div>
+</section>
+
+<section class="s" id="clab" data-t="35" data-title="Containerlab crea equipos y cables" data-n="Docker por sí solo crea contenedores; Containerlab los une con cables punto a punto, como en un laboratorio físico. La carpeta montada en /etc/andes es la que da a cada router su papel: todos usan la misma imagen.">
+  <h2>Containerlab crea los equipos y tiende los cables</h2>
+  <div class="fill cols" style="grid-template-columns:1fr 1fr;gap:56px;align-content:start">
+    <div><h3 style="margin-bottom:12px">Un equipo</h3><div class="term" style="font-size:21px;height:170px">r-aqp:
+  kind: linux
+  image: andes/andes-router:v1
+  binds: ["../configs/andes/r-aqp:/etc/andes"]</div></div>
+    <div><h3 style="margin-bottom:12px">Un cable</h3><div class="term" style="font-size:21px;height:170px">links:
+  - endpoints: ["r-aqp:eth1", "isp-a:eth3"]</div></div>
+  </div>
+  <div class="fig" id="clFig" style="height:360px;margin-bottom:16px"></div>
+</section>
+
+<section class="s" id="arranque" data-t="40" data-title="Cómo arranca un router" data-n="Es el orden real del script andes-start.sh. El firewall se carga antes que la VPN y las rutas. VRRP se lanza en quinto lugar, pero espera a que existan las direcciones de la LAN, que asigna FRR.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Al encender, cada router se arma solo</h2><button class="btn" id="arBtn">Repetir</button></div>
+  <div class="fill" id="ar"></div>
+</section>
+
+<section class="s" id="retos" data-t="40" data-title="Dificultades y soluciones" data-n="Muestra criterio técnico. XFRM es la interfaz virtual que tendría IPsec sin GRE; el kernel de WSL2 no la ofrece. La red de gestión es la que Docker añade a cada contenedor como eth0. Las reglas de retorno cubren la app, la base de datos y el NOC; queda un límite conocido: las PC de Lima no abren conexiones TCP a Internet si cae el ISP-A.">
+  <h2>Cuatro dificultades del entorno</h2>
+  <div class="fill" id="rt" style="margin-top:40px"></div>
+</section>
+
+<section class="s" id="cierre" data-t="35" data-title="Comprobación" data-n="Cada prueba provoca una situación real, la mide y guarda la evidencia en la carpeta results. PR-03 y PR-12 solo miden, no tienen umbral. PR-07 es el contraste de Cusco, que no tiene respaldo a propósito. PR-05 se repitió porque una corrida no era válida.">
+  <h2>16 pruebas automáticas la comprueban</h2>
+  <div class="cols" style="grid-template-columns:880px 1fr;gap:70px;margin-top:56px;align-items:center">
+    <div id="prs"></div>
+    <div><p class="big">13</p><p style="font-size:25px;margin:6px 0 34px">pruebas cumplen lo esperado</p>
+      <p class="mid">2</p><p style="font-size:23px;margin:6px 0 30px;color:#dbe6f2">solo miden rendimiento y calidad</p>
+      <p class="mid">1</p><p style="font-size:23px;margin-top:6px;color:#dbe6f2">es el contraste: Cusco, sin respaldo</p></div>
+  </div>
+  <p style="font-family:var(--disp);font-size:48px;margin-top:auto;margin-bottom:22px">Gracias. ¿Preguntas?</p>
+</section>
+
+<nav id="nav" aria-label="Diapositivas"></nav>
+</main>
+<div id="tip" role="tooltip"></div>
+<dialog id="ov"><h3>Ir a una diapositiva</h3><ol id="ovl"></ol>
+<p style="font-size:16px;line-height:2"><kbd>←</kbd> <kbd>→</kbd> cambiar &nbsp; <kbd>F</kbd> pantalla completa &nbsp; <kbd>P</kbd> ventana del expositor &nbsp; <kbd>O</kbd> este índice &nbsp; <kbd>Ctrl</kbd>+<kbd>P</kbd> guardar en PDF</p>
+<form method="dialog"><button class="btn" style="font-size:17px;margin-top:14px">Cerrar</button></form></dialog>
+
+<script>
+"use strict";
+const $=(q,e=document)=>e.querySelector(q), $$=(q,e=document)=>[...e.querySelectorAll(q)];
+const NS="http://www.w3.org/2000/svg", calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el=(t,a={},p,txt)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;p&&p.append(n);return n};
+const svg=(box,w,h)=>{box.innerHTML="";return el("svg",{viewBox:`0 0 ${w} ${h}`},box)};
+const es=(n,d=1)=>n.toFixed(d).replace(".",",");
+const enter={}, leave={};
+function seg(id,fn,init){const b=$$("button",$(id));const set=v=>{b.forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));fn(v)};b.forEach(x=>x.onclick=()=>set(x.dataset.v));set(init);return set}
+const press=(g,n,sel)=>{n.tabIndex=0;n.setAttribute("role","button");n.onclick=g;n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();g()}}};
+
+
+
+/* ---------- portada ---------- */
+$("#meta").innerHTML="";
+[DATOS.institucion,"Administración de Sistemas de Comunicación de Datos. Proyecto EV4",DATOS.integrantes.join(", "),DATOS.docente&&"Docente: "+DATOS.docente,DATOS.fecha].filter(Boolean).forEach(t=>{const p=document.createElement("p");p.textContent=t;$("#meta").append(p)});
+
+
+function box(s,x,y,w,h,t,sub,o={}){const g=el("g",{},s);el("rect",{x,y,width:w,height:h,rx:6,fill:o.f||"#fff",stroke:o.s||"#12243a","stroke-width":2},g);el("text",{x:x+w/2,y:y+h/2+(sub?-5:7),"text-anchor":"middle",style:`font:600 ${o.z||22}px var(--disp);fill:${o.c||"#12243a"}`},g,t);if(sub)el("text",{x:x+w/2,y:y+h/2+21,"text-anchor":"middle",style:`font-size:17px;fill:${o.c||"#4d5f73"}`},g,sub);return g}
+
+function Pk(g,emit){let raf=0,D=[],last=0;const acc=new Map();
+ const step=dt=>{
+  emit().forEach((q,i)=>{const a=(acc.get(i)||0)+dt;if(a>q.e){acc.set(i,0);D.push({q,L:q.p.getTotalLength(),d:0,c:el("circle",{r:8,fill:q.cs?q.cs[(q.n=(q.n||0)+1)%q.cs.length]:q.c||"#257de0",stroke:"#fff","stroke-width":2},g)})}else acc.set(i,a)});
+  D=D.filter(o=>{o.d+=dt*(o.q.v||.36);if(o.d>=o.L*(o.q.x||1)){o.c.remove();return false}const z=o.q.p.getPointAtLength(o.d);o.c.setAttribute("cx",z.x);o.c.setAttribute("cy",z.y);return true})};
+ const f=t=>{step(Math.min(50,t-last));last=t;raf=requestAnimationFrame(f)};
+ return{start(){if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(f)}},warm(){for(let i=0;i<200;i++)step(40)},pause(){cancelAnimationFrame(raf);raf=0},stop(){cancelAnimationFrame(raf);raf=0;D.forEach(o=>o.c.remove());D=[]}}}
+
+/* ---------- piezas ---------- */
+$("#pz").innerHTML=[["Router","FRRouting",'<circle cx="32" cy="32" r="24"/><path d="M32 14v12M32 50V38M14 32h12M50 32H38M27 20l5-6 5 6M27 44l5 6 5-6"/>'],
+["Switch","Linux bridge con VLAN",'<rect x="6" y="20" width="52" height="24" rx="4"/><path d="M15 32h4M26 32h4M37 32h4M48 32h2"/>'],
+["Firewall","nftables",'<rect x="8" y="12" width="48" height="40" rx="2"/><path d="M8 25h48M8 39h48M32 12v13M20 25v14M44 25v14M32 39v13"/>'],
+["VPN","strongSwan (IPsec)",'<rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28v-8a10 10 0 0 1 20 0v8M32 38v6"/>'],
+["Cable","Par de interfaces virtuales",'<path d="M4 32h14M46 32h14"/><rect x="18" y="24" width="11" height="16" rx="2"/><rect x="35" y="24" width="11" height="16" rx="2"/><path d="M29 32h6"/>'],
+["Proveedor","Otro router FRR",'<path d="M18 48a12 12 0 0 1 0-24 16 16 0 0 1 30-2 13 13 0 0 1-1 26z"/>'],
+["PC","Alpine Linux",'<rect x="8" y="12" width="48" height="32" rx="3"/><path d="M24 54h16M32 44v10"/>'],
+["Servidores","FastAPI y PostgreSQL",'<rect x="12" y="8" width="40" height="20" rx="3"/><rect x="12" y="36" width="40" height="20" rx="3"/><path d="M20 18h2M20 46h2"/>']
+].map(p=>`<div class="pr"><svg viewBox="0 0 64 64" aria-hidden="true">${p[2]}</svg><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+
+/* ---------- pasos ---------- */
+const PS=[["Diseñar","Definimos sedes, VLAN, direcciones, proveedores y túneles en un inventario.","scripts/generate.py"],
+["Crear imágenes","Preparamos 4 imágenes Docker: router, equipo o switch, aplicación y automatización.","bash scripts/images.sh build"],
+["Generar","Se crean las llaves, los certificados y la configuración de cada equipo.","bash scripts/bootstrap.sh"],
+["Desplegar","Containerlab enciende 40 contenedores y los une con 37 cables. Tarda unos 20 s, más 30 s hasta estar lista.","bash clab.sh deploy -t topologies/andes2.clab.yml"],
+["Probar","16 pruebas provocan fallas, miden el resultado y guardan la evidencia.","python tests/run_tests.py andes"]];
+{const s=svg($("#psFig"),1456,250);el("path",{d:"M130 90H1326",stroke:"#c4ced9","stroke-width":6},s);const pr=el("path",{stroke:"#257de0","stroke-width":6,d:""},s);
+ const G=PS.map((p,i)=>{const x=130+i*299,g=el("g",{style:"cursor:pointer"},s);el("rect",{x:x-130,y:20,width:260,height:220,fill:"transparent"},g);const c=el("circle",{cx:x,cy:90,r:52,"stroke-width":5},g);const n=el("text",{x,y:106,"text-anchor":"middle",style:"font:600 46px var(--disp)"},g,i+1);el("text",{x,y:200,"text-anchor":"middle",style:"font:600 29px var(--disp)"},g,p[0]);press(()=>show(i),g);g.setAttribute("aria-label",p[0]);return[c,n]});
+ function show(i){G.forEach(([c,n],j)=>{c.setAttribute("fill",j===i?"#257de0":j<i?"#d6e7fb":"#fff");c.setAttribute("stroke",j<=i?"#257de0":"#c4ced9");n.style.fill=j===i?"#fff":"#12243a"});pr.setAttribute("d",i?`M130 90H${130+i*299}`:"");$("#psT").textContent=PS[i][0];$("#psP").textContent=PS[i][1];$("#psC").textContent=PS[i][2]}
+ show(0);enter.pasos=()=>show(0)}
+
+/* ---------- inventario ---------- */
+{const s=svg($("#invFig"),766,620),F=[["Rutas","frr.conf"],["Cifrado","swanctl.conf"],["Firewall","nftables.nft"],["Topología","andes2.clab.yml"],["Monitoreo","prometheus.yml"]];
+ const ps=F.map((f,i)=>{const y=62+i*124,p=el("path",{d:`M14 310C170 310 170 ${y} 330 ${y}`,fill:"none",stroke:"#a9cdf7","stroke-width":5},s);return p});const g=el("g",{},s);
+ F.forEach((f,i)=>box(s,330,62+i*124-46,430,92,f[0],f[1],{z:28}));
+ const pk=Pk(g,()=>ps.map(p=>({p,e:900,v:.28})));enter.inventario=()=>pk.start();leave.inventario=()=>pk.stop()}
+
+/* ---------- containerlab ---------- */
+{const s=svg($("#clFig"),1456,360);el("rect",{x:0,y:10,width:1456,height:340,rx:12,fill:"#f1f5f9"},s);el("text",{x:28,y:48,style:"font:600 23px var(--disp)"},s,"Docker Desktop");
+ const w=el("path",{d:"M480 195H976",stroke:"#257de0","stroke-width":8,fill:"none"},s),g=el("g",{},s);
+ [[120,"r-aqp","eth1"],[976,"isp-a","eth3"]].forEach(([x,n,e],i)=>{box(s,x,115,360,160,n,"contenedor",{f:"#12243a",c:"#fff",z:32});const px=i?x-46:x+314;el("rect",{x:px,y:172,width:92,height:46,rx:6,fill:"#fff",stroke:"#257de0","stroke-width":3},s);el("text",{x:px+46,y:202,"text-anchor":"middle",style:"font:600 21px var(--mono)"},s,e)});
+ el("text",{x:728,y:165,"text-anchor":"middle",style:"font:600 24px var(--disp)"},s,"cable virtual");
+ const pk=Pk(g,()=>[{p:w,e:500,v:.3}]);enter.clab=()=>pk.start();leave.clab=()=>pk.stop()}
+
+/* ---------- arranque ---------- */
+const AR=[["Interfaces","Espera sus cables"],["Enlaces","VLAN, túneles GRE y QoS"],["Firewall","nftables: todo bloqueado, salvo lo permitido"],["Cifrado","IPsec con su certificado"],["Respaldo","VRRP, solo en Lima"],["Gestión","SSH y métricas para el NOC"],["Rutas","OSPF, BGP y BFD"]];
+$("#ar").innerHTML=AR.map((a,i)=>`<div class="ar"><b>${i+1}</b><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join("");
+{let T=[];const all=v=>$$(".ar").forEach(d=>d.classList.toggle("on",v));const run=()=>{T.forEach(clearTimeout);T=[];if(calm)return all(true);all(false);$$(".ar").forEach((d,i)=>T.push(setTimeout(()=>d.classList.add("on"),300+i*650)))};
+ enter.arranque=run;leave.arranque=()=>T.forEach(clearTimeout);$("#arBtn").onclick=run;addEventListener("beforeprint",()=>{T.forEach(clearTimeout);all(true)})}
+
+/* ---------- dificultades ---------- */
+$("#rt").innerHTML=[["Containerlab necesita Linux","Lo ejecutamos dentro de un contenedor, desde Windows"],["IPsec no ofrecía una interfaz para OSPF en WSL2","Usamos un túnel GRE y lo ciframos con IPsec"],["El tráfico podía salir por la red de Docker","Quitamos esa ruta: solo se usan los cables del laboratorio"],["En Lima, la respuesta puede volver por el otro router","Añadimos reglas de retorno en el firewall"]].map(r=>`<div class="rt"><p>${r[0]}</p><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 15h52M42 4l12 11-12 11" fill="none" stroke="#257de0" stroke-width="5"/></svg><p><b>${r[1]}</b></p></div>`).join("");
+
+/* ---------- pruebas ---------- */
+$("#prs").innerHTML=["Cifrado","Túneles","Rendimiento","Router de Lima","ISP en Arequipa","ISP en Lima","Cusco","Alertas","Accesos","Escaneo","IPv4 e IPv6","Enlace degradado","Mantenimiento","QoS","EtherChannel","SD-WAN"].map((n,i)=>`<div class="pp ${i===2||i===11?"m":i===6?"c":""}"><small>PR-${String(i+1).padStart(2,"0")}</small>${n}</div>`).join("");
+
+/* ---------- navegación ---------- */
+const S=$$(".s"),nav=$("#nav");let cur=-1,pw=null,t0=null;
+S.forEach((s,i)=>{const b=document.createElement("button");b.className="t";b.setAttribute("aria-label",`${i+1}. ${s.dataset.title}`);b.dataset.tip=s.dataset.title;b.onclick=()=>go(i);nav.append(b);
+ const li=document.createElement("li"),lb=document.createElement("button");lb.textContent=s.dataset.title;lb.onclick=()=>{$("#ov").close();go(i)};li.append(lb);$("#ovl").append(li)});
+nav.insertAdjacentHTML("beforeend",'<span class="n"></span><button class="a" id="oBtn">Índice</button>');$("#oBtn").onclick=()=>$("#ov").showModal();
+const M=matchMedia("screen and (max-width:760px),screen and (max-height:500px)");
+function go(i){i=Math.max(0,Math.min(S.length-1,i));if(M.matches){S[i].scrollIntoView();return}if(i===cur)return;$("#tip").style.opacity=0;const old=S[cur];if(old){old.classList.remove("on");old.inert=true;leave[old.id]&&leave[old.id]()}
+ cur=i;const s=S[i];s.inert=false;s.classList.add("on");enter[s.id]&&enter[s.id]();$("#stage").classList.toggle("dark",s.id==="portada"||s.id==="cierre");
+ $$("#nav .t").forEach((b,j)=>{b.classList.toggle("past",j<i);j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});$("#nav .n").textContent=`${i+1} de ${S.length}`;
+ try{history.replaceState(null,"","#"+s.id)}catch(_){}
+ if(i>0&&!t0)t0=Date.now();notes()}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$("#stage").style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener("resize",fit);fit();S.forEach(s=>s.inert=true);
+function key(e){if(M.matches||$("#ov").open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(["ArrowRight","PageDown"].includes(k)||(k===" "&&!(e.target.closest&&e.target.closest("button")))){e.preventDefault();go(cur+1)}
+ else if(["ArrowLeft","PageUp"].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==="Home")go(0);else if(k==="End")go(S.length-1);
+ else if(k==="f"||k==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(k==="o"||k==="O")$("#ov").showModal();else if(k==="p"||k==="P")presenter()}
+addEventListener("keydown",key);
+let tx=null;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});addEventListener("touchend",e=>{if(tx===null||M.matches)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(cur+(d<0?1:-1));tx=null});
+addEventListener("hashchange",()=>{if(M.matches)return;const i=S.findIndex(s=>"#"+s.id===location.hash);if(i>=0)go(i)});
+
+/* ventana del expositor */
+const mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function presenter(){if(pw&&!pw.closed){pw.focus();return}pw=open("","expositor","width=820,height=640");if(!pw){alert("El navegador bloqueó la ventana del expositor. Permite las ventanas emergentes.");return}
+ pw.document.title="Expositor";pw.document.body.innerHTML='<div style="font:24px/1.5 Segoe UI,sans-serif;padding:20px 28px;color:#12243a"><p style="font-size:44px;margin:0" id="c"></p><p id="g" style="margin:0;color:#4d5f73;font-size:18px"></p><h1 id="h" style="font-size:30px"></h1><p id="x"></p><p id="y" style="color:#4d5f73;font-size:19px"></p><p style="font-size:17px"><button id="r" style="font:inherit;padding:6px 14px">Reiniciar tiempo</button></p></div>';
+ pw.document.getElementById("r").onclick=()=>{t0=Date.now();notes()};pw.addEventListener("keydown",e=>{if(["p","P","f","F","o","O"].includes(e.key))return;key(e)});notes()}
+function notes(){if(!pw||pw.closed)return;const d=pw.document,s=S[cur],acc=S.slice(0,cur+1).reduce((a,x)=>a+ +x.dataset.t,0);d.getElementById("c").textContent=t0?mm((Date.now()-t0)/1000):"0:00";d.getElementById("g").textContent=`Deberías terminar esta diapositiva en ${mm(acc)}. Total previsto: ${mm(S.reduce((a,x)=>a+ +x.dataset.t,0))}`;d.getElementById("h").textContent=`${cur+1}. ${s.dataset.title}`;d.getElementById("x").textContent=s.dataset.n;d.getElementById("y").textContent=S[cur+1]?"Sigue: "+S[cur+1].dataset.title:"Última diapositiva"}
+setInterval(notes,1000);
+
+/* ayudas al pasar el cursor */
+const tip=$("#tip");addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;const r=tip.getBoundingClientRect();tip.style.left=Math.min(innerWidth-r.width-8,e.clientX+14)+"px";tip.style.top=Math.max(8,e.clientY-r.height-12)+"px"});
+
+addEventListener("beforeprint",()=>{$$(".bar").forEach(b=>b.style.width=b.dataset.w+"px");});
+/* celular: todas las diapositivas seguidas, con sus notas; se anima solo la que está en el centro */
+S.forEach(s=>{const n=document.createElement("aside");n.className="nota";n.innerHTML="<b>Para estudiar</b>";n.append(s.dataset.n);s.append(n)});
+$$(".fig,.topo").forEach(f=>{const h=document.createElement("p");h.className="hint";h.textContent="Desliza la figura hacia los lados, o gira el celular ↔";f.before(h)});
+const hints=()=>$$(".hint").forEach(h=>{const f=h.nextElementSibling;h.classList.toggle("on",M.matches&&f.scrollWidth>f.clientWidth+4)});
+const off=s=>{if(s.classList.contains("on")){s.classList.remove("on");leave[s.id]&&leave[s.id]()}};
+const io=new IntersectionObserver(es=>{if(!M.matches)return;es.filter(e=>!e.isIntersecting).forEach(e=>off(e.target));es.filter(e=>e.isIntersecting).forEach(e=>{const s=e.target;if(s.classList.contains("on"))return;cur=S.indexOf(s);s.classList.add("on");enter[s.id]&&enter[s.id]();$("#nav .n").textContent=`${cur+1} de ${S.length}`})},{rootMargin:"-49% 0px -49% 0px"});
+function modo(i){document.documentElement.classList.toggle("m",M.matches);io.disconnect();S.forEach(s=>{off(s);s.inert=!M.matches});
+ if(M.matches){hints();if(i>0)S[i].scrollIntoView();S.forEach(s=>io.observe(s))}else{scrollTo(0,0);cur=-1;go(i)}}
+addEventListener("beforeprint",()=>document.documentElement.classList.remove("m"));addEventListener("afterprint",()=>document.documentElement.classList.toggle("m",M.matches));
+M.addEventListener("change",()=>modo(Math.max(0,cur)));addEventListener("resize",hints);
+modo(Math.max(0,S.findIndex(s=>"#"+s.id===location.hash)));
+</script>
+</body>
+</html>

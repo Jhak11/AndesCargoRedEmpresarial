@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANDES CARGO: red empresarial segura, redundante y supervisada</title>
+<script>
+/* ============ COMPLETAR ANTES DE EXPONER ============
+   Lo que quede vacío ("") simplemente no se muestra.   */
+const DATOS = {
+  institucion: "",
+  integrantes: [],          // ejemplo: ["Apellidos Nombres", "Apellidos Nombres"]
+  docente: "",
+  fecha: "Diciembre de 2026"
+};
+</script>
+<style>
+:root{
+  --ink:#12243a; --ink2:#4d5f73; --line:#d9e0e8; --soft:#f1f5f9; --paper:#fff; --night:#0d1f35;
+  --sol:#257de0; --sol-soft:#d6e7fb; --sol-ink:#1757ac;
+  --base:#f47230; --base-soft:#fde3d5; --base-ink:#a83f0c;
+  --disp:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#091625;font-family:var(--body);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden}
+.s{position:absolute;inset:0;padding:56px 72px 76px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column}
+.s.on{visibility:visible;opacity:1}
+h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:46px;line-height:1.12;max-width:1400px}
+h3{font-size:27px;line-height:1.25}
+p{margin:0;line-height:1.45}
+.lead{font-size:25px;color:var(--ink2);margin-top:10px;max-width:1380px}
+.fill{flex:1;min-height:0;margin-top:26px}
+.cols{display:grid;gap:48px}
+.mono{font-family:var(--mono)}
+.small{font-size:20px;color:var(--ink2);line-height:1.45}
+b.sol{color:var(--sol-ink)} b.base{color:var(--base-ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+
+/* controles */
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:9px 22px;font-size:21px;font-family:var(--disp);border-left:2px solid var(--ink);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-5px}
+.row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:9px 20px;font-size:21px;font-family:var(--disp)}
+.btn:hover{background:var(--soft)}
+
+/* empresa y problemas */
+.sd{border-left:8px solid var(--sol);padding:6px 0 6px 24px;margin-bottom:28px}
+.sd.hq{border-color:var(--base)}
+.sd h3{font-size:32px}.sd p{font-size:25px;color:var(--ink2);margin-top:4px}
+#probs{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:28px}
+.pr{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;overflow:hidden;cursor:pointer}
+.pr .q{flex:1;padding:22px 26px}
+.pr svg{width:88px;height:88px;fill:none;stroke:var(--base-ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.pr h3{margin-top:10px;font-size:32px}.pr .q p{font-size:25px;color:var(--ink2);margin-top:4px}
+.pr .f{background:var(--sol-ink);color:#fff;padding:13px 26px;font:600 23px/1.3 var(--disp);opacity:0;transition:opacity .4s}
+.pr.show .f{opacity:1}
+
+/* navegación inferior */
+#nav{position:absolute;left:72px;right:72px;bottom:20px;height:34px;display:flex;align-items:center;gap:5px;z-index:5}
+#nav button.t{flex:1;height:26px;border:0;background:none;padding:10px 0}
+#nav button.t::before{content:"";display:block;height:5px;border-radius:3px;background:#c4ced9;transition:background .3s}
+#nav button.t.past::before{background:#8296ab}
+#nav button.t[aria-current]::before{background:var(--sol)}
+#nav .n{font-size:18px;color:var(--ink2);margin-left:18px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+#nav .a{border:0;background:none;font-size:18px;color:var(--ink2);padding:4px 8px;text-decoration:underline;text-underline-offset:4px}
+.dark #nav .n,.dark #nav .a{color:#b9c8d8}
+
+/* portada */
+#portada,#cierre{background:var(--night);color:#fff}
+#portada h1{font-size:112px;line-height:.98;letter-spacing:-.01em}
+#portada .sub{font-size:36px;line-height:1.3;margin-top:28px;max-width:720px;color:#dbe6f2;font-family:var(--disp)}
+#portada .meta{margin-top:auto;font-size:22px;line-height:1.55;color:#b9c8d8;max-width:780px}
+#portada .map{position:absolute;right:60px;top:34px;width:640px;height:800px}
+
+/* mapa */
+.map svg,.topo svg,.fig svg{width:100%;height:100%;display:block;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink)}
+.city{cursor:pointer}
+
+/* sedes */
+.sede{display:grid;grid-template-columns:200px 1fr;gap:4px 20px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:15px 16px;font-size:22px}
+.sede strong{font-family:var(--disp);font-size:27px;font-weight:600}
+.sede:hover{background:var(--soft)}
+.sede[aria-pressed=true]{background:var(--sol-soft)}
+.sede span.l{color:var(--ink2);grid-column:2;font-size:20px}
+
+/* problemas */
+.prob{display:grid;grid-template-columns:78px 1fr 1fr;gap:0 34px;align-items:center;border-top:1px solid var(--line);padding:0;height:136px}
+.prob .k{font-family:var(--disp);font-size:44px}
+.prob p{font-size:25px;line-height:1.35}
+.prob p small{display:block;font-size:20px;color:var(--ink2);margin-top:3px}
+.prob .fix{opacity:0;transform:translateX(-14px);transition:.45s;height:100%;display:flex;flex-direction:column;justify-content:center;padding-left:26px;border-left:5px solid var(--sol)}
+.prob.show .fix{opacity:1;transform:none}
+
+/* topología */
+.topo .nd{cursor:pointer}
+.topo .nd rect{fill:#fff;stroke:var(--ink);stroke-width:2}
+.topo .nd.rt rect{fill:var(--ink)} .topo .nd.rt text{fill:#fff}
+.topo .nd.isp rect{fill:#e5eaf0}
+.topo .nd.pick rect{stroke:var(--sol);stroke-width:5}
+.topo .nd text{font-size:18px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.topo .nd:focus-visible{outline:none}.topo .nd:focus-visible rect{stroke:var(--sol);stroke-width:5}
+.topo .grp{fill:var(--soft)} .topo .gl{font-family:var(--disp);font-size:20px;font-weight:600}
+.topo .e{stroke:#7c8da0;stroke-width:3;fill:none;transition:opacity .4s}
+.topo .tube{stroke:#a9cdf7;stroke-width:15;fill:none;transition:opacity .4s;stroke-linecap:round}
+.topo .tl{font-size:17px;font-family:var(--disp);fill:var(--sol-ink);text-anchor:middle;transition:opacity .4s}
+.topo .off{opacity:0!important;pointer-events:none}
+.info{display:flex;gap:28px;align-items:baseline;min-height:62px;border-top:2px solid var(--ink);padding-top:12px;font-size:22px}
+.info strong{font-family:var(--disp);font-size:26px;white-space:nowrap}
+
+/* direccionamiento */
+.addr{font-family:var(--mono);font-size:70px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.addr .a{color:var(--sol-ink)} .addr .b{color:var(--base-ink)} .addr .g{color:#8492a1}
+.bits{display:flex;gap:3px;margin-top:14px}
+.bits i{flex:1;height:46px;display:grid;place-items:center;font:400 20px var(--mono);background:#e5eaf0;font-style:normal}
+.bits i.a{background:var(--sol-soft)} .bits i.b{background:var(--base-soft)} .bits i.h{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:#8492a1}
+.bits i.oct{margin-right:9px}
+.key{display:flex;gap:26px;font-size:20px;margin-top:12px;color:var(--ink2);flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px;background:var(--c)}
+.pickgrid{display:grid;gap:10px}
+.pickgrid button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:11px 16px;text-align:left;font-size:22px}
+.pickgrid button:hover{border-color:#8296ab}
+.pickgrid button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.pickgrid button:disabled{opacity:.4;cursor:not-allowed}
+
+/* terminal */
+.term{background:var(--night);color:#dbe6f2;border-radius:10px;padding:22px 26px;font:18.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;overflow:hidden}
+.term mark{background:var(--base);color:#0b0b0b;padding:1px 4px}
+.term .d{color:#8fa5bb}
+.encap{display:flex;gap:3px;height:66px;font-size:20px;font-family:var(--disp)}
+.encap div{display:grid;place-items:center;background:#e5eaf0;padding:0 20px;flex:1 1 auto;white-space:nowrap}
+.encap div.c{background:var(--sol-soft)} .encap div.x{background:var(--base-soft)}
+
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 24px;font-size:22px;line-height:1.35}
+dl.kv dt{color:var(--ink2)} dl.kv dd{margin:0}
+.big{font-family:var(--disp);font-size:92px;line-height:1}
+.mid{font-family:var(--disp);font-size:54px;line-height:1}
+
+table{border-collapse:collapse;width:100%;font-size:22px}
+th{font-weight:600;text-align:left;color:var(--ink2);font-size:20px;padding:8px 14px;border-bottom:2px solid var(--ink)}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* barras */
+.bars{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center}
+.bar{height:22px;border-radius:0 4px 4px 0;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1);flex:none}
+.bl{display:flex;align-items:center;gap:12px;font-size:21px;height:25px}
+.bb{background:var(--base)} .bs{background:var(--sol)}
+.legend{display:flex;gap:30px;font-size:20px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:9px;vertical-align:-2px;background:var(--c)}
+
+#resBars .bars{row-gap:26px}
+
+/* matriz */
+.mx td{height:60px;padding:5px} .mx td:first-child{padding-left:0;font-size:22px}
+.mx th{text-align:center}.mx th:first-child{text-align:left;padding-left:0}
+.cell{height:48px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px;background:var(--soft);transition:background .4s}
+.cell.ok{background:var(--sol-soft)} .cell.bad{background:var(--base);color:#0b0b0b;font-weight:600}
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ports span{font:16.5px var(--mono);background:var(--base-soft);padding:6px 7px;white-space:nowrap;transition:.4s}
+.ports.off span{background:none;color:#c4ced9;box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through}
+
+.ep{display:grid;grid-template-columns:74px 1fr;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 10px;font-size:20px}
+.ep code{font-family:var(--mono)} .ep em{font-style:normal;color:var(--ink2);grid-column:2;font-size:19px}
+.ep b{font-family:var(--disp)}
+
+.cost{border-top:2px solid var(--ink);padding-top:14px}
+.cost p{font-size:24px;margin-top:12px}
+.demo{display:grid;grid-template-columns:360px 1fr;gap:36px;border-top:1px solid var(--line);padding:16px 0}
+.demo .term{font-size:18px;padding:14px 20px;position:relative;line-height:1.5}
+.copy{position:absolute;right:10px;top:10px;border:1px solid #6b8099;background:var(--night);color:#fff;border-radius:6px;font:17px var(--body);padding:4px 12px}
+.copy:hover{background:#1c3556}
+#cierre h2{font-size:58px}
+#cierre h3{color:#a9cdf7;margin-bottom:12px}
+#cierre li{font-size:25px;line-height:1.4;margin-bottom:14px}
+#cierre ul{padding-left:26px;margin:0}
+
+#tip{position:fixed;z-index:50;background:var(--ink);color:#fff;font-size:16px;line-height:1.4;padding:8px 12px;border-radius:6px;pointer-events:none;max-width:340px;opacity:0;transition:opacity .12s}
+dialog{border:0;border-radius:12px;padding:28px 34px;width:min(820px,92vw);max-height:88vh;color:var(--ink)}
+dialog::backdrop{background:rgba(9,22,37,.7)}
+dialog ol{columns:2;column-gap:36px;padding-left:28px;font-size:18px;line-height:1.35}
+dialog li{margin-bottom:8px;break-inside:avoid}
+dialog li button{border:0;background:none;text-align:left;padding:4px}
+dialog li button:hover{text-decoration:underline}
+kbd{font:15px var(--mono);border:1px solid #8296ab;border-radius:4px;padding:1px 7px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #stage{position:static;transform:none!important;height:auto;overflow:visible}
+  .s{position:relative;height:900px;visibility:visible;opacity:1;break-after:page}
+  #nav,#tip{display:none}
+}
+/* ---------- modo lectura en el celular ---------- */
+.nota,.hint{display:none}
+html.m,html.m body{height:auto;overflow:visible;overflow-x:clip;background:#fff}
+html.m #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible}
+html.m .s{position:static;visibility:visible;opacity:1;transition:none;display:block;padding:34px 18px 38px;border-bottom:8px solid #e5eaf0}
+html.m h1{font-size:58px!important;margin-top:0!important}
+html.m h2,html.m #cierre h2{font-size:29px;line-height:1.18;margin:0 0 18px!important}
+html.m .s h3{font-size:21px!important;margin:0}
+html.m .s p{font-size:17.5px!important;max-width:none!important}
+html.m .s p.small{font-size:15px!important}
+html.m .s p.big{font-size:54px!important} html.m .s p.mid{font-size:42px!important}
+html.m .cols{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+html.m .cols>div{gap:24px!important;min-width:0}
+html.m .row{flex-wrap:wrap!important;gap:10px!important;margin-top:0!important}
+html.m .btn{font-size:17px;padding:10px 14px}
+html.m .seg{display:flex;max-width:100%;overflow-x:auto;margin-bottom:14px}
+html.m .seg button{flex:1 0 auto;font-size:16px;padding:11px 12px}
+html.m .fill{margin-top:16px!important}
+html.m .fig,html.m .topo{height:auto!important;margin:12px 0!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html.m .fig svg,html.m .topo svg{height:auto;min-width:var(--w,0);overflow:hidden}
+html.m #topo1,html.m #topo2{--w:960px} html.m #tunFig,html.m #rutFig{--w:900px} html.m #fwFig{--w:560px} html.m #ethFig{--w:600px}
+html.m #qosFig,html.m #pipe,html.m #sdFig,html.m #invFig{--w:0} html.m #psFig{--w:640px} html.m #clFig{--w:700px}
+html.m .hint.on{display:block;font-size:14.5px!important;color:var(--sol-ink);margin-top:12px}
+html.m .map{position:static!important;width:auto!important;height:400px!important;margin-top:18px}
+html.m #portada{display:flex;flex-direction:column} html.m #portada .map{order:3;height:380px!important} html.m #portada .meta{order:4;margin-top:20px} html.m #portada .nota{order:5}
+html.m #portada .sub{font-size:22px!important;margin-top:16px}
+html.m .info{display:block;min-height:112px} html.m .info strong{display:block;font-size:21px;white-space:normal}
+html.m #tunTxt,html.m #ethTxt,html.m #sdTxt,html.m #psP{min-height:104px!important}
+html.m .term{font-size:12.5px!important;height:auto!important;padding:14px;word-break:break-word}
+html.m dl.kv{font-size:17.5px!important}
+html.m #probs,html.m #ar{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}
+html.m .pr .q{padding:16px 18px} html.m .pr svg{width:52px;height:52px} html.m .pr .f{opacity:1;font-size:18px;padding:11px 18px} html.m #probAll{display:none}
+html.m #pz{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px} html.m #pz .pr{padding:16px 14px}
+html.m .ar{padding:14px 18px} html.m .ar b{font-size:30px} html.m .ar h3{margin-top:4px}
+html.m .rt{display:block;height:auto;padding:16px 0} html.m .rt svg{width:44px;height:22px;transform:rotate(90deg);margin:8px 0}
+html.m #prs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} html.m .pp{height:auto;min-height:78px;font-size:17px;padding:12px} html.m .pp small{font-size:14px}
+html.m #fin{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 16px!important;margin-top:20px!important} html.m #fin p{font-size:15.5px!important} html.m #fin h3+p{font-size:28px!important}
+html.m .mt{grid-template-columns:minmax(0,1fr)!important;font-size:17px!important}
+html.m .sd{margin-bottom:18px;padding-left:16px}
+html.m .demo{display:block} html.m .demo .term{margin-top:12px} html.m .demo .term div{padding:0!important} html.m .copy{position:static;display:block;margin:0 0 10px auto;font-size:15px}
+html.m .nota{display:block;margin-top:26px;padding:14px 16px;border-radius:8px;background:#fff6e6;color:var(--ink);font-size:16.5px;line-height:1.5}
+html.m .nota b{display:block;font-family:var(--disp);margin-bottom:4px}
+html.m #nav{position:fixed;left:0;right:0;bottom:0;height:46px;padding:0 16px;background:#fff;border-top:1px solid var(--line);justify-content:space-between}
+html.m #nav .t,html.m #tip{display:none} html.m #nav .n{margin:0;text-align:left;font-size:16px;color:var(--ink2)!important} html.m #nav .a{font-size:16px;padding:10px;color:var(--ink)!important}
+html.m #stage{padding-bottom:46px} html.m dialog ol{columns:1} html.m dialog p{display:none} html.m dialog li button{padding:8px 4px}
+@media print{html.m .s{height:auto;break-after:auto}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="s" id="portada" data-t="20" data-title="Portada" data-n="Saludo y equipo. Una frase: es la red de una empresa de encomiendas ficticia; cinco sedes necesitan llegar, de forma segura y sin cortes, a un sistema que vive en Lima.">
+  <div class="map" data-map="dark"></div>
+  <h1>ANDES<br>CARGO</h1>
+  <p class="sub">La red de una empresa de encomiendas: cinco sedes conectadas con cifrado, respaldo y supervisión</p>
+  <div class="meta" id="meta"></div>
+</section>
+
+<section class="s" id="empresa" data-t="30" data-title="La empresa" data-n="ANDES CARGO es una empresa ficticia de encomiendas. Cada paquete tiene una guía: el registro con remitente, destinatario y estado. Las agencias la registran y consultan en un sistema que está en Lima. Idea clave: si una sede pierde la conexión con Lima, deja de atender.">
+  <h2>ANDES CARGO envía encomiendas entre cinco sedes</h2>
+  <div class="fill cols" style="grid-template-columns:860px 1fr;gap:56px">
+    <div style="display:flex;flex-direction:column">
+      <div class="sd"><h3>Arequipa, Juliaca y Cusco</h3><p>Agencias: reciben paquetes y registran las guías</p></div>
+      <div class="sd"><h3>Callao</h3><p>Centro de distribución: clasifica y despacha</p></div>
+      <div class="sd hq"><h3>Lima, sede central</h3><p>Guarda todas las guías en un solo sistema</p></div>
+      <p style="font:600 34px/1.3 var(--disp);margin-top:44px;max-width:820px">Si una sede pierde la conexión con Lima, no puede registrar ni consultar guías.</p>
+      <p class="small" style="margin-top:auto">Empresa ficticia, creada para este proyecto.</p>
+    </div>
+    <div class="map" style="height:650px" data-map="light"></div>
+  </div>
+</section>
+
+<section class="s" id="problemas" data-t="40" data-title="Problemas que resolvemos" data-n="Lee los seis problemas en una frase cada uno. Después pulsa Mostrar soluciones, o haz clic en cada tarjeta: ese es el orden de temas de la exposición. No expliques aún cada tecnología.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Seis problemas que la red debe resolver</h2><button class="btn" id="probAll">Mostrar soluciones</button></div>
+  <div class="fill" id="probs"></div>
+</section>
+
+<section class="s" id="topologia" data-t="50" data-title="La red completa" data-n="Recorre los botones de izquierda a derecha; cada uno resalta una parte de la red. Lima tiene dos routers y dos switches. Arequipa y Juliaca tienen dos proveedores; Callao y Cusco, uno. También puedes hacer clic en cualquier equipo.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Esta es la red</h2>
+    <div class="seg" id="topoSeg"><button data-v="all">Toda la red</button><button data-v="tun">Túneles</button><button data-v="fw">Firewalls</button><button data-v="resp">Respaldo</button><button data-v="noc">Supervisión</button></div></div>
+  <div class="fill topo" id="topo1" style="margin-top:18px"></div>
+  <div class="info" id="topoInfo" aria-live="polite"></div>
+</section>
+
+<section class="s" id="tunel" data-t="45" data-title="Túneles: GRE dentro de IPsec" data-n="Los pasos avanzan solos; también puedes pulsarlos. GRE crea el enlace virtual entre routers, que OSPF necesita. IPsec lo cifra. La captura es real, tomada dentro del ISP-A en la prueba PR-01: 482 paquetes ESP y ninguno en claro. Si preguntan: IKEv2 con certificados X.509.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Los datos viajan en un túnel cifrado</h2>
+    <div class="seg" id="tunSeg"><button data-v="1">1. Paquete</button><button data-v="2">2. GRE</button><button data-v="3">3. IPsec</button><button data-v="4">4. Lo que ve el ISP</button></div></div>
+  <div class="fig" id="tunFig" style="height:370px;margin-top:30px"></div>
+  <p id="tunTxt" style="font-size:27px;min-height:44px;margin-top:8px" aria-live="polite"></p>
+  <div class="cols" id="tunCap" style="grid-template-columns:1fr 330px;gap:44px;margin-top:22px;transition:opacity .5s;align-items:center">
+    <div class="term"><span class="d">isp-a# tcpdump -nn -A -s0 -i eth3</span>
+IP 198.51.100.10 &gt; 198.51.100.2: ESP(spi=0xc809c9b0,seq=0x174a), length 92
+IP 198.51.100.2 &gt; 198.51.100.10: ESP(spi=0xcae9e2e6,seq=0x1507), length 92
+IP 198.51.100.10 &gt; 198.51.100.2: ESP(spi=0xc809c9b0,seq=0x174c), length 92</div>
+    <div><p class="big">0</p><p style="font-size:23px;margin-top:6px">paquetes legibles entre 482 capturados en el ISP-A</p></div>
+  </div>
+</section>
+
+<section class="s" id="rutas" data-t="40" data-title="Rutas: OSPF, BGP y BFD" data-n="OSPF: rutas dentro de la empresa, por los túneles; gana el menor costo. BGP: solo Lima intercambia rutas con los proveedores. BFD: mensajes cada 300 ms; tras tres perdidos avisa a OSPF o a BGP. Las agencias llegan a su ISP con rutas estáticas.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Tres protocolos deciden el camino</h2>
+    <div class="seg" id="rutSeg"><button data-v="ospf">OSPF</button><button data-v="bgp">BGP</button><button data-v="bfd">BFD</button></div></div>
+  <div class="fill fig" id="rutFig" style="margin-top:22px"></div>
+  <div class="info" id="rutTxt" aria-live="polite"></div>
+</section>
+
+<section class="s" id="p2sim" data-t="50" data-title="Respaldo: simulador de fallas" data-n="Lanza Arequipa pierde ISP-A y luego Se cae R-HQ1. El cronómetro usa el valor medido en esta red. Termina con Cusco: sin enlace alterno queda aislado. En Lima pierde ISP-A la medición es desde el NOC: es un límite conocido que las PC de Lima no abren conexiones TCP a Internet en ese caso, porque la respuesta entra por el otro router.">
+  <h2>Si algo se cae, el tráfico toma otro camino</h2>
+  <div class="row" style="margin-top:16px;gap:12px" id="simBtns"></div>
+  <div class="fill topo" id="topo2" style="margin-top:14px"></div>
+  <div class="info"><strong id="simClock" style="font-size:40px;min-width:170px;font-variant-numeric:tabular-nums">0,0 s</strong><span id="simTxt" aria-live="polite"></span></div>
+</section>
+
+<section class="s" id="p4" data-t="35" data-title="Firewall en cada router" data-n="No hay un equipo firewall aparte: cada uno de los 6 routers filtra con nftables. Todo está bloqueado salvo lo permitido. Pulsa los tres perfiles. El bloqueo ocurre en la sede de origen, antes de llegar al túnel. Se probaron 100 accesos (PR-09) y un escaneo Nmap desde invitados (PR-10).">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Cada router también es un firewall</h2>
+    <div class="seg" id="fwSeg"><button data-v="0">ADMIN</button><button data-v="1">OPERACIONES</button><button data-v="2">INVITADOS</button></div></div>
+  <div class="fill cols" style="grid-template-columns:1080px 1fr;gap:56px">
+    <div class="fig" id="fwFig"></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:44px">
+      <div><h3>Regla base</h3><p style="font-size:25px;margin-top:8px">Todo bloqueado, salvo lo permitido.</p></div>
+      <div><p class="big">100</p><p style="font-size:23px;margin-top:6px">de 100 accesos probados cumplen la política</p></div>
+      <div><p class="big">0</p><p style="font-size:23px;margin-top:6px">servicios internos visibles para un invitado</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="ether" data-t="35" data-title="EtherChannel en Lima" data-n="Dos cables entre los switches de Lima trabajan como uno. Pulsa Se corta un cable y luego Falla en silencio: el cable parece conectado, pero no pasa datos, y LACP lo retira. Límite: protege los cables, no el switch.">
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>EtherChannel: dos cables, un solo enlace</h2>
+    <div class="seg" id="ethSeg"><button data-v="ok">Normal</button><button data-v="corte">Se corta un cable</button><button data-v="mudo">Falla en silencio</button></div></div>
+  <div class="fig" id="ethFig" style="height:310px;margin-top:54px"></div>
+  <p id="ethTxt" style="font-size:27px;min-height:44px;margin-top:34px" aria-live="polite"></p>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);margin-top:auto;margin-bottom:24px">
+    <div class="cost"><p class="mid" style="font-size:54px;margin:0">0,0 s</p><p>sin servicio al cortar un cable</p></div>
+    <div class="cost"><p class="mid" style="font-size:54px;margin:0">3,0 s</p><p>si el cable falla sin apagarse</p></div>
+    <div class="cost"><p class="mid" style="font-size:54px;margin:0">LACP</p><p>vigila los cables con un aviso por segundo</p></div>
+  </div>
+</section>
+
+<section class="s" id="qos" data-t="35" data-title="QoS: prioridad en el enlace" data-n="Los invitados llenan el enlace de Arequipa, de 50 Mbps. El router marca cada paquete al entrar, el túnel copia la marca y la salida WAN atiende primero lo importante. Medido en PR-14: 354 ms sin prioridad y 12 ms con ella. Los invitados conservan su velocidad. Solo ordena lo que la sede envía.">
+  <h2>QoS: las guías pasan primero, aunque el enlace esté lleno</h2>
+  <div class="fill cols" style="grid-template-columns:960px 1fr;gap:64px">
+    <div class="fig" id="qosFig"></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+      <div><p class="big">12 ms</p><p style="font-size:23px;margin-top:6px">responde el sistema de guías con el enlace lleno. Sin prioridad tardaba 354 ms.</p></div>
+      <dl class="kv" style="font-size:24px"><dt>1</dt><dd><b>Marcar</b> al entrar por la LAN</dd><dt>2</dt><dd><b>Conservar</b> la marca en el túnel</dd><dt>3</dt><dd><b>Ordenar</b> en la salida WAN</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="sdwan" data-t="40" data-title="SD-WAN: esquivar un ISP lento" data-n="Pulsa ISP-A se vuelve lento y espera unos 5 segundos. BFD detecta enlaces caídos; SD-WAN, enlaces lentos. El controlador cambia el costo OSPF en los dos extremos del túnel. Es un SD-WAN básico, no Cisco SD-WAN. Si el controlador se apaga, la red sigue con la última ruta.">
+  <h2>SD-WAN: si un proveedor va lento, cambia al otro</h2>
+  <div class="fill cols" style="grid-template-columns:960px 1fr;gap:64px">
+    <div><div class="row"><button class="btn" id="sdBad">ISP-A se vuelve lento</button><button class="btn" id="sdFix">Reparar ISP-A</button></div>
+      <div class="fig" id="sdFig" style="height:490px;margin-top:14px"></div>
+      <p id="sdTxt" style="font-size:24px;min-height:70px;margin-top:10px" aria-live="polite"></p></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+      <div><p class="big">4,9 s</p><p style="font-size:23px;margin-top:6px">tarda en cambiar de proveedor</p></div>
+      <div><h3 style="margin-bottom:10px">Calidad exigida</h3><dl class="kv" style="font-size:24px"><dt>Respuesta</dt><dd>hasta 100 ms</dd><dt>Variación</dt><dd>hasta 30 ms</dd><dt>Pérdida</dt><dd>hasta 5 %</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="p3" data-t="30" data-title="NOC: supervisión y alertas" data-n="Haz clic en una o dos fallas: se ilumina el camino de la alerta. Los 20 a 25 s son por diseño: consulta cada 5 s y espera de confirmación para evitar falsas alarmas.">
+  <h2>El NOC avisa de una falla en unos 22 segundos</h2>
+  <div class="fill cols" style="grid-template-columns:700px 1fr;gap:60px">
+    <div class="fig" id="pipe" style="height:540px"></div>
+    <div><h3>Tiempo hasta la alerta, en segundos</h3><div id="mttd" style="margin-top:14px"></div>
+      <div class="info" id="mttdInfo" style="margin-top:22px;display:block;min-height:110px" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="s" id="demo" data-t="60" data-title="Demostración en vivo" data-n="Enciende el laboratorio 2 a 3 minutos antes y usa Git Bash. Si hay poco tiempo, haz solo la primera. Si algo falla, vuelve al simulador. Repara siempre lo que cortes.">
+  <h2>Demostración en vivo</h2>
+  <p class="lead">Paneles: <span class="mono">localhost:3001</span> (Grafana) y <span class="mono">localhost:8011/docs</span> (SD-WAN).</p>
+  <div class="fill" id="demos" style="margin-top:18px"></div>
+</section>
+
+<section class="s" id="cierre" data-t="25" data-title="Conclusiones" data-n="Una frase por cifra, sin leerlas todas. Reconoce los límites. Preguntas probables: ¿por qué GRE con IPsec? (GRE da la interfaz para OSPF, IPsec la cifra). ¿BGP u OSPF? (BGP con los proveedores, OSPF entre sedes). ¿Es Cisco SD-WAN? (no, misma idea con software libre).">
+  <h2>Una red segura, con respaldo y supervisada</h2>
+  <div class="cols" id="fin" style="grid-template-columns:repeat(4,1fr);gap:52px 44px;margin-top:64px"></div>
+  <p style="font-size:24px;color:#b9c8d8;margin-top:56px;max-width:1300px">Límites: SW-HQ, en Lima, es un punto único de falla, y Callao y Cusco dependen de un solo proveedor.</p>
+  <p style="font-family:var(--disp);font-size:52px;margin-top:auto;margin-bottom:22px">Gracias. ¿Preguntas?</p>
+</section>
+
+<nav id="nav" aria-label="Diapositivas"></nav>
+</main>
+<div id="tip" role="tooltip"></div>
+<dialog id="ov"><h3>Ir a una diapositiva</h3><ol id="ovl"></ol>
+<p style="font-size:16px;line-height:2"><kbd>←</kbd> <kbd>→</kbd> cambiar &nbsp; <kbd>F</kbd> pantalla completa &nbsp; <kbd>P</kbd> ventana del expositor &nbsp; <kbd>O</kbd> este índice &nbsp; <kbd>Ctrl</kbd>+<kbd>P</kbd> guardar en PDF</p>
+<form method="dialog"><button class="btn" style="font-size:17px;margin-top:14px">Cerrar</button></form></dialog>
+
+<script>
+"use strict";
+const $=(q,e=document)=>e.querySelector(q), $$=(q,e=document)=>[...e.querySelectorAll(q)];
+const NS="http://www.w3.org/2000/svg", calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el=(t,a={},p,txt)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;p&&p.append(n);return n};
+const svg=(box,w,h)=>{box.innerHTML="";return el("svg",{viewBox:`0 0 ${w} ${h}`},box)};
+const es=(n,d=1)=>n.toFixed(d).replace(".",",");
+const enter={}, leave={};
+function seg(id,fn,init){const b=$$("button",$(id));const set=v=>{b.forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));fn(v)};b.forEach(x=>x.onclick=()=>set(x.dataset.v));set(init);return set}
+const press=(g,n,sel)=>{n.tabIndex=0;n.setAttribute("role","button");n.onclick=g;n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();g()}}};
+
+
+/* ---------- portada ---------- */
+$("#meta").innerHTML="";
+[DATOS.institucion,"Administración de Sistemas de Comunicación de Datos. Proyecto EV4",DATOS.integrantes.join(", "),DATOS.docente&&"Docente: "+DATOS.docente,DATOS.fecha].filter(Boolean).forEach(t=>{const p=document.createElement("p");p.textContent=t;$("#meta").append(p)});
+
+/* ---------- mapa ---------- */
+const PERU=[[-80.33,-3.4],[-81.33,-4.67],[-81.18,-6.09],[-79.98,-6.9],[-79.45,-7.93],[-78.59,-9.07],[-77.62,-10.9],[-77.15,-12.06],[-76.2,-13.7],[-75.2,-15.35],[-73.4,-16.2],[-72.1,-17],[-71.35,-17.65],[-70.4,-18.35],[-69.8,-17.65],[-69.05,-16.4],[-69.4,-15.6],[-69.1,-14.6],[-68.9,-12.6],[-69.5,-10.95],[-70.55,-11],[-70.6,-9.6],[-71.3,-10],[-72.2,-10],[-73.2,-9.4],[-73,-9],[-74,-7.5],[-73.2,-6.4],[-72.9,-5.2],[-71.9,-4.5],[-69.95,-4.3],[-70.7,-3.8],[-70.05,-2.7],[-71.5,-2.3],[-73.1,-2.3],[-74.1,-1],[-74.8,-.2],[-75.3,-.1],[-75.6,-1.5],[-76.6,-2.6],[-78,-3.1],[-78.7,-4.7],[-79.2,-4.96],[-79.6,-4.45],[-80.45,-4.45]];
+const pj=(o,a)=>[(o+81.6)*44+30,-a*43+10];
+const SEDE={
+ hq:{n:"Lima",r:"Sede central",f:"Sistema de guías, base de datos y centro de monitoreo (NOC)",w:"ISP-A e ISP-B, con dos routers",ll:[-77.04,-12.05],base:0,ss:"01",area:"Área 0",v6s:"fd00:acd::/52",sum:"10.10.0.0/19"},
+ cd:{n:"Callao",r:"Centro de distribución",f:"Clasificación y despacho de encomiendas",w:"Solo ISP-A",ll:[-77.5,-11.75],base:16,ss:"02",area:"Área 0",v6s:"fd00:acd::/52",sum:"10.10.0.0/19"},
+ aqp:{n:"Arequipa",r:"Agencia",f:"Registro y consulta de envíos",w:"ISP-A e ISP-B",ll:[-71.54,-16.4],base:32,ss:"11",area:"Área 10",v6s:"fd00:acd:0:1000::/52",sum:"10.10.32.0/19"},
+ jul:{n:"Juliaca",r:"Agencia",f:"Recepción y actualización de estados",w:"ISP-A e ISP-B",ll:[-70.13,-15.5],base:64,ss:"21",area:"Área 20",v6s:"fd00:acd:0:2000::/52",sum:"10.10.64.0/19"},
+ cus:{n:"Cusco",r:"Agencia",f:"Atención al cliente y consulta de guías",w:"Solo ISP-A, como contraste",ll:[-71.97,-13.53],base:80,ss:"22",area:"Área 20",v6s:"fd00:acd:0:2000::/52",sum:"10.10.64.0/19"}};
+$$("[data-map]").forEach(box=>{
+  const dk=box.dataset.map==="dark", s=svg(box,620,810);
+  el("path",{d:"M"+PERU.map(p=>pj(...p).map(v=>v.toFixed(0)).join(" ")).join("L")+"Z",fill:dk?"#17304f":"#eef2f6",stroke:dk?"#2c4d75":"#c4ced9","stroke-width":2,"stroke-linejoin":"round"},s);
+  const L=pj(...SEDE.hq.ll);
+  for(const k in SEDE){ if(k==="hq")continue; const c=pj(...SEDE[k].ll), m=[(L[0]+c[0])/2+(c[1]-L[1])*.18,(L[1]+c[1])/2-(c[0]-L[0])*.18];
+    const d=`M${c}Q${m} ${L}`, two=SEDE[k].w.includes("e ISP-B");
+    el("path",{d,fill:"none",stroke:dk?"#6aabf1":"#257de0","stroke-width":two?5:2.5,"data-l":k},s);
+    if(!calm&&k!=="cd")for(let i=0;i<2;i++){const o=el("circle",{r:6,fill:dk?"#fff":"#12243a"},s);el("animateMotion",{path:d,dur:"3.2s",begin:`${-i*1.6-k.length*.3}s`,repeatCount:"indefinite"},o)}
+  }
+  for(const k in SEDE){const c=pj(...SEDE[k].ll), g=el("g",{class:"city"},s), left=k==="hq"||k==="cd"||k==="aqp";
+    el("circle",{cx:c[0],cy:c[1],r:24,fill:"transparent"},g);
+    const o=el("circle",{cx:c[0],cy:c[1],r:k==="hq"?14:10,fill:k==="hq"?"#f47230":dk?"#fff":"#12243a",stroke:dk?"#17304f":"#fff","stroke-width":3},g);
+    const t=el("text",{x:c[0]+(left?-20:18),y:c[1]+(k==="hq"?16:k==="cd"?-6:7)+(k==="aqp"?14:0),"text-anchor":left?"end":"start",style:`font:600 25px var(--disp);${dk?"fill:#fff":""}`},g,SEDE[k].n);
+    g.style.cursor="default";
+  }
+  if(!dk)el("text",{x:20,y:800,style:"font-size:18px;fill:#4d5f73"},s,"Mapa esquemático. Línea gruesa: dos proveedores.");
+});
+
+function box(s,x,y,w,h,t,sub,o={}){const g=el("g",{},s);el("rect",{x,y,width:w,height:h,rx:6,fill:o.f||"#fff",stroke:o.s||"#12243a","stroke-width":2},g);el("text",{x:x+w/2,y:y+h/2+(sub?-5:7),"text-anchor":"middle",style:`font:600 ${o.z||22}px var(--disp);fill:${o.c||"#12243a"}`},g,t);if(sub)el("text",{x:x+w/2,y:y+h/2+21,"text-anchor":"middle",style:`font-size:17px;fill:${o.c||"#4d5f73"}`},g,sub);return g}
+
+/* ---------- topología reutilizable ---------- */
+function Topo(box,onpick){
+  const s=svg(box,1500,620), N={}, E={}, gE={}, extra=[];
+  const site=(k,t,y)=>{el("rect",{class:"grp",x:930,y:y-70,width:560,height:140,rx:8},s);el("text",{class:"gl",x:1130,y:y-38},s,t);
+    N["r-"+k]=[1010,y+10,112,46,"R-"+k.toUpperCase(),"rt"];N["sw-"+k]=[1185,y+10,112,42,"SW-"+k.toUpperCase(),""];
+    [["adm","ADMIN"],["ops","OPERACIONES"],["inv","INVITADOS"]].forEach((v,i)=>N[`pc-${k}-${v[0]}`]=[1385,y-42+i*42,170,34,v[1],"pc"])};
+  const hq=el("rect",{class:"grp",x:4,y:4,width:436,height:612,rx:8},s);el("text",{class:"gl",x:22,y:34},s,"Lima, sede central");
+  [["cd","Callao",80],["cus","Cusco",233],["aqp","Arequipa",386],["jul","Juliaca",540]].forEach(a=>site(...a));
+  Object.assign(N,{inet:[640,40,150,44,"Internet","isp"],"isp-a":[640,190,150,62,"ISP-A","isp"],"isp-b":[640,460,150,62,"ISP-B","isp"],
+   "r-hq1":[366,190,112,50,"R-HQ1","rt"],"r-hq2":[366,460,112,50,"R-HQ2","rt"],"sw-hq":[228,420,104,44,"SW-HQ",""],"sw-hq2":[228,184,104,44,"SW-HQ2",""]});
+  [["pc-hq-adm","ADMIN"],["pc-hq-ops","OPERACIONES"],["pc-hq-inv","INVITADOS"],["srv-app","app-guías"],["srv-db","Base de datos"],["noc","NOC"]].forEach((v,i)=>N[v[0]]=[92,90+i*94,150,42,v[1],"pc"]);
+  const L=[["r-hq1","isp-a"],["r-hq2","isp-b"],["isp-a","r-cd"],["isp-a","r-cus"],["isp-a","r-aqp"],["isp-a","r-jul"],["isp-b","r-aqp"],["isp-b","r-jul"],["isp-a","isp-b"],["inet","isp-a"],["r-hq1","sw-hq"],["r-hq2","sw-hq"],["r-hq1","r-hq2"]];
+  ["pc-hq-adm","pc-hq-ops","pc-hq-inv"].forEach(n=>L.push([n,"sw-hq2"]));["srv-app","srv-db","noc"].forEach(n=>L.push([n,"sw-hq"]));L.push(["sw-hq2","sw-hq"]);
+  ["cd","cus","aqp","jul"].forEach(k=>{L.push(["r-"+k,"sw-"+k]);["adm","ops","inv"].forEach(v=>L.push(["sw-"+k,`pc-${k}-${v}`]))});
+  const line=(a,b,c)=>el("line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:c},s);
+  L.slice(0,8).forEach(([a,b])=>extra.push(line(a,b,"tube")));const LL=[];
+  L.forEach(([a,b])=>{const l=line(a,b,"e");E[a+"|"+b]=E[b+"|"+a]=l;LL.push([a+"|"+b,l])});
+  E["sw-hq2|sw-hq"].style.strokeOpacity=0;[-13,13].forEach(o=>LL.push(["sw-hq2|sw-hq",el("line",{x1:228+o,y1:184,x2:228+o,y2:420,class:"e"},s)]));el("text",{x:252,y:309,style:"font:600 18px var(--disp)"},s,"po1");
+  [["T1","isp-a","r-cd"],["T6","isp-a","r-cus"],["T2","isp-a","r-aqp"],["T4","isp-a","r-jul"],["T3","isp-b","r-aqp"],["T5","isp-b","r-jul"]].forEach(([t,a,b])=>{const f=t==="T4"?.8:.63,x=N[a][0]+(N[b][0]-N[a][0])*f,y=N[a][1]+(N[b][1]-N[a][1])*f;
+    const g=el("g",{class:"tl"},s);el("rect",{x:x-17,y:y-13,width:34,height:26,rx:4,fill:"#fff",stroke:"#6aabf1"},g);el("text",{x,y:y+6,class:"tl"},g,t);extra.push(g)});
+  const dots=el("g",{},s);
+  for(const k in N){const [x,y,w,h,t,c]=N[k],g=el("g",{class:"nd "+c},s);el("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:5},g);el("text",{x,y,style:c==="pc"?"font-size:17px":""},g,t);gE[k]=g;
+    if(onpick)press(()=>{Object.values(gE).forEach(q=>q.classList.remove("pick"));g.classList.add("pick");onpick(k)},g),g.setAttribute("aria-label",t);else g.style.cursor="default"}
+  const mark=el("g",{style:"display:none"},s);el("circle",{r:21,fill:"#dc3c3d",stroke:"#fff","stroke-width":3},mark);el("path",{d:"M-8-8L8 8M8-8L-8 8",stroke:"#fff","stroke-width":5,"stroke-linecap":"round"},mark);
+  let raf=0,P=[],path=null,fail=null,color="#257de0",last=0,acc=0;
+  const lens=p=>p.slice(1).map((n,i)=>Math.hypot(N[n][0]-N[p[i]][0],N[n][1]-N[p[i]][1]));
+  function tick(t){const dt=Math.min(50,t-last);last=t;acc+=dt;
+    if(path&&acc>130){acc=0;P.push({p:path,l:lens(path),d:0,c:el("circle",{r:7.5,fill:color,stroke:"#fff","stroke-width":2},dots)})}
+    P=P.filter(o=>{o.d+=dt*.62;let d=o.d,i=0;while(i<o.l.length&&d>o.l[i]){d-=o.l[i];i++}
+      if(i>=o.l.length){o.c.remove();return false}
+      const a=N[o.p[i]],b=N[o.p[i+1]],f=d/o.l[i];
+      if(fail&&((fail[0]===o.p[i]&&fail[1]===o.p[i+1])||(fail[1]===o.p[i]&&fail[0]===o.p[i+1]))&&f>.45){o.c.remove();return false}
+      o.c.setAttribute("cx",a[0]+(b[0]-a[0])*f);o.c.setAttribute("cy",a[1]+(b[1]-a[1])*f);return true});
+    raf=requestAnimationFrame(tick)}
+  return{focus(ns,ls,tb){for(const k in gE){gE[k].style.opacity=!ns||ns.includes(k)?1:.13;gE[k].classList.remove("pick")}LL.forEach(([k,l])=>l.style.opacity=!ls||ls.includes(k)?1:.1);extra.forEach(x=>x.classList.toggle("off",!tb))},
+    pick(k){gE[k].dispatchEvent(new MouseEvent("click"))},
+    flow(p){path=p;Object.values(E).forEach(l=>l.style.stroke="");p&&p.slice(1).forEach((n,i)=>{const l=E[p[i]+"|"+n];if(l)l.style.stroke="#12243a"})},
+    fail(f){fail=f;mark.style.display=f?"":"none";if(f)mark.setAttribute("transform",`translate(${(N[f[0]][0]+N[f[1]][0])/2} ${(N[f[0]][1]+N[f[1]][1])/2})`)},
+    start(){if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(tick)}},
+    stop(){cancelAnimationFrame(raf);raf=0;P.forEach(o=>o.c.remove());P=[]}}
+}
+
+/* ---------- topología por capas ---------- */
+const INFO={inet:["Internet","Servidor web simulado, detrás de ISP-A."],
+"isp-a":["ISP-A","Proveedor preferido. Lleva los túneles T1, T2, T4 y T6."],
+"isp-b":["ISP-B","Proveedor de respaldo. Lleva los túneles T3 y T5."],
+"r-hq1":["R-HQ1","Router principal de Lima: gateway, firewall, BGP con ISP-A y extremo de cuatro túneles."],
+"r-hq2":["R-HQ2","Router de respaldo de Lima: BGP con ISP-B y extremo de los túneles T3 y T5."],
+"sw-hq":["SW-HQ","Switch principal de Lima: une routers, servidores y NOC."],
+"sw-hq2":["SW-HQ2","Switch de los usuarios de Lima, unido a SW-HQ con dos cables (EtherChannel)."],
+"srv-app":["app-guías","Sistema que registra y consulta encomiendas. VLAN 50, 10.10.5.10:8080."],
+"srv-db":["Base de datos","PostgreSQL. VLAN 50, 10.10.5.20."],
+noc:["NOC","Centro de monitoreo, VLAN 99. Aloja Prometheus, Grafana, la API netops y el controlador SD-WAN."]};
+const t1=Topo($("#topo1"),k=>{let i=INFO[k];if(!i){const [a,b,c]=k.split("-"),S=SEDE[b];
+  if(a==="r")i=[`R-${b.toUpperCase()}, ${S.n}`,`Gateway, firewall y extremo del túnel. Conexión: ${S.w}.`];
+  else if(a==="sw")i=[`SW-${b.toUpperCase()}, ${S.n}`,"Separa ADMIN, OPERACIONES e INVITADOS en VLAN distintas."];
+  else{const v={adm:["ADMIN",1,"sistema de guías, base de datos e Internet"],ops:["OPERACIONES",2,"solo el sistema de guías"],inv:["INVITADOS",3,"solo Internet"]}[c];
+   i=[`${v[0]}, ${S.n}`,`VLAN ${v[1]}0, red 10.10.${S.base+v[1]}.0/24. Puede usar: ${v[2]}.`]}}
+  $("#topoInfo").innerHTML=`<strong>${i[0]}</strong><span>${i[1]}</span>`});
+const RT=["r-hq1","r-hq2","r-cd","r-cus","r-aqp","r-jul"],WANL=["r-hq1|isp-a","r-hq2|isp-b","isp-a|r-cd","isp-a|r-cus","isp-a|r-aqp","isp-a|r-jul","isp-b|r-aqp","isp-b|r-jul"];
+const CAPA={all:[null,null,1,"Toda la red","5 sedes y 2 proveedores en 40 contenedores. Las agencias usan el sistema de guías que está en Lima."],
+ tun:[[...RT,"isp-a","isp-b"],WANL,1,"6 túneles cifrados","T1, T2, T4 y T6 van por ISP-A. T3 y T5 son el respaldo de Arequipa y Juliaca por ISP-B."],
+ fw:[RT,[],0,"6 firewalls","Cada router filtra el tráfico de su sede con nftables, antes de enviarlo por el túnel."],
+ resp:[["r-hq1","r-hq2","isp-a","isp-b","r-aqp","r-jul","sw-hq","sw-hq2"],["r-hq1|isp-a","r-hq2|isp-b","isp-a|r-aqp","isp-a|r-jul","isp-b|r-aqp","isp-b|r-jul","r-hq1|sw-hq","r-hq2|sw-hq","r-hq1|r-hq2","sw-hq2|sw-hq"],0,"Todo por dos","Lima: dos routers, dos proveedores y dos cables entre switches. Arequipa y Juliaca: dos proveedores."],
+ noc:[["noc","sw-hq",...RT,"isp-a","isp-b"],["noc|sw-hq","r-hq1|sw-hq","r-hq2|sw-hq",...WANL],0,"Un NOC en Lima","Vigila los routers y servicios, avisa de las fallas y elige el mejor proveedor con SD-WAN."]};
+let capa="all";
+const setCapa=seg("#topoSeg",v=>{capa=v;const c=CAPA[v];t1.focus(c[0],c[1],c[2]);$("#topoInfo").innerHTML=`<strong>${c[3]}</strong><span>${c[4]}</span>`;
+  t1.stop();t1.flow(v==="all"||v==="tun"?["pc-aqp-ops","sw-aqp","r-aqp","isp-a","r-hq1","sw-hq","srv-app"]:null);if($("#topologia").classList.contains("on"))t1.start()},"all");
+enter.topologia=()=>t1.start();leave.topologia=()=>t1.stop();
+
+
+/* ---------- simulador de fallas ---------- */
+const t2=Topo($("#topo2"));
+const AQ=["pc-aqp-ops","sw-aqp","r-aqp","isp-a","r-hq1","sw-hq","srv-app"], AB=["pc-aqp-ops","sw-aqp","r-aqp","isp-b","r-hq2","sw-hq","srv-app"];
+const SC=[
+ {b:"Se cae R-HQ1 en la LAN",p:["pc-hq-adm","sw-hq2","sw-hq","r-hq1","isp-a","inet"],f:["sw-hq","r-hq1"],q:["pc-hq-adm","sw-hq2","sw-hq","r-hq2","r-hq1","isp-a","inet"],o:1.6,t:"VRRP pasó la dirección .1 a R-HQ2. Los equipos no cambiaron nada."},
+ {b:"Arequipa pierde ISP-A",p:AQ,f:["isp-a","r-aqp"],q:AB,o:.7,t:"BFD avisó a OSPF y el tráfico pasó del túnel T2 al T3, por ISP-B."},
+ {b:"Lima pierde ISP-A",p:["noc","sw-hq","r-hq1","isp-a","inet"],f:["r-hq1","isp-a"],q:["noc","sw-hq","r-hq1","r-hq2","isp-b","isp-a","inet"],o:1.01,t:"BGP cambió la salida a ISP-B para las conexiones nuevas (medido desde el NOC)."},
+ {b:"Cusco pierde su único enlace",p:["pc-cus-ops","sw-cus","r-cus","isp-a","r-hq1","sw-hq","srv-app"],f:["isp-a","r-cus"],q:null,o:16.2,x:4,t:"Sin enlace alterno, Cusco queda aislado. A los 16,2 s terminó la prueba y aún no volvía."}];
+let simR=0,simT=[];
+function simStop(){cancelAnimationFrame(simR);simT.forEach(clearTimeout);simT=[]}
+function sim(i){simStop();const c=SC[i];$$("#simBtns .btn").forEach((b,j)=>b.style.background=j===i?"var(--sol-soft)":"");
+  t2.fail(null);t2.flow(c.p);$("#simClock").textContent="0,0 s";$("#simClock").style.color="";$("#simTxt").textContent="Servicio normal por el camino principal.";
+  simT.push(setTimeout(()=>{t2.fail(c.f);$("#simClock").style.color="#dc3c3d";$("#simTxt").textContent="Falla. Los paquetes se pierden"+(c.x?` (reloj acelerado ${c.x} veces).`:" (reloj en tiempo real).");const t0=performance.now();
+    const f=t=>{const v=Math.max(0,(t-t0)/1000*(c.x||1));if(v>=c.o){$("#simClock").textContent=(c.q?"":"≥ ")+es(c.o)+" s";if(c.q){t2.flow(c.q);$("#simClock").style.color="var(--sol-ink)"}$("#simTxt").textContent=c.t;return}
+      $("#simClock").textContent=es(v)+" s";simR=requestAnimationFrame(f)};simR=requestAnimationFrame(f)},calm?600:2600))}
+SC.forEach((c,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=c.b;b.onclick=()=>sim(i);$("#simBtns").append(b)});
+enter.p2sim=()=>{simStop();t2.fail(null);t2.flow(AQ);$$("#simBtns .btn").forEach(b=>b.style.background="");$("#simClock").textContent="0,0 s";$("#simClock").style.color="";$("#simTxt").textContent="Arequipa consulta el sistema de guías en Lima. Elige una falla.";t2.start()};
+leave.p2sim=()=>{simStop();t2.stop()};
+
+/* ---------- NOC ---------- */
+const grow=q=>()=>{const b=$$(q+" .bar");b.forEach(x=>x.style.width=0);b[0]&&b[0].offsetWidth;b.forEach(x=>x.style.width=x.dataset.w+"px")};
+/* ---------- P3 ---------- */
+const F=[["Enlace de Cusco caído","SedeCaida",23.4,17.3,"El gateway de la sede deja de responder al sondeo ICMP."],["Túnel T4 bloqueado","TunelIPsecCaido",20.4,11.3,"La métrica propia del túnel IPsec pasa a cero."],["Sesión BGP con ISP-A caída","BGPCaido",20.4,11.3,"El vecino BGP deja de estar establecido."],["Sistema de guías sin respuesta","AppGuiasNoDisponible",20.4,6.2,"El sondeo HTTP a la aplicación falla."],["Latencia de 200 ms en Arequipa","LatenciaAlta",25.5,12.3,"La respuesta del gateway supera 150 ms durante 15 s."]];
+$("#mttd").innerHTML=F.map((f,i)=>`<button class="ep mt" data-i="${i}" style="grid-template-columns:320px 1fr;align-items:center;padding:13px 10px;font-size:21px"><span>${f[0]}</span><span class="bl"><span class="bar bs" data-w="${f[2]/30*300}"></span>${es(f[2])}</span></button>`).join("");
+let pipeN={},pTok=[];
+{const s=svg($("#pipe"),660,470);const ln=(k,d)=>pipeN[k]=el("path",{d,stroke:"#7c8da0","stroke-width":3,fill:"none"},s);
+ ln("a","M140 100V210");ln("b","M480 100V165Q480 185 460 185H250V210");ln("c","M290 250H430");ln("d","M170 290V370");ln("e","M540 290V370");
+ box(s,20,20,250,82,"Routers","FRR, interfaces e IPsec");box(s,370,20,270,82,"Sondeos blackbox","ICMP, HTTP y TCP");
+ pipeN.P=box(s,20,205,290,88,"Prometheus","consulta cada 5 s",{f:"#12243a",c:"#fff"});pipeN.A=box(s,430,205,210,88,"Alertmanager","agrupa y envía",{f:"#12243a",c:"#fff"});
+ box(s,20,370,290,82,"Grafana","panel del NOC");box(s,400,370,240,82,"API netops","registra hora de alerta")}
+function pickF(i){const f=F[i];$$(".mt").forEach((b,j)=>b.style.background=j===i?"var(--sol-soft)":"");$("#mttdInfo").innerHTML=`<strong>${f[1]}</strong><p style="margin-top:4px">${f[4]} Alerta a los ${es(f[2])} s; se cierra ${es(f[3])} s después de reparar.</p>`;
+ pTok.forEach(clearTimeout);["a","b","c","d","e"].forEach(k=>{pipeN[k].style.stroke="";pipeN[k].style.strokeWidth=""});
+ const src=(i===1||i===2)?"a":"b";[[src,0],["d",450],["c",450],["e",900]].forEach(([k,t])=>pTok.push(setTimeout(()=>{pipeN[k].style.stroke="#257de0";pipeN[k].style.strokeWidth=7},calm?0:t)))}
+$$(".mt").forEach((b,i)=>b.onclick=()=>pickF(i));
+enter.p3=()=>{grow("#mttd")();pickF(0)};
+
+/* paquetes animados: cada emisor tiene ruta p, velocidad v (px/ms), intervalo e (ms), color c y punto de pérdida x (0 a 1) */
+function Pk(g,emit){let raf=0,D=[],last=0;const acc=new Map();
+ const step=dt=>{
+  emit().forEach((q,i)=>{const a=(acc.get(i)||0)+dt;if(a>q.e){acc.set(i,0);D.push({q,L:q.p.getTotalLength(),d:0,c:el("circle",{r:8,fill:q.cs?q.cs[(q.n=(q.n||0)+1)%q.cs.length]:q.c||"#257de0",stroke:"#fff","stroke-width":2},g)})}else acc.set(i,a)});
+  D=D.filter(o=>{o.d+=dt*(o.q.v||.36);if(o.d>=o.L*(o.q.x||1)){o.c.remove();return false}const z=o.q.p.getPointAtLength(o.d);o.c.setAttribute("cx",z.x);o.c.setAttribute("cy",z.y);return true})};
+ const f=t=>{step(Math.min(50,t-last));last=t;raf=requestAnimationFrame(f)};
+ return{start(){if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(f)}},warm(){for(let i=0;i<200;i++)step(40)},pause(){cancelAnimationFrame(raf);raf=0},stop(){cancelAnimationFrame(raf);raf=0;D.forEach(o=>o.c.remove());D=[]}}}
+const cross=(s,x,y)=>{const m=el("g",{transform:`translate(${x} ${y})`,style:"display:none"},s);el("circle",{r:19,fill:"#dc3c3d",stroke:"#fff","stroke-width":3},m);el("path",{d:"M-7-7L7 7M7-7L-7 7",stroke:"#fff","stroke-width":5,"stroke-linecap":"round"},m);return m};
+
+/* ---------- túnel por pasos ---------- */
+{const s=svg($("#tunFig"),1456,370);
+ el("rect",{x:608,y:2,width:240,height:138,rx:10,fill:"#e5eaf0"},s);el("text",{x:728,y:32,"text-anchor":"middle",style:"font:600 22px var(--disp)"},s,"ISP-A");
+ el("path",{d:"M170 85H1286",stroke:"#a9cdf7","stroke-width":46},s);const way=el("path",{d:"M170 85H1286",fill:"none"},s),g=el("g",{},s);
+ box(s,0,45,180,82,"R-AQP","Arequipa",{f:"#12243a",c:"#fff",z:25});box(s,1276,45,180,82,"R-HQ1","Lima",{f:"#12243a",c:"#fff",z:25});
+ const W=[["pub","IP pública",250,"198.51.100.10 → .2"],["esp","ESP",130,"sello"],["gre","GRE",130,"túnel"],["ip","IP privada",290,"10.10.34.10 → 10.10.5.10"],["dat","Datos de la guía",290,"remitente, destino…"]],B={};let x=183;
+ W.forEach(([k,t,w,sub])=>{const q=box(s,x,205,w-6,88,t,sub,{z:25});q.style.transition="opacity .5s";q.firstChild.style.transition="fill .5s";q.firstChild.setAttribute("stroke","none");B[k]=q;x+=w});
+ const br=el("g",{style:"transition:opacity .5s"},s);el("path",{d:"M563 306V318H1267V306",fill:"none",stroke:"#1757ac","stroke-width":3},br);el("text",{x:915,y:350,"text-anchor":"middle",style:"font:600 23px var(--disp);fill:#1757ac"},br,"Cifrado con AES-256-GCM");
+ const TX=["","Arequipa consulta una guía. Así, cualquiera en el camino podría leerla.","GRE crea un enlace virtual entre los dos routers, como si hubiera un cable directo.","IPsec cifra todo lo de adentro y comprueba la identidad de cada router con certificados.","El proveedor solo ve las dos IP públicas y datos ilegibles. Captura real en ISP-A:"];
+ const paint=n=>{const on={pub:n>1,esp:n>2,gre:n>1,ip:1,dat:1};for(const k in B){B[k].style.opacity=on[k]?1:.07;B[k].firstChild.style.fill=k==="pub"||k==="esp"?"#e5eaf0":n>2?"#d6e7fb":k==="gre"?"#e5eaf0":"#fde3d5"}
+  br.style.opacity=n>2?1:0;$("#tunCap").style.opacity=n>3?1:0;$("#tunTxt").textContent=TX[n]};
+ let T=[];const clr=()=>{T.forEach(clearTimeout);T=[]};let auto=false;
+ const set=seg("#tunSeg",v=>{if(!auto)clr();paint(+v)},"1");const pk=Pk(g,()=>[{p:way,e:420,v:.4}]);
+ const step=n=>{auto=true;set(String(n));auto=false};
+ enter.tunel=()=>{clr();pk.start();step(calm?4:1);if(!calm)[2,3,4].forEach((n,i)=>T.push(setTimeout(()=>step(n),(i+1)*4500)))};
+ leave.tunel=()=>{clr();pk.stop()};addEventListener("beforeprint",()=>{clr();step(4)})}
+
+/* ---------- rutas ---------- */
+{const s=svg($("#rutFig"),1456,560);
+ el("rect",{x:0,y:4,width:1010,height:552,rx:12,fill:"#f1f5f9"},s);el("text",{x:985,y:40,"text-anchor":"end",style:"font:600 23px var(--disp)"},s,"Red de ANDES CARGO, AS 65100");
+ const P={cd:[190,90],cus:[190,220],aqp:[190,350],jul:[190,480],h1:[740,170],h2:[740,420],a:[1280,170],b:[1280,420]};
+ const mk=(a,b)=>{const d=(p,q)=>`M${P[p]}L${P[q]}`;return{l:el("path",{d:d(a,b),fill:"none"},s),r:el("path",{d:d(b,a),fill:"none"},s)}};
+ const O=[["cd","h1",10],["cus","h1",10],["aqp","h1",10],["jul","h1",10],["aqp","h2",100],["jul","h2",100],["h1","h2",0]].map(q=>({...mk(q[0],q[1]),c:q[2],q})),G=[["h1","a"],["h2","b"],["a","b"],["h1","h2"]].map(q=>mk(...q));
+ const g=el("g",{},s),lab=[];
+ O.slice(0,6).forEach(o=>{const [a,b]=o.q,f=o.c===10?.3:.72,x=P[a][0]+(P[b][0]-P[a][0])*f,y=P[a][1]+(P[b][1]-P[a][1])*f;const q=el("g",{},s);el("rect",{x:x-48,y:y-15,width:96,height:30,rx:5,fill:"#fff",stroke:"#6aabf1"},q);el("text",{x,y:y+6,"text-anchor":"middle",style:"font-size:18px"},q,"costo "+o.c);lab.push(q)});
+ const N=(k,w,t,sub,o)=>box(s,P[k][0]-w/2,P[k][1]-40,w,80,t,sub,o),D={f:"#12243a",c:"#fff",z:25};
+ N("cd",210,"Callao",0,{z:25});N("cus",210,"Cusco",0,{z:25});N("aqp",210,"Arequipa",0,{z:25});N("jul",210,"Juliaca",0,{z:25});N("h1",190,"R-HQ1","Lima",D);N("h2",190,"R-HQ2","Lima",D);N("a",210,"ISP-A","AS 64501",{f:"#e5eaf0",z:25});N("b",210,"ISP-B","AS 64502",{f:"#e5eaf0",z:25});
+ const TX={ospf:["OSPF: dentro de la empresa","Elige el túnel de menor costo. El de costo 100 queda como respaldo."],bgp:["BGP: con los proveedores","Lima intercambia rutas con los dos ISP. Si uno cae, usa el otro."],bfd:["BFD: detecta la caída","Un mensaje cada 300 ms. Si se pierden 3, avisa a OSPF o a BGP: el cambio tomó 0,7 s."]};
+ let em=[];const pk=Pk(g,()=>em),sty=(o,c,w,da)=>{o.l.setAttribute("stroke",c);o.l.setAttribute("stroke-width",w);o.l.setAttribute("stroke-dasharray",da||"")};
+ seg("#rutSeg",v=>{pk.stop();const off="#d3dbe4";
+  [...O,...G].forEach(o=>sty(o,off,3));O.forEach(o=>{if(v==="ospf")sty(o,"#257de0",o.c===10?6:4,o.c===100?"10 8":"")});if(v==="bgp"){G.forEach(o=>sty(o,"#f47230",6));sty(O[6],"#f47230",6)}
+  const bf=[...O,G[0],G[1]];if(v==="bfd")[...bf,G[3]].forEach(o=>sty(o,"#8296ab",3));lab.forEach(q=>q.style.opacity=v==="ospf"?1:0);
+  em=v==="ospf"?O.slice(0,4).map(o=>({p:o.l,e:520,v:.3})):v==="bgp"?[G[0],G[1]].flatMap(o=>[{p:o.l,e:900,v:.25,c:"#f47230"},{p:o.r,e:900,v:.25,c:"#f47230"}]):bf.flatMap(o=>[{p:o.l,e:300,v:.45,c:"#12243a"},{p:o.r,e:300,v:.45,c:"#257de0"}]);
+  $("#rutTxt").innerHTML=`<strong>${TX[v][0]}</strong><span>${TX[v][1]}</span>`;if($("#rutas").classList.contains("on"))pk.start()},"ospf");
+ enter.rutas=()=>pk.start();leave.rutas=()=>pk.stop()}
+
+/* ---------- firewall ---------- */
+{const s=svg($("#fwFig"),1080,620),who=["ADMIN","OPERACIONES","INVITADOS"],to=[["Sistema de guías","puerto 8080"],["Base de datos","puerto 5432"],["Internet",""],["SSH a los routers","puerto 22"],["Equipos de otra sede",""]],OK=[[1,1,1,0,0],[1,0,0,0,0],[0,0,1,0,0]];
+ const ly=el("g",{},s),dy=i=>62+i*124,py=i=>120+i*190;
+ box(s,440,8,150,604,"","",{f:"#12243a"});el("text",{x:515,y:300,"text-anchor":"middle",style:"font:600 27px var(--disp);fill:#fff"},s,"Firewall");el("text",{x:515,y:330,"text-anchor":"middle",style:"font-size:19px;fill:#dbe6f2"},s,"del router");
+ const g=el("g",{},s),top=el("g",{},s);let em=[];const pk=Pk(g,()=>em);
+ const src=who.map((w,i)=>box(s,0,py(i)-42,220,84,w,`VLAN ${i+1}0`,{z:25})),dst=to.map((t,i)=>box(s,800,dy(i)-42,278,84,t[0],t[1],{z:24}));
+ seg("#fwSeg",v=>{v=+v;pk.stop();ly.innerHTML=top.innerHTML="";em=[];
+  src.forEach((q,i)=>{q.style.opacity=i===v?1:.3;q.firstChild.style.fill=i===v?"#d6e7fb":""});
+  OK[v].forEach((ok,i)=>{const a=`M220 ${py(v)}C330 ${py(v)} 330 ${dy(i)} 440 ${dy(i)}`,p=el("path",{d:a+(ok?"H800":""),fill:"none",stroke:ok?"#257de0":"#e9a3a3","stroke-width":ok?6:4,"stroke-dasharray":ok?"":"9 7"},ly);
+   dst[i].style.opacity=ok?1:.35;dst[i].firstChild.style.fill=ok?"#d6e7fb":"";em.push({p,e:ok?420:800,v:.35,c:ok?"#257de0":"#dc3c3d"});if(!ok)cross(top,434,dy(i)).style.display=""});
+  if($("#p4").classList.contains("on"))pk.start()},"0");
+ enter.p4=()=>pk.start();leave.p4=()=>pk.stop()}
+
+/* ---------- cierre ---------- */
+$("#fin").innerHTML=[["0","paquetes legibles en el ISP","IPsec"],["0,7 s","para cambiar de túnel","OSPF y BFD"],["1,6 s","para cambiar de router en Lima","VRRP"],["100 de 100","accesos según la política","Firewall"],["0,0 s","al cortar un cable","EtherChannel"],["12 ms","con el enlace lleno","QoS"],["4,9 s","para dejar un ISP lento","SD-WAN"],["22 s","para avisar de una falla","NOC"]].map(f=>`<div style="border-top:3px solid #6aabf1;padding-top:14px"><h3 style="margin:0">${f[2]}</h3><p style="font:600 54px/1.15 var(--disp);white-space:nowrap">${f[0]}</p><p style="font-size:23px;color:#dbe6f2">${f[1]}</p></div>`).join("");
+
+
+/* EtherChannel */
+{const s=svg($("#ethFig"),960,200),c1="M425 82C480 40 560 40 615 82",c2="M425 118C480 160 560 160 615 118";
+ const wire=[c1,c2].map(d=>el("path",{d,fill:"none",stroke:"#7c8da0","stroke-width":5},s));
+ el("path",{d:"M170 100H290M750 100H790",stroke:"#7c8da0","stroke-width":4},s);
+ const full=[c1,c2].map((d,i)=>el("path",{d:`M170 100H290L425 ${i?118:82}${d.slice(d.indexOf("C"))}L750 100H790`,fill:"none"},s));
+ el("ellipse",{cx:520,cy:100,rx:16,ry:62,fill:"none",stroke:"#257de0","stroke-width":3},s);
+ el("text",{x:520,y:20,"text-anchor":"middle",style:"font:600 20px var(--disp)"},s,"po1");
+ el("text",{x:462,y:34,"text-anchor":"end",style:"font-size:18px"},s,"cable 1");el("text",{x:462,y:178,"text-anchor":"end",style:"font-size:18px"},s,"cable 2");
+ const g=el("g",{},s);
+ box(s,0,65,170,70,"OPERACIONES","Lima",{z:19});box(s,290,65,135,70,"SW-HQ2","usuarios",{f:"#12243a",c:"#fff"});box(s,615,65,135,70,"SW-HQ","principal",{f:"#12243a",c:"#fff"});box(s,790,65,168,70,"app-guías","servidor");
+ const X1=cross(s,585,62),X2=cross(s,585,138);let em=[],T=[];const E=(i,x)=>[{p:full[i],e:190,v:.4,x}];
+ const pk=Pk(g,()=>em);
+ const st=(a,b,e,t)=>{[a,b].forEach((k,i)=>{wire[i].setAttribute("stroke",k?"#c4ced9":"#7c8da0");wire[i].setAttribute("stroke-dasharray",k?"8 8":"");[X1,X2][i].style.display=k?"":"none"});em=e;$("#ethTxt").textContent=t};
+ const run=v=>{T.forEach(clearTimeout);T=[];st(0,0,E(1),"Enlace sano: esta conversación usa el cable 2.");const at=(ms,f)=>T.push(setTimeout(f,calm?0:ms));
+  if(v==="ok")$("#ethTxt").textContent="Los dos cables forman un solo enlace, po1. Cada conversación usa uno de ellos.";
+  if(v==="corte")at(1800,()=>st(0,1,E(0),"Cable 2 cortado: el tráfico pasa al cable 1. No se perdió ningún ping."));
+  if(v==="mudo"){at(1800,()=>st(0,1,E(1,.57),"El cable 2 parece conectado, pero no pasa datos. LACP deja de recibir sus avisos…"));at(4800,()=>st(0,1,E(0),"A los 3,0 s LACP retiró el cable 2 y el servicio volvió por el cable 1."))}};
+ let sel="ok";seg("#ethSeg",v=>{sel=v;run(v)},"ok");
+ enter.ether=()=>{pk.start();run(sel)};leave.ether=()=>{T.forEach(clearTimeout);pk.stop()};}
+
+/* QoS */
+{const s=svg($("#qosFig"),660,330),A="#257de0",G="#8296ab";let em=[],pk;
+ const draw=()=>{pk&&pk.stop();s.innerHTML="";
+  {const R=[["Control de red","garantiza 10 %, máximo 30 %"],["Sistema de guías","garantiza 40 %, máximo 95 %"],["Resto","garantiza 40 %, máximo 100 %"],["Invitados","garantiza 10 %, máximo 100 %"]];
+   const ps=R.map((r,i)=>{const y=34+i*82;el("rect",{x:4,y:y-30,width:490,height:70,rx:8,fill:i===1?"#d6e7fb":"#f1f5f9"},s);el("text",{x:18,y:y-2,style:"font:600 20px var(--disp)"},s,`${i+1}. ${r[0]}`);el("text",{x:18,y:y+25,style:"font-size:18px;fill:#4d5f73"},s,r[1]);return el("path",{d:`M285 ${y+5}H470L545 165H650`,fill:"none"},s)});
+   em=[{p:ps[0],e:1700,v:.4,c:"#12243a"},{p:ps[1],e:900,v:.4,c:A},{p:ps[3],e:260,v:.085,c:G}]}
+  const g=el("g",{},s);el("path",{d:"M530 190V205H655M530 140V125H655",fill:"none",stroke:"#12243a","stroke-width":3},s);el("text",{x:592,y:232,"text-anchor":"middle",style:"font:600 19px var(--disp)"},s,"WAN 50 Mbps");
+  pk=Pk(g,()=>em);pk.warm();if($("#qos").classList.contains("on"))pk.start()};
+ draw();enter.qos=()=>pk.start();leave.qos=()=>pk.pause();}
+
+/* SD-WAN */
+{const s=svg($("#sdFig"),740,400);
+ const P={a:"M130 265C200 265 210 185 300 185H440C530 185 540 265 610 265",b:"M130 265C200 265 210 345 300 345H440C530 345 540 265 610 265"};
+ const pa=el("path",{d:P.a,fill:"none"},s),pb3=el("path",{d:P.b,fill:"none"},s);
+ const ctl=el("g",{},s);el("path",{d:"M260 80C150 100 70 150 66 228M480 80C590 100 670 150 674 228",fill:"none",stroke:"#6aabf1","stroke-width":2.5,"stroke-dasharray":"7 6"},ctl);box(ctl,225,14,290,78,"Controlador SD-WAN","mide y elige, desde el NOC",{s:"#257de0"});
+ const g=el("g",{},s);
+ box(s,2,230,128,70,"R-AQP","Arequipa",{f:"#12243a",c:"#fff"});box(s,610,230,128,70,"Lima","guías",{f:"#12243a",c:"#fff"});
+ const la=el("text",{x:370,y:160,"text-anchor":"middle",style:"font:600 21px var(--disp)"},s),lb=el("text",{x:370,y:382,"text-anchor":"middle",style:"font:600 21px var(--disp)"},s);
+ let em=[],T=[],on=false,bad=false,alt=false;const pk=Pk(g,()=>em);
+ const show=t=>{[[pa,!alt],[pb3,alt]].forEach(([p,k])=>{p.setAttribute("stroke",k?(bad&&!alt?"#f47230":"#257de0"):"#c4ced9");p.setAttribute("stroke-width",k?6:4)});
+  ctl.style.opacity=on?1:.12;la.textContent="T2, por ISP-A: "+(bad?"+150 ms y 3 % de pérdida":"sano");lb.textContent="T3, por ISP-B: sano";
+  em=[bad&&!alt?{p:pa,e:420,v:.07,c:"#f47230"}:{p:alt?pb3:pa,e:170,v:.36}];$("#sdTxt").textContent=t};
+ const clr=()=>{T.forEach(clearTimeout);T=[]},at=(ms,f)=>T.push(setTimeout(f,calm?0:ms));
+ const reset=()=>{clr();bad=alt=false;show(on?"El controlador mide T2 y T3 todo el tiempo. Pulsa ISP-A se vuelve lento.":"Tráfico normal por T2. Pulsa ISP-A se vuelve lento.")};
+ $("#sdBad").onclick=()=>{if(bad)return;clr();bad=true;if(!on)return show("El enlace está lento, pero sigue arriba. BFD no ve ninguna falla y el tráfico se queda en T2: cada consulta tarda unos 474 ms.");
+  if(alt)return show("El tráfico sigue por T3.");show("El controlador detecta que T2 no cumple la calidad exigida…");at(4900,()=>{alt=true;show("A los 4,9 s cambió el costo de OSPF y el tráfico pasó a T3. Las consultas vuelven a tardar 12 ms.")})};
+ $("#sdFix").onclick=()=>{if(!bad)return;clr();bad=false;if(!alt)return show("ISP-A reparado. El tráfico sigue por T2.");show("ISP-A reparado. El controlador espera 5 mediciones buenas seguidas para no ir y venir (animación acelerada)…");at(3000,()=>{alt=false;show("El tráfico regresó a T2. En la prueba tardó 14,5 s desde la reparación.")})};
+ on=true;reset();
+ enter.sdwan=()=>{reset();pk.start()};leave.sdwan=()=>{clr();pk.stop()};}
+
+/* ---------- demo ---------- */
+const DEMO=[["ISP-A se vuelve lento","Deja el ping en una terminal. En otra: vuelve lento el ISP, mira la decisión y repáralo.",`docker exec clab-andes2-pc-aqp-ops ping 10.10.5.10
+docker exec clab-andes2-isp-a tc qdisc replace dev eth3 root netem delay 150ms
+curl http://localhost:8011/sdwan/eventos
+docker exec clab-andes2-isp-a tc qdisc del dev eth3 root`],
+["Se corta un cable","Con el ping en marcha, corta el cable en otra terminal y luego reconéctalo.",`docker exec clab-andes2-pc-hq-ops ping 10.10.5.10
+docker exec clab-andes2-sw-hq ip link set eth3 down
+docker exec clab-andes2-sw-hq ip link set eth3 up`],
+["El firewall decide","ADMIN llega a la base de datos; INVITADOS no.",`docker exec clab-andes2-pc-aqp-adm nc -zv -w 2 10.10.5.20 5432
+docker exec clab-andes2-pc-aqp-inv nc -zv -w 2 10.10.5.20 5432`]];
+{DEMO.forEach((d,i)=>{const e=document.createElement("div");e.className="demo";e.innerHTML=`<div><h3>${i+1}. ${d[0]}</h3><p class="small" style="margin-top:8px">${d[1]}</p></div><div class="term"><button class="copy">Copiar</button><div style="padding-right:96px"></div></div>`;$(".term div",e).textContent=d[2];
+ $(".copy",e).onclick=async ev=>{const b=ev.currentTarget;let ok=true;try{await navigator.clipboard.writeText(d[2])}catch(_){const t=document.createElement("textarea");t.value=d[2];document.body.append(t);t.select();ok=document.execCommand("copy");t.remove()}b.textContent=ok?"Copiado":"No se pudo copiar";setTimeout(()=>b.textContent="Copiar",1500)};$("#demos").append(e)})}
+
+/* ---------- problemas ---------- */
+[["Datos expuestos","El proveedor podría leer las guías","Túneles cifrados con IPsec",'<rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28v-8a10 10 0 0 1 19-4M32 38v6"/>'],
+ ["Cortes del servicio","Si cae un enlace o un router, la sede se detiene","Caminos de respaldo y EtherChannel",'<path d="M4 32h18M42 32h18M26 24l12 16M38 24L26 40"/>'],
+ ["Accesos sin control","Un invitado podría llegar a la base de datos","VLAN y firewall en cada router",'<circle cx="32" cy="20" r="10"/><path d="M12 56c0-12 9-19 20-19s20 7 20 19"/>'],
+ ["Enlace saturado","Los invitados llenan la conexión","Prioridad a las guías con QoS",'<path d="M6 8h52L38 32v24l-12-8V32z"/>'],
+ ["Proveedor lento","El enlace funciona, pero cada consulta tarda","Cambio de proveedor con SD-WAN",'<circle cx="32" cy="34" r="23"/><path d="M32 20v14l10 7M26 5h12"/>'],
+ ["Fallas sin aviso","Nadie se entera hasta que un usuario llama","Monitoreo y alertas en el NOC",'<path d="M14 46V28a18 18 0 0 1 36 0v18l5 5H9zM26 57h12"/>']
+].forEach(p=>{const d=document.createElement("div");d.className="pr";d.innerHTML=`<div class="q"><svg viewBox="0 0 64 64" aria-hidden="true">${p[3]}</svg><h3>${p[0]}</h3><p>${p[1]}</p></div><div class="f">${p[2]}</div>`;press(()=>{d.classList.toggle("show");prBtn()},d);$("#probs").append(d)});
+const prAll=()=>$$(".pr").every(d=>d.classList.contains("show")),prBtn=()=>{$("#probAll").textContent=prAll()?"Ocultar soluciones":"Mostrar soluciones"};
+$("#probAll").onclick=()=>{const v=!prAll();$$(".pr").forEach(d=>d.classList.toggle("show",v));prBtn()};
+addEventListener("beforeprint",()=>$$(".pr").forEach(d=>d.classList.add("show")));
+
+/* ---------- navegación ---------- */
+const S=$$(".s"),nav=$("#nav");let cur=-1,pw=null,t0=null;
+S.forEach((s,i)=>{const b=document.createElement("button");b.className="t";b.setAttribute("aria-label",`${i+1}. ${s.dataset.title}`);b.dataset.tip=s.dataset.title;b.onclick=()=>go(i);nav.append(b);
+ const li=document.createElement("li"),lb=document.createElement("button");lb.textContent=s.dataset.title;lb.onclick=()=>{$("#ov").close();go(i)};li.append(lb);$("#ovl").append(li)});
+nav.insertAdjacentHTML("beforeend",'<span class="n"></span><button class="a" id="oBtn">Índice</button>');$("#oBtn").onclick=()=>$("#ov").showModal();
+const M=matchMedia("screen and (max-width:760px),screen and (max-height:500px)");
+function go(i){i=Math.max(0,Math.min(S.length-1,i));if(M.matches){S[i].scrollIntoView();return}if(i===cur)return;$("#tip").style.opacity=0;const old=S[cur];if(old){old.classList.remove("on");old.inert=true;leave[old.id]&&leave[old.id]()}
+ cur=i;const s=S[i];s.inert=false;s.classList.add("on");enter[s.id]&&enter[s.id]();$("#stage").classList.toggle("dark",s.id==="portada"||s.id==="cierre");
+ $$("#nav .t").forEach((b,j)=>{b.classList.toggle("past",j<i);j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});$("#nav .n").textContent=`${i+1} de ${S.length}`;
+ try{history.replaceState(null,"","#"+s.id)}catch(_){}
+ if(i>0&&!t0)t0=Date.now();notes()}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$("#stage").style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener("resize",fit);fit();S.forEach(s=>s.inert=true);
+function key(e){if(M.matches||$("#ov").open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(["ArrowRight","PageDown"].includes(k)||(k===" "&&!(e.target.closest&&e.target.closest("button")))){e.preventDefault();go(cur+1)}
+ else if(["ArrowLeft","PageUp"].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==="Home")go(0);else if(k==="End")go(S.length-1);
+ else if(k==="f"||k==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(k==="o"||k==="O")$("#ov").showModal();else if(k==="p"||k==="P")presenter()}
+addEventListener("keydown",key);
+let tx=null;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});addEventListener("touchend",e=>{if(tx===null||M.matches)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(cur+(d<0?1:-1));tx=null});
+addEventListener("hashchange",()=>{if(M.matches)return;const i=S.findIndex(s=>"#"+s.id===location.hash);if(i>=0)go(i)});
+
+/* ventana del expositor */
+const mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function presenter(){if(pw&&!pw.closed){pw.focus();return}pw=open("","expositor","width=820,height=640");if(!pw){alert("El navegador bloqueó la ventana del expositor. Permite las ventanas emergentes.");return}
+ pw.document.title="Expositor";pw.document.body.innerHTML='<div style="font:24px/1.5 Segoe UI,sans-serif;padding:20px 28px;color:#12243a"><p style="font-size:44px;margin:0" id="c"></p><p id="g" style="margin:0;color:#4d5f73;font-size:18px"></p><h1 id="h" style="font-size:30px"></h1><p id="x"></p><p id="y" style="color:#4d5f73;font-size:19px"></p><p style="font-size:17px"><button id="r" style="font:inherit;padding:6px 14px">Reiniciar tiempo</button></p></div>';
+ pw.document.getElementById("r").onclick=()=>{t0=Date.now();notes()};pw.addEventListener("keydown",e=>{if(["p","P","f","F","o","O"].includes(e.key))return;key(e)});notes()}
+function notes(){if(!pw||pw.closed)return;const d=pw.document,s=S[cur],acc=S.slice(0,cur+1).reduce((a,x)=>a+ +x.dataset.t,0);d.getElementById("c").textContent=t0?mm((Date.now()-t0)/1000):"0:00";d.getElementById("g").textContent=`Deberías terminar esta diapositiva en ${mm(acc)}. Total previsto: ${mm(S.reduce((a,x)=>a+ +x.dataset.t,0))}`;d.getElementById("h").textContent=`${cur+1}. ${s.dataset.title}`;d.getElementById("x").textContent=s.dataset.n;d.getElementById("y").textContent=S[cur+1]?"Sigue: "+S[cur+1].dataset.title:"Última diapositiva"}
+setInterval(notes,1000);
+
+/* ayudas al pasar el cursor */
+const tip=$("#tip");addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;const r=tip.getBoundingClientRect();tip.style.left=Math.min(innerWidth-r.width-8,e.clientX+14)+"px";tip.style.top=Math.max(8,e.clientY-r.height-12)+"px"});
+
+addEventListener("beforeprint",()=>{$$(".bar").forEach(b=>b.style.width=b.dataset.w+"px");});
+/* celular: todas las diapositivas seguidas, con sus notas; se anima solo la que está en el centro */
+S.forEach(s=>{const n=document.createElement("aside");n.className="nota";n.innerHTML="<b>Para estudiar</b>";n.append(s.dataset.n);s.append(n)});
+$$(".fig,.topo").forEach(f=>{const h=document.createElement("p");h.className="hint";h.textContent="Desliza la figura hacia los lados, o gira el celular ↔";f.before(h)});
+const hints=()=>$$(".hint").forEach(h=>{const f=h.nextElementSibling;h.classList.toggle("on",M.matches&&f.scrollWidth>f.clientWidth+4)});
+const off=s=>{if(s.classList.contains("on")){s.classList.remove("on");leave[s.id]&&leave[s.id]()}};
+const io=new IntersectionObserver(es=>{if(!M.matches)return;es.filter(e=>!e.isIntersecting).forEach(e=>off(e.target));es.filter(e=>e.isIntersecting).forEach(e=>{const s=e.target;if(s.classList.contains("on"))return;cur=S.indexOf(s);s.classList.add("on");enter[s.id]&&enter[s.id]();$("#nav .n").textContent=`${cur+1} de ${S.length}`})},{rootMargin:"-49% 0px -49% 0px"});
+function modo(i){document.documentElement.classList.toggle("m",M.matches);io.disconnect();S.forEach(s=>{off(s);s.inert=!M.matches});
+ if(M.matches){hints();if(i>0)S[i].scrollIntoView();S.forEach(s=>io.observe(s))}else{scrollTo(0,0);cur=-1;go(i)}}
+addEventListener("beforeprint",()=>document.documentElement.classList.remove("m"));addEventListener("afterprint",()=>document.documentElement.classList.toggle("m",M.matches));
+M.addEventListener("change",()=>modo(Math.max(0,cur)));addEventListener("resize",hints);
+modo(Math.max(0,S.findIndex(s=>"#"+s.id===location.hash)));
+</script>
+</body>
+</html>

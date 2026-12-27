@@ -1,0 +1,482 @@
+##### cable_1
+MII Status: up
+	Number of ports: 1
+Slave Interface: eth3
+MII Status: down
+Slave Interface: eth4
+MII Status: up
+PING 10.10.5.10 (10.10.5.10) 56(84) bytes of data.
+[1798094719.827592] 64 bytes from 10.10.5.10: icmp_seq=1 ttl=63 time=0.195 ms
+[1798094719.928533] 64 bytes from 10.10.5.10: icmp_seq=2 ttl=63 time=0.164 ms
+[1798094720.032430] 64 bytes from 10.10.5.10: icmp_seq=3 ttl=63 time=0.131 ms
+[1798094720.140404] 64 bytes from 10.10.5.10: icmp_seq=4 ttl=63 time=0.101 ms
+[1798094720.244431] 64 bytes from 10.10.5.10: icmp_seq=5 ttl=63 time=0.121 ms
+[1798094720.352445] 64 bytes from 10.10.5.10: icmp_seq=6 ttl=63 time=0.135 ms
+[1798094720.456491] 64 bytes from 10.10.5.10: icmp_seq=7 ttl=63 time=0.100 ms
+[1798094720.560440] 64 bytes from 10.10.5.10: icmp_seq=8 ttl=63 time=0.138 ms
+[1798094720.664439] 64 bytes from 10.10.5.10: icmp_seq=9 ttl=63 time=0.106 ms
+[1798094720.768506] 64 bytes from 10.10.5.10: icmp_seq=10 ttl=63 time=0.165 ms
+[1798094720.872477] 64 bytes from 10.10.5.10: icmp_seq=11 ttl=63 time=0.132 ms
+[1798094720.976522] 64 bytes from 10.10.5.10: icmp_seq=12 ttl=63 time=0.167 ms
+[1798094721.084394] 64 bytes from 10.10.5.10: icmp_seq=13 ttl=63 time=0.123 ms
+[1798094721.188430] 64 bytes from 10.10.5.10: icmp_seq=14 ttl=63 time=0.114 ms
+[1798094721.296361] 64 bytes from 10.10.5.10: icmp_seq=15 ttl=63 time=0.109 ms
+[1798094721.400524] 64 bytes from 10.10.5.10: icmp_seq=16 ttl=63 time=0.180 ms
+[1798094721.508440] 64 bytes from 10.10.5.10: icmp_seq=17 ttl=63 time=0.142 ms
+[1798094721.612490] 64 bytes from 10.10.5.10: icmp_seq=18 ttl=63 time=0.178 ms
+[1798094721.716494] 64 bytes from 10.10.5.10: icmp_seq=19 ttl=63 time=0.195 ms
+[1798094721.820512] 64 bytes from 10.10.5.10: icmp_seq=20 ttl=63 time=0.107 ms
+[1798094721.928545] 64 bytes from 10.10.5.10: icmp_seq=21 ttl=63 time=0.221 ms
+[1798094722.036425] 64 bytes from 10.10.5.10: icmp_seq=22 ttl=63 time=0.110 ms
+[1798094722.140489] 64 bytes from 10.10.5.10: icmp_seq=23 ttl=63 time=0.153 ms
+[1798094722.244488] 64 bytes from 10.10.5.10: icmp_seq=24 ttl=63 time=0.109 ms
+[1798094722.348435] 64 bytes from 10.10.5.10: icmp_seq=25 ttl=63 time=0.130 ms
+[1798094722.452394] 64 bytes from 10.10.5.10: icmp_seq=26 ttl=63 time=0.119 ms
+[1798094722.556443] 64 bytes from 10.10.5.10: icmp_seq=27 ttl=63 time=0.119 ms
+[1798094722.664354] 64 bytes from 10.10.5.10: icmp_seq=28 ttl=63 time=0.100 ms
+[1798094722.768559] 64 bytes from 10.10.5.10: icmp_seq=29 ttl=63 time=0.156 ms
+[1798094722.872506] 64 bytes from 10.10.5.10: icmp_seq=30 ttl=63 time=0.137 ms
+[1798094722.976540] 64 bytes from 10.10.5.10: icmp_seq=31 ttl=63 time=0.124 ms
+[1798094723.084441] 64 bytes from 10.10.5.10: icmp_seq=32 ttl=63 time=0.097 ms
+[1798094723.188391] 64 bytes from 10.10.5.10: icmp_seq=33 ttl=63 time=0.129 ms
+[1798094723.292452] 64 bytes from 10.10.5.10: icmp_seq=34 ttl=63 time=0.123 ms
+[1798094723.396405] 64 bytes from 10.10.5.10: icmp_seq=35 ttl=63 time=0.128 ms
+[1798094723.500454] 64 bytes from 10.10.5.10: icmp_seq=36 ttl=63 time=0.116 ms
+[1798094723.604774] 64 bytes from 10.10.5.10: icmp_seq=37 ttl=63 time=0.337 ms
+[1798094723.712426] 64 bytes from 10.10.5.10: icmp_seq=38 ttl=63 time=0.108 ms
+[1798094723.816574] 64 bytes from 10.10.5.10: icmp_seq=39 ttl=63 time=0.136 ms
+[1798094723.920440] 64 bytes from 10.10.5.10: icmp_seq=40 ttl=63 time=0.133 ms
+[1798094724.024418] 64 bytes from 10.10.5.10: icmp_seq=41 ttl=63 time=0.125 ms
+[1798094724.128456] 64 bytes from 10.10.5.10: icmp_seq=42 ttl=63 time=0.127 ms
+[1798094724.232449] 64 bytes from 10.10.5.10: icmp_seq=43 ttl=63 time=0.120 ms
+[1798094724.336498] 64 bytes from 10.10.5.10: icmp_seq=44 ttl=63 time=0.170 ms
+[1798094724.440458] 64 bytes from 10.10.5.10: icmp_seq=45 ttl=63 time=0.137 ms
+[1798094724.544521] 64 bytes from 10.10.5.10: icmp_seq=46 ttl=63 time=0.127 ms
+[1798094724.652488] 64 bytes from 10.10.5.10: icmp_seq=47 ttl=63 time=0.141 ms
+[1798094724.756539] 64 bytes from 10.10.5.10: icmp_seq=48 ttl=63 time=0.122 ms
+[1798094724.860391] 64 bytes from 10.10.5.10: icmp_seq=49 ttl=63 time=0.131 ms
+[1798094724.964518] 64 bytes from 10.10.5.10: icmp_seq=50 ttl=63 time=0.145 ms
+[1798094725.068447] 64 bytes from 10.10.5.10: icmp_seq=51 ttl=63 time=0.109 ms
+[1798094725.176494] 64 bytes from 10.10.5.10: icmp_seq=52 ttl=63 time=0.161 ms
+[1798094725.280380] 64 bytes from 10.10.5.10: icmp_seq=53 ttl=63 time=0.101 ms
+[1798094725.384411] 64 bytes from 10.10.5.10: icmp_seq=54 ttl=63 time=0.091 ms
+[1798094725.488444] 64 bytes from 10.10.5.10: icmp_seq=55 ttl=63 time=0.076 ms
+[1798094725.592429] 64 bytes from 10.10.5.10: icmp_seq=56 ttl=63 time=0.098 ms
+[1798094725.696431] 64 bytes from 10.10.5.10: icmp_seq=57 ttl=63 time=0.086 ms
+[1798094725.800426] 64 bytes from 10.10.5.10: icmp_seq=58 ttl=63 time=0.085 ms
+[1798094725.904438] 64 bytes from 10.10.5.10: icmp_seq=59 ttl=63 time=0.099 ms
+[1798094726.008422] 64 bytes from 10.10.5.10: icmp_seq=60 ttl=63 time=0.107 ms
+[1798094726.112413] 64 bytes from 10.10.5.10: icmp_seq=61 ttl=63 time=0.104 ms
+[1798094726.216417] 64 bytes from 10.10.5.10: icmp_seq=62 ttl=63 time=0.130 ms
+[1798094726.324384] 64 bytes from 10.10.5.10: icmp_seq=63 ttl=63 time=0.111 ms
+[1798094726.432399] 64 bytes from 10.10.5.10: icmp_seq=64 ttl=63 time=0.102 ms
+[1798094726.536466] 64 bytes from 10.10.5.10: icmp_seq=65 ttl=63 time=0.129 ms
+[1798094726.640417] 64 bytes from 10.10.5.10: icmp_seq=66 ttl=63 time=0.131 ms
+[1798094726.748418] 64 bytes from 10.10.5.10: icmp_seq=67 ttl=63 time=0.099 ms
+[1798094726.852440] 64 bytes from 10.10.5.10: icmp_seq=68 ttl=63 time=0.102 ms
+[1798094726.956472] 64 bytes from 10.10.5.10: icmp_seq=69 ttl=63 time=0.105 ms
+[1798094727.064542] 64 bytes from 10.10.5.10: icmp_seq=70 ttl=63 time=0.173 ms
+[1798094727.172435] 64 bytes from 10.10.5.10: icmp_seq=71 ttl=63 time=0.097 ms
+[1798094727.276503] 64 bytes from 10.10.5.10: icmp_seq=72 ttl=63 time=0.155 ms
+[1798094727.380398] 64 bytes from 10.10.5.10: icmp_seq=73 ttl=63 time=0.102 ms
+[1798094727.484418] 64 bytes from 10.10.5.10: icmp_seq=74 ttl=63 time=0.108 ms
+[1798094727.588420] 64 bytes from 10.10.5.10: icmp_seq=75 ttl=63 time=0.105 ms
+[1798094727.692682] 64 bytes from 10.10.5.10: icmp_seq=76 ttl=63 time=0.181 ms
+[1798094727.796347] 64 bytes from 10.10.5.10: icmp_seq=77 ttl=63 time=0.085 ms
+[1798094727.904392] 64 bytes from 10.10.5.10: icmp_seq=78 ttl=63 time=0.112 ms
+[1798094728.008439] 64 bytes from 10.10.5.10: icmp_seq=79 ttl=63 time=0.099 ms
+[1798094728.112450] 64 bytes from 10.10.5.10: icmp_seq=80 ttl=63 time=0.117 ms
+
+--- 10.10.5.10 ping statistics ---
+80 packets transmitted, 80 received, 0% packet loss, time 8284ms
+rtt min/avg/max/mdev = 0.076/0.128/0.337/0.036 ms
+
+
+##### cable_2
+MII Status: up
+	Number of ports: 1
+Slave Interface: eth3
+MII Status: up
+Slave Interface: eth4
+MII Status: down
+PING 10.10.5.10 (10.10.5.10) 56(84) bytes of data.
+[1798094728.651608] 64 bytes from 10.10.5.10: icmp_seq=1 ttl=63 time=0.091 ms
+[1798094728.752356] 64 bytes from 10.10.5.10: icmp_seq=2 ttl=63 time=0.085 ms
+[1798094728.856378] 64 bytes from 10.10.5.10: icmp_seq=3 ttl=63 time=0.085 ms
+[1798094728.960424] 64 bytes from 10.10.5.10: icmp_seq=4 ttl=63 time=0.091 ms
+[1798094729.064625] 64 bytes from 10.10.5.10: icmp_seq=5 ttl=63 time=0.073 ms
+[1798094729.168708] 64 bytes from 10.10.5.10: icmp_seq=6 ttl=63 time=0.074 ms
+[1798094729.272777] 64 bytes from 10.10.5.10: icmp_seq=7 ttl=63 time=0.074 ms
+[1798094729.376708] 64 bytes from 10.10.5.10: icmp_seq=8 ttl=63 time=0.234 ms
+[1798094729.480518] 64 bytes from 10.10.5.10: icmp_seq=9 ttl=63 time=0.115 ms
+[1798094729.588318] 64 bytes from 10.10.5.10: icmp_seq=10 ttl=63 time=0.080 ms
+[1798094729.696401] 64 bytes from 10.10.5.10: icmp_seq=11 ttl=63 time=0.115 ms
+[1798094729.800441] 64 bytes from 10.10.5.10: icmp_seq=12 ttl=63 time=0.084 ms
+[1798094729.908424] 64 bytes from 10.10.5.10: icmp_seq=13 ttl=63 time=0.083 ms
+[1798094730.012409] 64 bytes from 10.10.5.10: icmp_seq=14 ttl=63 time=0.091 ms
+[1798094730.116366] 64 bytes from 10.10.5.10: icmp_seq=15 ttl=63 time=0.086 ms
+[1798094730.220449] 64 bytes from 10.10.5.10: icmp_seq=16 ttl=63 time=0.086 ms
+[1798094730.328401] 64 bytes from 10.10.5.10: icmp_seq=17 ttl=63 time=0.088 ms
+[1798094730.432605] 64 bytes from 10.10.5.10: icmp_seq=18 ttl=63 time=0.110 ms
+[1798094730.536487] 64 bytes from 10.10.5.10: icmp_seq=19 ttl=63 time=0.174 ms
+[1798094730.640407] 64 bytes from 10.10.5.10: icmp_seq=20 ttl=63 time=0.117 ms
+[1798094730.744382] 64 bytes from 10.10.5.10: icmp_seq=21 ttl=63 time=0.098 ms
+[1798094730.852398] 64 bytes from 10.10.5.10: icmp_seq=22 ttl=63 time=0.134 ms
+[1798094730.956407] 64 bytes from 10.10.5.10: icmp_seq=23 ttl=63 time=0.102 ms
+[1798094731.060379] 64 bytes from 10.10.5.10: icmp_seq=24 ttl=63 time=0.080 ms
+[1798094731.164377] 64 bytes from 10.10.5.10: icmp_seq=25 ttl=63 time=0.071 ms
+[1798094731.268494] 64 bytes from 10.10.5.10: icmp_seq=26 ttl=63 time=0.098 ms
+[1798094731.372542] 64 bytes from 10.10.5.10: icmp_seq=27 ttl=63 time=0.101 ms
+[1798094731.476438] 64 bytes from 10.10.5.10: icmp_seq=28 ttl=63 time=0.106 ms
+[1798094731.584417] 64 bytes from 10.10.5.10: icmp_seq=29 ttl=63 time=0.101 ms
+[1798094731.688875] 64 bytes from 10.10.5.10: icmp_seq=30 ttl=63 time=0.508 ms
+[1798094731.792575] 64 bytes from 10.10.5.10: icmp_seq=31 ttl=63 time=0.222 ms
+[1798094731.896382] 64 bytes from 10.10.5.10: icmp_seq=32 ttl=63 time=0.103 ms
+[1798094732.000338] 64 bytes from 10.10.5.10: icmp_seq=33 ttl=63 time=0.084 ms
+[1798094732.104385] 64 bytes from 10.10.5.10: icmp_seq=34 ttl=63 time=0.085 ms
+[1798094732.212561] 64 bytes from 10.10.5.10: icmp_seq=35 ttl=63 time=0.101 ms
+[1798094732.316433] 64 bytes from 10.10.5.10: icmp_seq=36 ttl=63 time=0.096 ms
+[1798094732.420433] 64 bytes from 10.10.5.10: icmp_seq=37 ttl=63 time=0.078 ms
+[1798094732.524410] 64 bytes from 10.10.5.10: icmp_seq=38 ttl=63 time=0.086 ms
+[1798094732.628520] 64 bytes from 10.10.5.10: icmp_seq=39 ttl=63 time=0.092 ms
+[1798094732.732414] 64 bytes from 10.10.5.10: icmp_seq=40 ttl=63 time=0.089 ms
+[1798094732.840421] 64 bytes from 10.10.5.10: icmp_seq=41 ttl=63 time=0.104 ms
+[1798094732.940449] 64 bytes from 10.10.5.10: icmp_seq=42 ttl=63 time=0.085 ms
+[1798094733.044394] 64 bytes from 10.10.5.10: icmp_seq=43 ttl=63 time=0.085 ms
+[1798094733.148428] 64 bytes from 10.10.5.10: icmp_seq=44 ttl=63 time=0.094 ms
+[1798094733.256394] 64 bytes from 10.10.5.10: icmp_seq=45 ttl=63 time=0.095 ms
+[1798094733.360465] 64 bytes from 10.10.5.10: icmp_seq=46 ttl=63 time=0.106 ms
+[1798094733.464459] 64 bytes from 10.10.5.10: icmp_seq=47 ttl=63 time=0.118 ms
+[1798094733.568456] 64 bytes from 10.10.5.10: icmp_seq=48 ttl=63 time=0.103 ms
+[1798094733.672565] 64 bytes from 10.10.5.10: icmp_seq=49 ttl=63 time=0.174 ms
+[1798094733.776496] 64 bytes from 10.10.5.10: icmp_seq=50 ttl=63 time=0.161 ms
+[1798094733.880443] 64 bytes from 10.10.5.10: icmp_seq=51 ttl=63 time=0.101 ms
+[1798094733.984407] 64 bytes from 10.10.5.10: icmp_seq=52 ttl=63 time=0.103 ms
+[1798094734.088557] 64 bytes from 10.10.5.10: icmp_seq=53 ttl=63 time=0.220 ms
+[1798094734.192506] 64 bytes from 10.10.5.10: icmp_seq=54 ttl=63 time=0.104 ms
+[1798094734.296489] 64 bytes from 10.10.5.10: icmp_seq=55 ttl=63 time=0.157 ms
+[1798094734.400473] 64 bytes from 10.10.5.10: icmp_seq=56 ttl=63 time=0.094 ms
+[1798094734.508440] 64 bytes from 10.10.5.10: icmp_seq=57 ttl=63 time=0.098 ms
+[1798094734.616536] 64 bytes from 10.10.5.10: icmp_seq=58 ttl=63 time=0.096 ms
+[1798094734.720588] 64 bytes from 10.10.5.10: icmp_seq=59 ttl=63 time=0.194 ms
+[1798094734.828406] 64 bytes from 10.10.5.10: icmp_seq=60 ttl=63 time=0.108 ms
+[1798094734.932558] 64 bytes from 10.10.5.10: icmp_seq=61 ttl=63 time=0.112 ms
+[1798094735.040543] 64 bytes from 10.10.5.10: icmp_seq=62 ttl=63 time=0.177 ms
+[1798094735.144456] 64 bytes from 10.10.5.10: icmp_seq=63 ttl=63 time=0.140 ms
+[1798094735.248458] 64 bytes from 10.10.5.10: icmp_seq=64 ttl=63 time=0.094 ms
+[1798094735.352461] 64 bytes from 10.10.5.10: icmp_seq=65 ttl=63 time=0.092 ms
+[1798094735.456435] 64 bytes from 10.10.5.10: icmp_seq=66 ttl=63 time=0.081 ms
+[1798094735.564450] 64 bytes from 10.10.5.10: icmp_seq=67 ttl=63 time=0.085 ms
+[1798094735.668417] 64 bytes from 10.10.5.10: icmp_seq=68 ttl=63 time=0.097 ms
+[1798094735.772512] 64 bytes from 10.10.5.10: icmp_seq=69 ttl=63 time=0.132 ms
+[1798094735.876418] 64 bytes from 10.10.5.10: icmp_seq=70 ttl=63 time=0.099 ms
+[1798094735.980389] 64 bytes from 10.10.5.10: icmp_seq=71 ttl=63 time=0.097 ms
+[1798094736.088410] 64 bytes from 10.10.5.10: icmp_seq=72 ttl=63 time=0.092 ms
+[1798094736.196535] 64 bytes from 10.10.5.10: icmp_seq=73 ttl=63 time=0.160 ms
+[1798094736.300532] 64 bytes from 10.10.5.10: icmp_seq=74 ttl=63 time=0.153 ms
+[1798094736.408367] 64 bytes from 10.10.5.10: icmp_seq=75 ttl=63 time=0.084 ms
+[1798094736.512442] 64 bytes from 10.10.5.10: icmp_seq=76 ttl=63 time=0.088 ms
+[1798094736.616434] 64 bytes from 10.10.5.10: icmp_seq=77 ttl=63 time=0.091 ms
+[1798094736.720389] 64 bytes from 10.10.5.10: icmp_seq=78 ttl=63 time=0.091 ms
+[1798094736.824451] 64 bytes from 10.10.5.10: icmp_seq=79 ttl=63 time=0.088 ms
+[1798094736.928384] 64 bytes from 10.10.5.10: icmp_seq=80 ttl=63 time=0.087 ms
+
+--- 10.10.5.10 ping statistics ---
+80 packets transmitted, 80 received, 0% packet loss, time 8276ms
+rtt min/avg/max/mdev = 0.071/0.112/0.508/0.056 ms
+
+
+##### cable_1_mudo
+MII Status: up
+	Number of ports: 1
+Slave Interface: eth3
+MII Status: up
+Slave Interface: eth4
+MII Status: up
+PING 10.10.5.10 (10.10.5.10) 56(84) bytes of data.
+[1798094737.510016] 64 bytes from 10.10.5.10: icmp_seq=1 ttl=63 time=0.097 ms
+[1798094737.612421] 64 bytes from 10.10.5.10: icmp_seq=2 ttl=63 time=0.112 ms
+[1798094737.716380] 64 bytes from 10.10.5.10: icmp_seq=3 ttl=63 time=0.091 ms
+[1798094737.820392] 64 bytes from 10.10.5.10: icmp_seq=4 ttl=63 time=0.092 ms
+[1798094737.924411] 64 bytes from 10.10.5.10: icmp_seq=5 ttl=63 time=0.087 ms
+[1798094738.028441] 64 bytes from 10.10.5.10: icmp_seq=6 ttl=63 time=0.098 ms
+[1798094738.132432] 64 bytes from 10.10.5.10: icmp_seq=7 ttl=63 time=0.095 ms
+[1798094738.240396] 64 bytes from 10.10.5.10: icmp_seq=8 ttl=63 time=0.099 ms
+[1798094738.340454] 64 bytes from 10.10.5.10: icmp_seq=9 ttl=63 time=0.108 ms
+[1798094738.448491] 64 bytes from 10.10.5.10: icmp_seq=10 ttl=63 time=0.119 ms
+[1798094738.660348] 64 bytes from 10.10.5.10: icmp_seq=12 ttl=63 time=0.096 ms
+[1798094738.764357] 64 bytes from 10.10.5.10: icmp_seq=13 ttl=63 time=0.086 ms
+[1798094738.868381] 64 bytes from 10.10.5.10: icmp_seq=14 ttl=63 time=0.097 ms
+[1798094738.972557] 64 bytes from 10.10.5.10: icmp_seq=15 ttl=63 time=0.072 ms
+[1798094739.076451] 64 bytes from 10.10.5.10: icmp_seq=16 ttl=63 time=0.084 ms
+[1798094739.180438] 64 bytes from 10.10.5.10: icmp_seq=17 ttl=63 time=0.129 ms
+[1798094739.284363] 64 bytes from 10.10.5.10: icmp_seq=18 ttl=63 time=0.080 ms
+[1798094739.388426] 64 bytes from 10.10.5.10: icmp_seq=19 ttl=63 time=0.119 ms
+[1798094739.492439] 64 bytes from 10.10.5.10: icmp_seq=20 ttl=63 time=0.106 ms
+[1798094739.596511] 64 bytes from 10.10.5.10: icmp_seq=21 ttl=63 time=0.184 ms
+[1798094739.700594] 64 bytes from 10.10.5.10: icmp_seq=22 ttl=63 time=0.276 ms
+[1798094739.804380] 64 bytes from 10.10.5.10: icmp_seq=23 ttl=63 time=0.089 ms
+[1798094739.908437] 64 bytes from 10.10.5.10: icmp_seq=24 ttl=63 time=0.102 ms
+[1798094740.016509] 64 bytes from 10.10.5.10: icmp_seq=25 ttl=63 time=0.102 ms
+[1798094740.124451] 64 bytes from 10.10.5.10: icmp_seq=26 ttl=63 time=0.088 ms
+[1798094740.232389] 64 bytes from 10.10.5.10: icmp_seq=27 ttl=63 time=0.108 ms
+[1798094740.340365] 64 bytes from 10.10.5.10: icmp_seq=28 ttl=63 time=0.094 ms
+[1798094740.444386] 64 bytes from 10.10.5.10: icmp_seq=29 ttl=63 time=0.093 ms
+[1798094740.552420] 64 bytes from 10.10.5.10: icmp_seq=30 ttl=63 time=0.085 ms
+[1798094740.656401] 64 bytes from 10.10.5.10: icmp_seq=31 ttl=63 time=0.112 ms
+[1798094740.764512] 64 bytes from 10.10.5.10: icmp_seq=32 ttl=63 time=0.110 ms
+[1798094740.872524] 64 bytes from 10.10.5.10: icmp_seq=33 ttl=63 time=0.223 ms
+[1798094740.976391] 64 bytes from 10.10.5.10: icmp_seq=34 ttl=63 time=0.099 ms
+[1798094741.080397] 64 bytes from 10.10.5.10: icmp_seq=35 ttl=63 time=0.082 ms
+[1798094741.184365] 64 bytes from 10.10.5.10: icmp_seq=36 ttl=63 time=0.079 ms
+[1798094741.288476] 64 bytes from 10.10.5.10: icmp_seq=37 ttl=63 time=0.078 ms
+[1798094741.392408] 64 bytes from 10.10.5.10: icmp_seq=38 ttl=63 time=0.094 ms
+[1798094741.500378] 64 bytes from 10.10.5.10: icmp_seq=39 ttl=63 time=0.096 ms
+[1798094741.608403] 64 bytes from 10.10.5.10: icmp_seq=40 ttl=63 time=0.110 ms
+[1798094741.716385] 64 bytes from 10.10.5.10: icmp_seq=41 ttl=63 time=0.097 ms
+[1798094741.824406] 64 bytes from 10.10.5.10: icmp_seq=42 ttl=63 time=0.091 ms
+[1798094741.928407] 64 bytes from 10.10.5.10: icmp_seq=43 ttl=63 time=0.118 ms
+[1798094742.032472] 64 bytes from 10.10.5.10: icmp_seq=44 ttl=63 time=0.102 ms
+[1798094742.136428] 64 bytes from 10.10.5.10: icmp_seq=45 ttl=63 time=0.090 ms
+[1798094742.240480] 64 bytes from 10.10.5.10: icmp_seq=46 ttl=63 time=0.101 ms
+[1798094742.344388] 64 bytes from 10.10.5.10: icmp_seq=47 ttl=63 time=0.090 ms
+[1798094742.448428] 64 bytes from 10.10.5.10: icmp_seq=48 ttl=63 time=0.084 ms
+[1798094742.552364] 64 bytes from 10.10.5.10: icmp_seq=49 ttl=63 time=0.083 ms
+[1798094742.656386] 64 bytes from 10.10.5.10: icmp_seq=50 ttl=63 time=0.073 ms
+[1798094742.760343] 64 bytes from 10.10.5.10: icmp_seq=51 ttl=63 time=0.094 ms
+[1798094742.864576] 64 bytes from 10.10.5.10: icmp_seq=52 ttl=63 time=0.129 ms
+[1798094742.968401] 64 bytes from 10.10.5.10: icmp_seq=53 ttl=63 time=0.096 ms
+[1798094743.072405] 64 bytes from 10.10.5.10: icmp_seq=54 ttl=63 time=0.101 ms
+[1798094743.176374] 64 bytes from 10.10.5.10: icmp_seq=55 ttl=63 time=0.104 ms
+[1798094743.280400] 64 bytes from 10.10.5.10: icmp_seq=56 ttl=63 time=0.093 ms
+[1798094743.384423] 64 bytes from 10.10.5.10: icmp_seq=57 ttl=63 time=0.111 ms
+[1798094743.492406] 64 bytes from 10.10.5.10: icmp_seq=58 ttl=63 time=0.098 ms
+[1798094743.600565] 64 bytes from 10.10.5.10: icmp_seq=59 ttl=63 time=0.084 ms
+[1798094743.708417] 64 bytes from 10.10.5.10: icmp_seq=60 ttl=63 time=0.099 ms
+[1798094743.812386] 64 bytes from 10.10.5.10: icmp_seq=61 ttl=63 time=0.091 ms
+[1798094743.916415] 64 bytes from 10.10.5.10: icmp_seq=62 ttl=63 time=0.100 ms
+[1798094744.020433] 64 bytes from 10.10.5.10: icmp_seq=63 ttl=63 time=0.091 ms
+[1798094744.128398] 64 bytes from 10.10.5.10: icmp_seq=64 ttl=63 time=0.118 ms
+[1798094744.232363] 64 bytes from 10.10.5.10: icmp_seq=65 ttl=63 time=0.091 ms
+[1798094744.334884] 64 bytes from 10.10.5.10: icmp_seq=66 ttl=63 time=0.103 ms
+[1798094744.442911] 64 bytes from 10.10.5.10: icmp_seq=67 ttl=63 time=0.086 ms
+[1798094744.546918] 64 bytes from 10.10.5.10: icmp_seq=68 ttl=63 time=0.094 ms
+[1798094744.650911] 64 bytes from 10.10.5.10: icmp_seq=69 ttl=63 time=0.078 ms
+[1798094744.754909] 64 bytes from 10.10.5.10: icmp_seq=70 ttl=63 time=0.102 ms
+[1798094744.859067] 64 bytes from 10.10.5.10: icmp_seq=71 ttl=63 time=0.094 ms
+[1798094744.962924] 64 bytes from 10.10.5.10: icmp_seq=72 ttl=63 time=0.106 ms
+[1798094745.066912] 64 bytes from 10.10.5.10: icmp_seq=73 ttl=63 time=0.115 ms
+[1798094745.170956] 64 bytes from 10.10.5.10: icmp_seq=74 ttl=63 time=0.125 ms
+[1798094745.274929] 64 bytes from 10.10.5.10: icmp_seq=75 ttl=63 time=0.100 ms
+[1798094745.379009] 64 bytes from 10.10.5.10: icmp_seq=76 ttl=63 time=0.148 ms
+[1798094745.486887] 64 bytes from 10.10.5.10: icmp_seq=77 ttl=63 time=0.090 ms
+[1798094745.594885] 64 bytes from 10.10.5.10: icmp_seq=78 ttl=63 time=0.084 ms
+[1798094745.698968] 64 bytes from 10.10.5.10: icmp_seq=79 ttl=63 time=0.097 ms
+[1798094745.802997] 64 bytes from 10.10.5.10: icmp_seq=80 ttl=63 time=0.150 ms
+[1798094745.906931] 64 bytes from 10.10.5.10: icmp_seq=81 ttl=63 time=0.098 ms
+[1798094746.011014] 64 bytes from 10.10.5.10: icmp_seq=82 ttl=63 time=0.095 ms
+[1798094746.114915] 64 bytes from 10.10.5.10: icmp_seq=83 ttl=63 time=0.106 ms
+[1798094746.218933] 64 bytes from 10.10.5.10: icmp_seq=84 ttl=63 time=0.122 ms
+[1798094746.326922] 64 bytes from 10.10.5.10: icmp_seq=85 ttl=63 time=0.120 ms
+[1798094746.430934] 64 bytes from 10.10.5.10: icmp_seq=86 ttl=63 time=0.109 ms
+[1798094746.534958] 64 bytes from 10.10.5.10: icmp_seq=87 ttl=63 time=0.099 ms
+[1798094746.638940] 64 bytes from 10.10.5.10: icmp_seq=88 ttl=63 time=0.108 ms
+[1798094746.742936] 64 bytes from 10.10.5.10: icmp_seq=89 ttl=63 time=0.094 ms
+[1798094746.850918] 64 bytes from 10.10.5.10: icmp_seq=90 ttl=63 time=0.093 ms
+[1798094746.954909] 64 bytes from 10.10.5.10: icmp_seq=91 ttl=63 time=0.087 ms
+[1798094747.062881] 64 bytes from 10.10.5.10: icmp_seq=92 ttl=63 time=0.099 ms
+[1798094747.166919] 64 bytes from 10.10.5.10: icmp_seq=93 ttl=63 time=0.077 ms
+[1798094747.270895] 64 bytes from 10.10.5.10: icmp_seq=94 ttl=63 time=0.098 ms
+[1798094747.378997] 64 bytes from 10.10.5.10: icmp_seq=95 ttl=63 time=0.124 ms
+[1798094747.482883] 64 bytes from 10.10.5.10: icmp_seq=96 ttl=63 time=0.085 ms
+[1798094747.586903] 64 bytes from 10.10.5.10: icmp_seq=97 ttl=63 time=0.078 ms
+[1798094747.694937] 64 bytes from 10.10.5.10: icmp_seq=98 ttl=63 time=0.085 ms
+[1798094747.798919] 64 bytes from 10.10.5.10: icmp_seq=99 ttl=63 time=0.114 ms
+[1798094747.902984] 64 bytes from 10.10.5.10: icmp_seq=100 ttl=63 time=0.113 ms
+[1798094748.011077] 64 bytes from 10.10.5.10: icmp_seq=101 ttl=63 time=0.099 ms
+[1798094748.114964] 64 bytes from 10.10.5.10: icmp_seq=102 ttl=63 time=0.126 ms
+[1798094748.218954] 64 bytes from 10.10.5.10: icmp_seq=103 ttl=63 time=0.105 ms
+[1798094748.322904] 64 bytes from 10.10.5.10: icmp_seq=104 ttl=63 time=0.093 ms
+[1798094748.427088] 64 bytes from 10.10.5.10: icmp_seq=105 ttl=63 time=0.104 ms
+[1798094748.534896] 64 bytes from 10.10.5.10: icmp_seq=106 ttl=63 time=0.114 ms
+[1798094748.639373] 64 bytes from 10.10.5.10: icmp_seq=107 ttl=63 time=0.084 ms
+[1798094748.743197] 64 bytes from 10.10.5.10: icmp_seq=108 ttl=63 time=0.097 ms
+[1798094748.846894] 64 bytes from 10.10.5.10: icmp_seq=109 ttl=63 time=0.099 ms
+[1798094748.950923] 64 bytes from 10.10.5.10: icmp_seq=110 ttl=63 time=0.099 ms
+[1798094749.054946] 64 bytes from 10.10.5.10: icmp_seq=111 ttl=63 time=0.095 ms
+[1798094749.158957] 64 bytes from 10.10.5.10: icmp_seq=112 ttl=63 time=0.079 ms
+[1798094749.262895] 64 bytes from 10.10.5.10: icmp_seq=113 ttl=63 time=0.096 ms
+[1798094749.370879] 64 bytes from 10.10.5.10: icmp_seq=114 ttl=63 time=0.085 ms
+[1798094749.478909] 64 bytes from 10.10.5.10: icmp_seq=115 ttl=63 time=0.103 ms
+[1798094749.582932] 64 bytes from 10.10.5.10: icmp_seq=116 ttl=63 time=0.089 ms
+[1798094749.686919] 64 bytes from 10.10.5.10: icmp_seq=117 ttl=63 time=0.112 ms
+[1798094749.794925] 64 bytes from 10.10.5.10: icmp_seq=118 ttl=63 time=0.104 ms
+[1798094749.898933] 64 bytes from 10.10.5.10: icmp_seq=119 ttl=63 time=0.087 ms
+[1798094750.002913] 64 bytes from 10.10.5.10: icmp_seq=120 ttl=63 time=0.102 ms
+
+--- 10.10.5.10 ping statistics ---
+120 packets transmitted, 119 received, 0.833333% packet loss, time 12493ms
+rtt min/avg/max/mdev = 0.072/0.102/0.276/0.025 ms
+
+
+##### cable_2_mudo
+MII Status: up
+	Number of ports: 1
+Slave Interface: eth3
+MII Status: up
+Slave Interface: eth4
+MII Status: up
+PING 10.10.5.10 (10.10.5.10) 56(84) bytes of data.
+[1798094777.043010] 64 bytes from 10.10.5.10: icmp_seq=1 ttl=63 time=0.107 ms
+[1798094777.145127] 64 bytes from 10.10.5.10: icmp_seq=2 ttl=63 time=0.112 ms
+[1798094777.249112] 64 bytes from 10.10.5.10: icmp_seq=3 ttl=63 time=0.096 ms
+[1798094777.353251] 64 bytes from 10.10.5.10: icmp_seq=4 ttl=63 time=0.129 ms
+[1798094777.461136] 64 bytes from 10.10.5.10: icmp_seq=5 ttl=63 time=0.108 ms
+[1798094777.565096] 64 bytes from 10.10.5.10: icmp_seq=6 ttl=63 time=0.089 ms
+[1798094777.669102] 64 bytes from 10.10.5.10: icmp_seq=7 ttl=63 time=0.080 ms
+[1798094777.773094] 64 bytes from 10.10.5.10: icmp_seq=8 ttl=63 time=0.090 ms
+[1798094777.877143] 64 bytes from 10.10.5.10: icmp_seq=9 ttl=63 time=0.108 ms
+[1798094777.985112] 64 bytes from 10.10.5.10: icmp_seq=10 ttl=63 time=0.141 ms
+[1798094778.089124] 64 bytes from 10.10.5.10: icmp_seq=11 ttl=63 time=0.092 ms
+[1798094778.193085] 64 bytes from 10.10.5.10: icmp_seq=12 ttl=63 time=0.097 ms
+[1798094778.301080] 64 bytes from 10.10.5.10: icmp_seq=13 ttl=63 time=0.097 ms
+[1798094778.401096] 64 bytes from 10.10.5.10: icmp_seq=14 ttl=63 time=0.089 ms
+[1798094778.509089] 64 bytes from 10.10.5.10: icmp_seq=15 ttl=63 time=0.086 ms
+[1798094778.617116] 64 bytes from 10.10.5.10: icmp_seq=16 ttl=63 time=0.096 ms
+[1798094778.721137] 64 bytes from 10.10.5.10: icmp_seq=17 ttl=63 time=0.086 ms
+[1798094778.825104] 64 bytes from 10.10.5.10: icmp_seq=18 ttl=63 time=0.070 ms
+[1798094778.929207] 64 bytes from 10.10.5.10: icmp_seq=19 ttl=63 time=0.173 ms
+[1798094779.037117] 64 bytes from 10.10.5.10: icmp_seq=20 ttl=63 time=0.091 ms
+[1798094782.289204] 64 bytes from 10.10.5.10: icmp_seq=51 ttl=63 time=0.097 ms
+[1798094782.393089] 64 bytes from 10.10.5.10: icmp_seq=52 ttl=63 time=0.087 ms
+[1798094782.497104] 64 bytes from 10.10.5.10: icmp_seq=53 ttl=63 time=0.094 ms
+[1798094782.601087] 64 bytes from 10.10.5.10: icmp_seq=54 ttl=63 time=0.099 ms
+[1798094782.709143] 64 bytes from 10.10.5.10: icmp_seq=55 ttl=63 time=0.152 ms
+[1798094782.813122] 64 bytes from 10.10.5.10: icmp_seq=56 ttl=63 time=0.102 ms
+[1798094782.917189] 64 bytes from 10.10.5.10: icmp_seq=57 ttl=63 time=0.094 ms
+[1798094783.021237] 64 bytes from 10.10.5.10: icmp_seq=58 ttl=63 time=0.136 ms
+[1798094783.129178] 64 bytes from 10.10.5.10: icmp_seq=59 ttl=63 time=0.103 ms
+[1798094783.233145] 64 bytes from 10.10.5.10: icmp_seq=60 ttl=63 time=0.124 ms
+[1798094783.341144] 64 bytes from 10.10.5.10: icmp_seq=61 ttl=63 time=0.119 ms
+[1798094783.445108] 64 bytes from 10.10.5.10: icmp_seq=62 ttl=63 time=0.091 ms
+[1798094783.549097] 64 bytes from 10.10.5.10: icmp_seq=63 ttl=63 time=0.095 ms
+[1798094783.653096] 64 bytes from 10.10.5.10: icmp_seq=64 ttl=63 time=0.098 ms
+[1798094783.757207] 64 bytes from 10.10.5.10: icmp_seq=65 ttl=63 time=0.149 ms
+[1798094783.861125] 64 bytes from 10.10.5.10: icmp_seq=66 ttl=63 time=0.103 ms
+[1798094783.965078] 64 bytes from 10.10.5.10: icmp_seq=67 ttl=63 time=0.096 ms
+[1798094784.069118] 64 bytes from 10.10.5.10: icmp_seq=68 ttl=63 time=0.125 ms
+[1798094784.173156] 64 bytes from 10.10.5.10: icmp_seq=69 ttl=63 time=0.121 ms
+[1798094784.277086] 64 bytes from 10.10.5.10: icmp_seq=70 ttl=63 time=0.095 ms
+[1798094784.381147] 64 bytes from 10.10.5.10: icmp_seq=71 ttl=63 time=0.097 ms
+[1798094784.485118] 64 bytes from 10.10.5.10: icmp_seq=72 ttl=63 time=0.088 ms
+[1798094784.589136] 64 bytes from 10.10.5.10: icmp_seq=73 ttl=63 time=0.094 ms
+[1798094784.693107] 64 bytes from 10.10.5.10: icmp_seq=74 ttl=63 time=0.096 ms
+[1798094784.797072] 64 bytes from 10.10.5.10: icmp_seq=75 ttl=63 time=0.086 ms
+[1798094784.901137] 64 bytes from 10.10.5.10: icmp_seq=76 ttl=63 time=0.095 ms
+[1798094785.005192] 64 bytes from 10.10.5.10: icmp_seq=77 ttl=63 time=0.100 ms
+[1798094785.113063] 64 bytes from 10.10.5.10: icmp_seq=78 ttl=63 time=0.083 ms
+[1798094785.217192] 64 bytes from 10.10.5.10: icmp_seq=79 ttl=63 time=0.115 ms
+[1798094785.321180] 64 bytes from 10.10.5.10: icmp_seq=80 ttl=63 time=0.136 ms
+[1798094785.429215] 64 bytes from 10.10.5.10: icmp_seq=81 ttl=63 time=0.131 ms
+[1798094785.533236] 64 bytes from 10.10.5.10: icmp_seq=82 ttl=63 time=0.109 ms
+[1798094785.637189] 64 bytes from 10.10.5.10: icmp_seq=83 ttl=63 time=0.106 ms
+[1798094785.741174] 64 bytes from 10.10.5.10: icmp_seq=84 ttl=63 time=0.128 ms
+[1798094785.845203] 64 bytes from 10.10.5.10: icmp_seq=85 ttl=63 time=0.124 ms
+[1798094785.953149] 64 bytes from 10.10.5.10: icmp_seq=86 ttl=63 time=0.104 ms
+[1798094786.061148] 64 bytes from 10.10.5.10: icmp_seq=87 ttl=63 time=0.114 ms
+[1798094786.165129] 64 bytes from 10.10.5.10: icmp_seq=88 ttl=63 time=0.108 ms
+[1798094786.269141] 64 bytes from 10.10.5.10: icmp_seq=89 ttl=63 time=0.113 ms
+[1798094786.373148] 64 bytes from 10.10.5.10: icmp_seq=90 ttl=63 time=0.118 ms
+[1798094786.481124] 64 bytes from 10.10.5.10: icmp_seq=91 ttl=63 time=0.114 ms
+[1798094786.589158] 64 bytes from 10.10.5.10: icmp_seq=92 ttl=63 time=0.109 ms
+[1798094786.693269] 64 bytes from 10.10.5.10: icmp_seq=93 ttl=63 time=0.155 ms
+[1798094786.797105] 64 bytes from 10.10.5.10: icmp_seq=94 ttl=63 time=0.123 ms
+[1798094786.901112] 64 bytes from 10.10.5.10: icmp_seq=95 ttl=63 time=0.134 ms
+[1798094787.005250] 64 bytes from 10.10.5.10: icmp_seq=96 ttl=63 time=0.097 ms
+[1798094787.109180] 64 bytes from 10.10.5.10: icmp_seq=97 ttl=63 time=0.124 ms
+[1798094787.213139] 64 bytes from 10.10.5.10: icmp_seq=98 ttl=63 time=0.116 ms
+[1798094787.317116] 64 bytes from 10.10.5.10: icmp_seq=99 ttl=63 time=0.096 ms
+[1798094787.425154] 64 bytes from 10.10.5.10: icmp_seq=100 ttl=63 time=0.111 ms
+[1798094787.529235] 64 bytes from 10.10.5.10: icmp_seq=101 ttl=63 time=0.106 ms
+[1798094787.633114] 64 bytes from 10.10.5.10: icmp_seq=102 ttl=63 time=0.098 ms
+[1798094787.737147] 64 bytes from 10.10.5.10: icmp_seq=103 ttl=63 time=0.124 ms
+[1798094787.841098] 64 bytes from 10.10.5.10: icmp_seq=104 ttl=63 time=0.121 ms
+[1798094787.945178] 64 bytes from 10.10.5.10: icmp_seq=105 ttl=63 time=0.132 ms
+[1798094788.049194] 64 bytes from 10.10.5.10: icmp_seq=106 ttl=63 time=0.123 ms
+[1798094788.153133] 64 bytes from 10.10.5.10: icmp_seq=107 ttl=63 time=0.098 ms
+[1798094788.257253] 64 bytes from 10.10.5.10: icmp_seq=108 ttl=63 time=0.119 ms
+[1798094788.361186] 64 bytes from 10.10.5.10: icmp_seq=109 ttl=63 time=0.121 ms
+[1798094788.465234] 64 bytes from 10.10.5.10: icmp_seq=110 ttl=63 time=0.129 ms
+[1798094788.573131] 64 bytes from 10.10.5.10: icmp_seq=111 ttl=63 time=0.128 ms
+[1798094788.677119] 64 bytes from 10.10.5.10: icmp_seq=112 ttl=63 time=0.126 ms
+[1798094788.781141] 64 bytes from 10.10.5.10: icmp_seq=113 ttl=63 time=0.077 ms
+[1798094788.885365] 64 bytes from 10.10.5.10: icmp_seq=114 ttl=63 time=0.164 ms
+[1798094788.989112] 64 bytes from 10.10.5.10: icmp_seq=115 ttl=63 time=0.103 ms
+[1798094789.097200] 64 bytes from 10.10.5.10: icmp_seq=116 ttl=63 time=0.125 ms
+[1798094789.201168] 64 bytes from 10.10.5.10: icmp_seq=117 ttl=63 time=0.137 ms
+[1798094789.309279] 64 bytes from 10.10.5.10: icmp_seq=118 ttl=63 time=0.156 ms
+[1798094789.413091] 64 bytes from 10.10.5.10: icmp_seq=119 ttl=63 time=0.099 ms
+[1798094789.521285] 64 bytes from 10.10.5.10: icmp_seq=120 ttl=63 time=0.172 ms
+
+--- 10.10.5.10 ping statistics ---
+120 packets transmitted, 90 received, 25% packet loss, time 12477ms
+rtt min/avg/max/mdev = 0.070/0.111/0.173/0.021 ms
+
+
+##### ambos
+MII Status: down
+Slave Interface: eth3
+MII Status: down
+Slave Interface: eth4
+MII Status: down
+PING 10.10.5.10 (10.10.5.10) 56(84) bytes of data.
+[1798094816.589350] 64 bytes from 10.10.5.10: icmp_seq=1 ttl=63 time=0.109 ms
+[1798094816.690716] 64 bytes from 10.10.5.10: icmp_seq=2 ttl=63 time=0.108 ms
+[1798094816.794673] 64 bytes from 10.10.5.10: icmp_seq=3 ttl=63 time=0.130 ms
+[1798094816.902787] 64 bytes from 10.10.5.10: icmp_seq=4 ttl=63 time=0.182 ms
+[1798094817.010663] 64 bytes from 10.10.5.10: icmp_seq=5 ttl=63 time=0.098 ms
+[1798094817.114678] 64 bytes from 10.10.5.10: icmp_seq=6 ttl=63 time=0.109 ms
+[1798094817.222638] 64 bytes from 10.10.5.10: icmp_seq=7 ttl=63 time=0.105 ms
+[1798094817.326587] 64 bytes from 10.10.5.10: icmp_seq=8 ttl=63 time=0.100 ms
+[1798094817.430743] 64 bytes from 10.10.5.10: icmp_seq=9 ttl=63 time=0.146 ms
+[1798094817.538744] 64 bytes from 10.10.5.10: icmp_seq=10 ttl=63 time=0.176 ms
+[1798094817.642820] 64 bytes from 10.10.5.10: icmp_seq=11 ttl=63 time=0.223 ms
+[1798094817.746699] 64 bytes from 10.10.5.10: icmp_seq=12 ttl=63 time=0.116 ms
+[1798094817.850692] 64 bytes from 10.10.5.10: icmp_seq=13 ttl=63 time=0.147 ms
+[1798094817.954828] 64 bytes from 10.10.5.10: icmp_seq=14 ttl=63 time=0.155 ms
+[1798094818.062705] 64 bytes from 10.10.5.10: icmp_seq=15 ttl=63 time=0.156 ms
+[1798094818.166721] 64 bytes from 10.10.5.10: icmp_seq=16 ttl=63 time=0.110 ms
+[1798094818.270639] 64 bytes from 10.10.5.10: icmp_seq=17 ttl=63 time=0.114 ms
+[1798094818.374718] 64 bytes from 10.10.5.10: icmp_seq=18 ttl=63 time=0.160 ms
+[1798094818.482653] 64 bytes from 10.10.5.10: icmp_seq=19 ttl=63 time=0.122 ms
+[1798094818.586876] 64 bytes from 10.10.5.10: icmp_seq=20 ttl=63 time=0.109 ms
+[1798094824.122628] 64 bytes from 10.10.5.10: icmp_seq=73 ttl=63 time=0.112 ms
+[1798094824.226611] 64 bytes from 10.10.5.10: icmp_seq=74 ttl=63 time=0.091 ms
+[1798094824.330581] 64 bytes from 10.10.5.10: icmp_seq=75 ttl=63 time=0.089 ms
+[1798094824.434662] 64 bytes from 10.10.5.10: icmp_seq=76 ttl=63 time=0.095 ms
+[1798094824.542650] 64 bytes from 10.10.5.10: icmp_seq=77 ttl=63 time=0.099 ms
+[1798094824.646635] 64 bytes from 10.10.5.10: icmp_seq=78 ttl=63 time=0.094 ms
+[1798094824.750640] 64 bytes from 10.10.5.10: icmp_seq=79 ttl=63 time=0.096 ms
+[1798094824.855062] 64 bytes from 10.10.5.10: icmp_seq=80 ttl=63 time=0.093 ms
+[1798094824.958629] 64 bytes from 10.10.5.10: icmp_seq=81 ttl=63 time=0.090 ms
+[1798094825.062608] 64 bytes from 10.10.5.10: icmp_seq=82 ttl=63 time=0.087 ms
+[1798094825.166646] 64 bytes from 10.10.5.10: icmp_seq=83 ttl=63 time=0.099 ms
+[1798094825.270692] 64 bytes from 10.10.5.10: icmp_seq=84 ttl=63 time=0.098 ms
+[1798094825.378703] 64 bytes from 10.10.5.10: icmp_seq=85 ttl=63 time=0.101 ms
+[1798094825.482614] 64 bytes from 10.10.5.10: icmp_seq=86 ttl=63 time=0.087 ms
+[1798094825.586678] 64 bytes from 10.10.5.10: icmp_seq=87 ttl=63 time=0.103 ms
+[1798094825.690635] 64 bytes from 10.10.5.10: icmp_seq=88 ttl=63 time=0.092 ms
+[1798094825.794613] 64 bytes from 10.10.5.10: icmp_seq=89 ttl=63 time=0.099 ms
+[1798094825.898591] 64 bytes from 10.10.5.10: icmp_seq=90 ttl=63 time=0.075 ms
+[1798094826.002636] 64 bytes from 10.10.5.10: icmp_seq=91 ttl=63 time=0.102 ms
+[1798094826.106625] 64 bytes from 10.10.5.10: icmp_seq=92 ttl=63 time=0.098 ms
+[1798094826.210777] 64 bytes from 10.10.5.10: icmp_seq=93 ttl=63 time=0.128 ms
+[1798094826.530598] 64 bytes from 10.10.5.10: icmp_seq=96 ttl=63 time=0.096 ms
+[1798094826.634616] 64 bytes from 10.10.5.10: icmp_seq=97 ttl=63 time=0.097 ms
+[1798094826.742641] 64 bytes from 10.10.5.10: icmp_seq=98 ttl=63 time=0.073 ms
+[1798094826.851519] 64 bytes from 10.10.5.10: icmp_seq=99 ttl=63 time=0.129 ms
+[1798094826.954629] 64 bytes from 10.10.5.10: icmp_seq=100 ttl=63 time=0.109 ms
+
+--- 10.10.5.10 ping statistics ---
+100 packets transmitted, 46 received, 54% packet loss, time 10364ms
+rtt min/avg/max/mdev = 0.073/0.113/0.223/0.029 ms

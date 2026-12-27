@@ -1,0 +1,2 @@
+# Los archivos se montan en contenedores Linux: siempre LF, tambien al clonar en Windows
+* text=auto eol=lf

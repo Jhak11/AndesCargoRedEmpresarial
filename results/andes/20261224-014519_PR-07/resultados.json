@@ -1,0 +1,23 @@
+[
+ {
+  "condicion": "Cusco tiene un solo enlace (decision de costo); se corta 10 s",
+  "esperado": "corte durante toda la falla (no hay respaldo)",
+  "falla": "2026-12-24T06:45:23.467+00:00",
+  "ping": {
+   "enviados": 200,
+   "recibidos": 38,
+   "perdidos": 162,
+   "perdida_pct": 81.0,
+   "corte_max_s": 16.2
+  },
+  "resultado": "corte 16.2 s de 10 s de falla",
+  "veredicto": "CONTRASTE",
+  "evidencia": "evidencias/PR-07_ping.txt",
+  "id": "PR-07",
+  "problema": "P2",
+  "titulo": "Falla del enlace unico de Cusco (contraste)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:45:19+00:00",
+  "duracion_s": 41.2
+ }
+]

@@ -1,0 +1,2 @@
+# Nmap 7.95 scan initiated Thu Dec 24 06:43:08 2026 as: nmap -Pn -sT -T4 --open -p 22,80,3000,5432,8000,8080,9090,9100,9342 --max-retries 1 --host-timeout 20s -oG - 10.10.5.10 10.10.5.20 10.255.255.1 10.255.255.2 10.255.255.3 10.255.255.4 10.255.255.5 10.255.255.6 10.10.9.20
+# Nmap done at Thu Dec 24 06:43:29 2026 -- 9 IP addresses (9 hosts up) scanned in 21.56 seconds

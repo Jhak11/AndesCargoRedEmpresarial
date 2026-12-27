@@ -1,0 +1,627 @@
+# ANDES CARGO S.A.C. - topologia 'andes' (GENERADO por scripts/generate.py; no editar a mano)
+# SOLUCION: VLAN, IPsec, OSPF multi-area, BGP doble ISP, VRRP, BFD, firewall y monitoreo
+name: andes2
+mgmt:
+  network: andes2-mgmt
+  ipv4-subnet: 172.30.50.0/24
+  ipv6-subnet: fd00:ffff:50::/64
+topology:
+  nodes:
+    isp-a:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/isp-a:/etc/andes"]
+      memory: 256MB
+      group: cloud
+      labels: { graph-level: "1", graph-icon: cloud, graph-group: internet }
+    isp-b:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/isp-b:/etc/andes"]
+      memory: 256MB
+      group: cloud
+      labels: { graph-level: "1", graph-icon: cloud, graph-group: internet }
+    inet:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: cloud
+      labels: { graph-level: "1", graph-icon: cloud, graph-group: internet }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 192.0.2.18/28 dev eth1"
+        - "ip route replace default via 192.0.2.17 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+        - "ash -c 'mkdir -p /srv && echo Internet-publica-simulada > /srv/index.html && cd /srv && nohup python3 -m http.server 80 >/dev/null 2>&1 &'"
+    r-hq1:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/r-hq1:/etc/andes"]
+      memory: 256MB
+      group: router
+      labels: { graph-level: "2", graph-icon: router, graph-group: hq }
+    r-hq2:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/r-hq2:/etc/andes"]
+      memory: 256MB
+      group: router
+      labels: { graph-level: "2", graph-icon: router, graph-group: hq }
+    r-cd:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/r-cd:/etc/andes"]
+      memory: 256MB
+      group: router
+      labels: { graph-level: "2", graph-icon: router, graph-group: cd }
+    r-aqp:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/r-aqp:/etc/andes"]
+      memory: 256MB
+      group: router
+      labels: { graph-level: "2", graph-icon: router, graph-group: aqp }
+    r-jul:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/r-jul:/etc/andes"]
+      memory: 256MB
+      group: router
+      labels: { graph-level: "2", graph-icon: router, graph-group: jul }
+    r-cus:
+      kind: linux
+      image: andes/andes-router:v1
+      binds: ["../configs/andes/r-cus:/etc/andes"]
+      memory: 256MB
+      group: router
+      labels: { graph-level: "2", graph-icon: router, graph-group: cus }
+    sw-hq:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: switch
+      labels: { graph-level: "3", graph-icon: switch, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0"
+        - "ip link set br0 up"
+        - "ip link add po1 type bond mode 802.3ad miimon 100 lacp_rate fast xmit_hash_policy layer2+3"
+        - "ip link set eth3 down"
+        - "ip link set eth3 master po1"
+        - "ip link set eth3 up"
+        - "ip link set eth4 down"
+        - "ip link set eth4 master po1"
+        - "ip link set eth4 up"
+        - "ip link set eth1 master br0"
+        - "ip link set eth1 up"
+        - "ash -c 'for v in 10 20 30 50 99; do bridge vlan add dev eth1 vid $v; done'"
+        - "ip link set eth2 master br0"
+        - "ip link set eth2 up"
+        - "ash -c 'for v in 10 20 30 50 99; do bridge vlan add dev eth2 vid $v; done'"
+        - "ip link set po1 master br0"
+        - "ip link set po1 up"
+        - "ash -c 'for v in 10 20 30 50 99; do bridge vlan add dev po1 vid $v; done'"
+        - "ip link set eth5 master br0"
+        - "ip link set eth5 up"
+        - "bridge vlan add dev eth5 vid 50 pvid untagged"
+        - "ip link set eth6 master br0"
+        - "ip link set eth6 up"
+        - "bridge vlan add dev eth6 vid 50 pvid untagged"
+        - "ip link set eth7 master br0"
+        - "ip link set eth7 up"
+        - "bridge vlan add dev eth7 vid 99 pvid untagged"
+        - "bridge vlan add dev br0 vid 99 self"
+        - "ip link add link br0 name br0.99 type vlan id 99"
+        - "ip link set br0.99 up"
+        - "ip addr add 10.10.9.5/24 dev br0.99"
+        - "ip route replace default via 10.10.9.1"
+    sw-hq2:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: switch
+      labels: { graph-level: "3", graph-icon: switch, graph-group: hq2 }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0"
+        - "ip link set br0 up"
+        - "ip link add po1 type bond mode 802.3ad miimon 100 lacp_rate fast xmit_hash_policy layer2+3"
+        - "ip link set eth1 down"
+        - "ip link set eth1 master po1"
+        - "ip link set eth1 up"
+        - "ip link set eth2 down"
+        - "ip link set eth2 master po1"
+        - "ip link set eth2 up"
+        - "ip link set po1 master br0"
+        - "ip link set po1 up"
+        - "ash -c 'for v in 10 20 30 50 99; do bridge vlan add dev po1 vid $v; done'"
+        - "ip link set eth3 master br0"
+        - "ip link set eth3 up"
+        - "bridge vlan add dev eth3 vid 10 pvid untagged"
+        - "ip link set eth4 master br0"
+        - "ip link set eth4 up"
+        - "bridge vlan add dev eth4 vid 20 pvid untagged"
+        - "ip link set eth5 master br0"
+        - "ip link set eth5 up"
+        - "bridge vlan add dev eth5 vid 30 pvid untagged"
+        - "bridge vlan add dev br0 vid 99 self"
+        - "ip link add link br0 name br0.99 type vlan id 99"
+        - "ip link set br0.99 up"
+        - "ip addr add 10.10.9.6/24 dev br0.99"
+        - "ip route replace default via 10.10.9.1"
+    pc-hq-adm:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.1.10/24 dev eth1"
+        - "ip route replace default via 10.10.1.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+        - "ash -c 'dhcpcd -6 -b -q eth1 >/dev/null 2>&1'"
+    pc-hq-ops:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.2.10/24 dev eth1"
+        - "ip route replace default via 10.10.2.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-hq-inv:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.3.10/24 dev eth1"
+        - "ip route replace default via 10.10.3.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    srv-app:
+      kind: linux
+      image: andes/andes-app:v1
+      memory: 256MB
+      env: { DB_DSN: "host=10.10.5.20 dbname=andes user=app password=app_lab connect_timeout=3" }
+      group: server
+      labels: { graph-level: "4", graph-icon: server, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.5.10/24 dev eth1"
+        - "ip route replace default via 10.10.5.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+        - "ip -6 addr add fd00:acd:0:150::10/64 dev eth1"
+    srv-db:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: server
+      labels: { graph-level: "4", graph-icon: server, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.5.20/24 dev eth1"
+        - "ip route replace default via 10.10.5.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+        - "ip -6 addr add fd00:acd:0:150::20/64 dev eth1"
+    noc:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      ports: ["3001:3000", "9091:9090", "9094:9093", "8010:8000", "8011:8001"]
+      group: server
+      labels: { graph-level: "4", graph-icon: server, graph-group: hq }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.9.20/24 dev eth1"
+        - "ip route replace default via 10.10.9.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+        - "ip -6 addr add fd00:acd:0:199::20/64 dev eth1"
+    sw-cd:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: switch
+      labels: { graph-level: "3", graph-icon: switch, graph-group: cd }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0"
+        - "ip link set br0 up"
+        - "ip link set eth1 master br0"
+        - "ip link set eth1 up"
+        - "ash -c 'for v in 10 20 30 99; do bridge vlan add dev eth1 vid $v; done'"
+        - "ip link set eth2 master br0"
+        - "ip link set eth2 up"
+        - "bridge vlan add dev eth2 vid 10 pvid untagged"
+        - "ip link set eth3 master br0"
+        - "ip link set eth3 up"
+        - "bridge vlan add dev eth3 vid 20 pvid untagged"
+        - "ip link set eth4 master br0"
+        - "ip link set eth4 up"
+        - "bridge vlan add dev eth4 vid 30 pvid untagged"
+        - "bridge vlan add dev br0 vid 99 self"
+        - "ip link add link br0 name br0.99 type vlan id 99"
+        - "ip link set br0.99 up"
+        - "ip addr add 10.10.25.5/24 dev br0.99"
+        - "ip route replace default via 10.10.25.1"
+    pc-cd-adm:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: cd }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.17.10/24 dev eth1"
+        - "ip route replace default via 10.10.17.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-cd-ops:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: cd }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.18.10/24 dev eth1"
+        - "ip route replace default via 10.10.18.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-cd-inv:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: cd }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.19.10/24 dev eth1"
+        - "ip route replace default via 10.10.19.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    sw-aqp:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: switch
+      labels: { graph-level: "3", graph-icon: switch, graph-group: aqp }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0"
+        - "ip link set br0 up"
+        - "ip link set eth1 master br0"
+        - "ip link set eth1 up"
+        - "ash -c 'for v in 10 20 30 99; do bridge vlan add dev eth1 vid $v; done'"
+        - "ip link set eth2 master br0"
+        - "ip link set eth2 up"
+        - "bridge vlan add dev eth2 vid 10 pvid untagged"
+        - "ip link set eth3 master br0"
+        - "ip link set eth3 up"
+        - "bridge vlan add dev eth3 vid 20 pvid untagged"
+        - "ip link set eth4 master br0"
+        - "ip link set eth4 up"
+        - "bridge vlan add dev eth4 vid 30 pvid untagged"
+        - "bridge vlan add dev br0 vid 99 self"
+        - "ip link add link br0 name br0.99 type vlan id 99"
+        - "ip link set br0.99 up"
+        - "ip addr add 10.10.41.5/24 dev br0.99"
+        - "ip route replace default via 10.10.41.1"
+    pc-aqp-adm:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: aqp }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.33.10/24 dev eth1"
+        - "ip route replace default via 10.10.33.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-aqp-ops:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: aqp }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.34.10/24 dev eth1"
+        - "ip route replace default via 10.10.34.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-aqp-inv:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: aqp }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.35.10/24 dev eth1"
+        - "ip route replace default via 10.10.35.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    sw-jul:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: switch
+      labels: { graph-level: "3", graph-icon: switch, graph-group: jul }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0"
+        - "ip link set br0 up"
+        - "ip link set eth1 master br0"
+        - "ip link set eth1 up"
+        - "ash -c 'for v in 10 20 30 99; do bridge vlan add dev eth1 vid $v; done'"
+        - "ip link set eth2 master br0"
+        - "ip link set eth2 up"
+        - "bridge vlan add dev eth2 vid 10 pvid untagged"
+        - "ip link set eth3 master br0"
+        - "ip link set eth3 up"
+        - "bridge vlan add dev eth3 vid 20 pvid untagged"
+        - "ip link set eth4 master br0"
+        - "ip link set eth4 up"
+        - "bridge vlan add dev eth4 vid 30 pvid untagged"
+        - "bridge vlan add dev br0 vid 99 self"
+        - "ip link add link br0 name br0.99 type vlan id 99"
+        - "ip link set br0.99 up"
+        - "ip addr add 10.10.73.5/24 dev br0.99"
+        - "ip route replace default via 10.10.73.1"
+    pc-jul-adm:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: jul }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.65.10/24 dev eth1"
+        - "ip route replace default via 10.10.65.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-jul-ops:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: jul }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.66.10/24 dev eth1"
+        - "ip route replace default via 10.10.66.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-jul-inv:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: jul }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.67.10/24 dev eth1"
+        - "ip route replace default via 10.10.67.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    sw-cus:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: switch
+      labels: { graph-level: "3", graph-icon: switch, graph-group: cus }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0"
+        - "ip link set br0 up"
+        - "ip link set eth1 master br0"
+        - "ip link set eth1 up"
+        - "ash -c 'for v in 10 20 30 99; do bridge vlan add dev eth1 vid $v; done'"
+        - "ip link set eth2 master br0"
+        - "ip link set eth2 up"
+        - "bridge vlan add dev eth2 vid 10 pvid untagged"
+        - "ip link set eth3 master br0"
+        - "ip link set eth3 up"
+        - "bridge vlan add dev eth3 vid 20 pvid untagged"
+        - "ip link set eth4 master br0"
+        - "ip link set eth4 up"
+        - "bridge vlan add dev eth4 vid 30 pvid untagged"
+        - "bridge vlan add dev br0 vid 99 self"
+        - "ip link add link br0 name br0.99 type vlan id 99"
+        - "ip link set br0.99 up"
+        - "ip addr add 10.10.89.5/24 dev br0.99"
+        - "ip route replace default via 10.10.89.1"
+    pc-cus-adm:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: cus }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.81.10/24 dev eth1"
+        - "ip route replace default via 10.10.81.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-cus-ops:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: cus }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.82.10/24 dev eth1"
+        - "ip route replace default via 10.10.82.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    pc-cus-inv:
+      kind: linux
+      image: andes/andes-host:v1
+      memory: 128MB
+      group: host
+      labels: { graph-level: "4", graph-icon: host, graph-group: cus }
+      exec:
+        - "ip route del default dev eth0"
+        - "ip -6 route del default dev eth0"
+        - "sh -c 'echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra'"
+        - "ip addr add 10.10.83.10/24 dev eth1"
+        - "ip route replace default via 10.10.83.1 dev eth1"
+        - "sh -c 'echo 1 > /proc/sys/net/ipv6/conf/eth1/accept_ra'"
+        - "ip link set dev eth1 mtu 1500 gso_max_segs 1"
+    db:
+      kind: linux
+      image: postgres:16-alpine
+      network-mode: container:srv-db
+      env: { POSTGRES_PASSWORD: andes_lab, POSTGRES_DB: andes }
+      binds: ["../services/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+      memory: 256MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+    prometheus:
+      kind: linux
+      image: prom/prometheus:v2.55.1
+      network-mode: container:noc
+      binds: ["../monitoring/prometheus:/etc/prometheus:ro"]
+      cmd: --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.retention.time=2d --web.enable-lifecycle --web.listen-address=:9090
+      memory: 512MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+    alertmanager:
+      kind: linux
+      image: prom/alertmanager:v0.27.0
+      network-mode: container:noc
+      binds: ["../monitoring/alertmanager:/etc/alertmanager:ro"]
+      cmd: --config.file=/etc/alertmanager/alertmanager.yml
+      memory: 128MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+    blackbox:
+      kind: linux
+      image: prom/blackbox-exporter:v0.25.0
+      network-mode: container:noc
+      user: root
+      binds: ["../monitoring/blackbox:/etc/blackbox:ro"]
+      cmd: --config.file=/etc/blackbox/blackbox.yml
+      memory: 128MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+    grafana:
+      kind: linux
+      image: grafana/grafana:11.3.1
+      network-mode: container:noc
+      env: { GF_SECURITY_ADMIN_PASSWORD: andes, GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer, GF_USERS_DEFAULT_THEME: dark }
+      binds: ["../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro", "../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+      memory: 384MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+    netops:
+      kind: linux
+      image: andes/andes-netops:v1
+      network-mode: container:noc
+      binds: ["../configs/andes/inventory.json:/etc/netops/inventory.json:ro", "../configs/andes/_ssh:/keys:ro", "../results/netops:/backups"]
+      memory: 128MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+    sdwan:
+      kind: linux
+      image: andes/andes-netops:v1
+      network-mode: container:noc
+      binds: ["../configs/andes/inventory.json:/etc/netops/inventory.json:ro", "../configs/andes/_ssh:/keys:ro", "../services/sdwan:/sdwan:ro"]
+      cmd: uvicorn --app-dir /sdwan controlador:app --host 0.0.0.0 --port 8001 --no-access-log
+      memory: 128MB
+      group: server
+      labels: { graph-level: "5", graph-icon: server, graph-group: noc }
+  links:
+    - endpoints: ["r-hq1:eth1", "isp-a:eth1"]
+    - endpoints: ["r-hq2:eth1", "isp-b:eth1"]
+    - endpoints: ["r-cd:eth1", "isp-a:eth2"]
+    - endpoints: ["r-aqp:eth1", "isp-a:eth3"]
+    - endpoints: ["r-aqp:eth2", "isp-b:eth2"]
+    - endpoints: ["r-jul:eth1", "isp-a:eth4"]
+    - endpoints: ["r-jul:eth2", "isp-b:eth3"]
+    - endpoints: ["r-cus:eth1", "isp-a:eth5"]
+    - endpoints: ["isp-a:eth6", "isp-b:eth4"]
+    - endpoints: ["isp-a:eth7", "inet:eth1"]
+    - endpoints: ["r-hq1:eth2", "sw-hq:eth1"]
+    - endpoints: ["r-hq2:eth2", "sw-hq:eth2"]
+    - endpoints: ["r-hq1:eth3", "r-hq2:eth3"]
+    - endpoints: ["sw-hq:eth3", "sw-hq2:eth1"]
+    - endpoints: ["sw-hq:eth4", "sw-hq2:eth2"]
+    - endpoints: ["sw-hq2:eth3", "pc-hq-adm:eth1"]
+    - endpoints: ["sw-hq2:eth4", "pc-hq-ops:eth1"]
+    - endpoints: ["sw-hq2:eth5", "pc-hq-inv:eth1"]
+    - endpoints: ["sw-hq:eth5", "srv-app:eth1"]
+    - endpoints: ["sw-hq:eth6", "srv-db:eth1"]
+    - endpoints: ["sw-hq:eth7", "noc:eth1"]
+    - endpoints: ["r-cd:eth2", "sw-cd:eth1"]
+    - endpoints: ["sw-cd:eth2", "pc-cd-adm:eth1"]
+    - endpoints: ["sw-cd:eth3", "pc-cd-ops:eth1"]
+    - endpoints: ["sw-cd:eth4", "pc-cd-inv:eth1"]
+    - endpoints: ["r-aqp:eth3", "sw-aqp:eth1"]
+    - endpoints: ["sw-aqp:eth2", "pc-aqp-adm:eth1"]
+    - endpoints: ["sw-aqp:eth3", "pc-aqp-ops:eth1"]
+    - endpoints: ["sw-aqp:eth4", "pc-aqp-inv:eth1"]
+    - endpoints: ["r-jul:eth3", "sw-jul:eth1"]
+    - endpoints: ["sw-jul:eth2", "pc-jul-adm:eth1"]
+    - endpoints: ["sw-jul:eth3", "pc-jul-ops:eth1"]
+    - endpoints: ["sw-jul:eth4", "pc-jul-inv:eth1"]
+    - endpoints: ["r-cus:eth2", "sw-cus:eth1"]
+    - endpoints: ["sw-cus:eth2", "pc-cus-adm:eth1"]
+    - endpoints: ["sw-cus:eth3", "pc-cus-ops:eth1"]
+    - endpoints: ["sw-cus:eth4", "pc-cus-inv:eth1"]

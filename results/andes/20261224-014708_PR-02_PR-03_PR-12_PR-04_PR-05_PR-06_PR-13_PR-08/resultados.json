@@ -1,0 +1,246 @@
+[
+ {
+  "condicion": "laboratorio estable",
+  "esperado": "12 extremos de tunel ESTABLISHED (6 tuneles)",
+  "resultado": "12 SA IKE establecidas; IKE=['AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384']; ESP=['AES_GCM_16-256']; T2 se restablecio en 2.45 s",
+  "sa_ike": 12,
+  "ike": [
+   "AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384"
+  ],
+  "esp": [
+   "AES_GCM_16-256"
+  ],
+  "restablecimiento_s": 2.45,
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-02_swanctl.txt",
+  "id": "PR-02",
+  "problema": "P1",
+  "titulo": "Estado de las SA IPsec y tiempo de restablecimiento del tunel",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:47:08+00:00",
+  "duracion_s": 3.9
+ },
+ {
+  "condicion": "iperf3 noc -> pc-aqp-adm (GRE+IPsec)",
+  "esperado": "medicion de referencia; se compara la solucion con la linea base",
+  "resultado": "TCP 90.7 Mbps (retransmisiones 93); UDP 20 Mbps: jitter 0.095 ms, perdida 0.01 %",
+  "tcp_mbps": 90.7,
+  "retransmisiones": 93,
+  "udp_jitter_ms": 0.095,
+  "udp_perdida_pct": 0.01,
+  "veredicto": "MEDIDO",
+  "evidencia": "evidencias/PR-03_iperf3.txt",
+  "id": "PR-03",
+  "problema": "P1",
+  "titulo": "Rendimiento: throughput HQ -> Arequipa (overhead del cifrado)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:47:12+00:00",
+  "duracion_s": 14.8
+ },
+ {
+  "condicion": "noc -> pc-aqp-adm; netem en ISP-A hacia Arequipa",
+  "esperado": "medicion de referencia (RTT, jitter, perdida)",
+  "normal": {
+   "rtt_ms": 0.227,
+   "rtt_mdev_ms": 0.057,
+   "ping_perdida_pct": 0.0,
+   "udp_jitter_ms": 0.44,
+   "udp_perdida_pct": 0
+  },
+  "degradada": {
+   "rtt_ms": 83.87,
+   "rtt_mdev_ms": 22.321,
+   "ping_perdida_pct": 2.0,
+   "udp_jitter_ms": 25.08,
+   "udp_perdida_pct": 1.36
+  },
+  "resultado": "normal RTT 0.227 ms / jitter 0.44 ms; degradada RTT 83.87 ms (mdev 22.321) / jitter 25.08 ms / perdida 1.36 %",
+  "veredicto": "MEDIDO",
+  "id": "PR-12",
+  "problema": "Base",
+  "titulo": "Calidad de transmision con WAN degradada (netem 80 +/- 20 ms, 1 % perdida)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:47:27+00:00",
+  "duracion_s": 38.5
+ },
+ {
+  "condicion": "ping cada 100 ms pc-hq-adm -> Internet; se desconecta la LAN de R-HQ1 a los 4 s",
+  "esperado": "VRRP: R-HQ2 asume la IP virtual en < 3 s",
+  "falla": "2026-12-24T06:48:10.143+00:00",
+  "ping": {
+   "enviados": 160,
+   "recibidos": 144,
+   "perdidos": 16,
+   "perdida_pct": 10.0,
+   "corte_max_s": 1.6
+  },
+  "resultado": "corte maximo 1.6 s, perdidos 16/160",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-04_ping.txt",
+  "id": "PR-04",
+  "problema": "P2",
+  "titulo": "Falla del gateway de la sede central (R-HQ1)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:48:06+00:00",
+  "duracion_s": 25.3
+ },
+ {
+  "condicion": "ping cada 100 ms pc-aqp-ops -> app-guias; se descarta el trafico ISP-A -> Arequipa (netem 100 %)",
+  "esperado": "conmutacion a T3 (ISP-B) en < 1-2 s con BFD",
+  "falla": "2026-12-24T06:48:35.787+00:00",
+  "espera_inicial_s": 0.4,
+  "con_bfd": {
+   "enviados": 200,
+   "recibidos": 192,
+   "perdidos": 8,
+   "perdida_pct": 4.0,
+   "corte_max_s": 0.8
+  },
+  "retorno_a_principal_s": 0.4,
+  "sin_bfd": {
+   "enviados": 650,
+   "recibidos": 650,
+   "perdidos": 0,
+   "perdida_pct": 0.0,
+   "corte_max_s": 0.0
+  },
+  "retorno_a_principal_sin_bfd_s": 0.3,
+  "resultado": "con BFD: corte 0.8 s; sin BFD (solo OSPF dead-interval 40 s): corte 0.0 s; retorno a T2 tras reparar: 0.4 s",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-05_ping.txt",
+  "id": "PR-05",
+  "problema": "P2",
+  "titulo": "Falla del enlace ISP-A en Arequipa: conmutacion al tunel de respaldo (con y sin BFD)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:48:31+00:00",
+  "duracion_s": 94.5
+ },
+ {
+  "condicion": "se descarta el trafico ISP-A -> R-HQ1 durante 14 s",
+  "esperado": "conexiones nuevas a Internet por ISP-B (BGP) y Arequipa por T3; Cusco sin respaldo",
+  "falla": "2026-12-24T06:50:10.132+00:00",
+  "internet_hq": {
+   "intentos": 97,
+   "fallidos": 1,
+   "corte_max_s": 1.01
+  },
+  "internet_sesion_existente": {
+   "enviados": 250,
+   "recibidos": 95,
+   "perdidos": 155,
+   "perdida_pct": 62.0,
+   "corte_max_s": 14.7
+  },
+  "arequipa_app": {
+   "enviados": 250,
+   "recibidos": 242,
+   "perdidos": 8,
+   "perdida_pct": 3.2,
+   "corte_max_s": 0.8
+  },
+  "cusco_app": {
+   "enviados": 250,
+   "recibidos": 39,
+   "perdidos": 211,
+   "perdida_pct": 84.4,
+   "corte_max_s": 21.1
+  },
+  "resultado": "Internet HQ (conexiones nuevas): corte 1.01 s | sesion ya abierta (NAT): 14.7 s | Arequipa->app: 0.8 s | Cusco->app: 21.1 s",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-06_bgp.txt",
+  "id": "PR-06",
+  "problema": "P2",
+  "titulo": "Falla del ISP-A en la sede central (BGP + tuneles)",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:50:05+00:00",
+  "duracion_s": 46.7
+ },
+ {
+  "condicion": "trafico continuo Arequipa -> app mientras la API drena el tunel principal T2",
+  "esperado": "HTTP 200 en todas las llamadas; el trafico pasa a T3 sin perdida",
+  "llamadas": {
+   "GET /status": 200,
+   "GET /routers": 200,
+   "GET /routers/r-aqp/ospf": 200,
+   "GET /routers/r-hq1/bgp": 200,
+   "GET /tunnels": 200,
+   "POST drain r-aqp gre2": 200,
+   "POST drain r-hq1 gre2": 200,
+   "POST undrain r-aqp gre2": 200,
+   "POST undrain r-hq1 gre2": 200,
+   "POST drain solo r-aqp gre2": 200,
+   "POST undrain solo r-aqp gre2": 200,
+   "POST /backup": 200
+  },
+  "ruta_durante_drain": "Routing entry for 10.10.5.0/24\n  Known via \"ospf\", distance 110, metric 110, best\n  Last update 00:00:04 ago\n  * 10.255.0.4, via gre3, weight 1",
+  "ping": {
+   "enviados": 140,
+   "recibidos": 140,
+   "perdidos": 0,
+   "perdida_pct": 0.0,
+   "corte_max_s": 0.0
+  },
+  "retorno_a_T2_s": 0.4,
+  "retorno_a_T2_drain_un_extremo_s": 0.4,
+  "resultado": "HTTP [200]; ruta por T3 (gre3): True; perdidos 0; vuelta a T2 tras undrain: 0.4 s (un extremo: 0.4 s)",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-13_drain.txt",
+  "id": "PR-13",
+  "problema": "Automatizacion",
+  "titulo": "netops-api: consultas y drenado de un tunel sin corte",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:50:52+00:00",
+  "duracion_s": 21.4
+ },
+ {
+  "condicion": "5 fallas inyectadas secuencialmente; Prometheus muestrea cada 5 s",
+  "esperado": "100 % de fallas detectadas con MTTD < 60 s",
+  "casos": [
+   {
+    "falla": "Caida del enlace WAN de Cusco",
+    "alerta": "SedeCaida",
+    "mttd_s": 23.4,
+    "resolucion_tras_reparar_s": 17.3,
+    "mttr_total_s": 43.7
+   },
+   {
+    "falla": "Tunel IPsec T4 (Juliaca) bloqueado",
+    "alerta": "TunelIPsecCaido",
+    "mttd_s": 20.4,
+    "resolucion_tras_reparar_s": 11.3,
+    "mttr_total_s": 34.7
+   },
+   {
+    "falla": "Sesion BGP R-HQ1 <-> ISP-A caida",
+    "alerta": "BGPCaido",
+    "mttd_s": 20.4,
+    "resolucion_tras_reparar_s": 11.3,
+    "mttr_total_s": 34.7
+   },
+   {
+    "falla": "app-guias no responde",
+    "alerta": "AppGuiasNoDisponible",
+    "mttd_s": 20.4,
+    "resolucion_tras_reparar_s": 6.2,
+    "mttr_total_s": 29.6
+   },
+   {
+    "falla": "Latencia alta en el enlace de Arequipa (+200 ms)",
+    "alerta": "LatenciaAlta",
+    "mttd_s": 25.5,
+    "resolucion_tras_reparar_s": 12.3,
+    "mttr_total_s": 40.8
+   }
+  ],
+  "resultado": "detectadas 5/5; MTTD promedio 22.0 s",
+  "mttd_promedio_s": 22.0,
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-08_alertas_netops.txt",
+  "id": "PR-08",
+  "problema": "P3",
+  "titulo": "Deteccion automatica de fallas: MTTD y MTTR",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:51:14+00:00",
+  "duracion_s": 198.7
+ }
+]

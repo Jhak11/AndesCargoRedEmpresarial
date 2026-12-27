@@ -1,0 +1,60 @@
+[
+ {
+  "condicion": "ping cada 100 ms pc-hq-ops -> app-guias, que cruza po1 (sw-hq2 <-> sw-hq)",
+  "esperado": "un cable cortado: < 1 s; cable que falla sin apagarse: < 5 s (LACP); ambos cortados: sin servicio",
+  "inicio": "2026-12-24T06:45:19+00:00",
+  "cable_1": {
+   "enviados": 80,
+   "recibidos": 80,
+   "perdidos": 0,
+   "perdida_pct": 0.0,
+   "corte_max_s": 0.0,
+   "lacp_recuperado": true,
+   "puertos_durante_falla": "MII Status: up\n\tNumber of ports: 1\nSlave Interface: eth3\nMII Status: down\nSlave Interface: eth4\nMII Status: up"
+  },
+  "cable_2": {
+   "enviados": 80,
+   "recibidos": 80,
+   "perdidos": 0,
+   "perdida_pct": 0.0,
+   "corte_max_s": 0.0,
+   "lacp_recuperado": true,
+   "puertos_durante_falla": "MII Status: up\n\tNumber of ports: 1\nSlave Interface: eth3\nMII Status: up\nSlave Interface: eth4\nMII Status: down"
+  },
+  "cable_1_mudo": {
+   "enviados": 120,
+   "recibidos": 119,
+   "perdidos": 1,
+   "perdida_pct": 0.8,
+   "corte_max_s": 0.1,
+   "lacp_recuperado": true,
+   "puertos_durante_falla": "MII Status: up\n\tNumber of ports: 1\nSlave Interface: eth3\nMII Status: up\nSlave Interface: eth4\nMII Status: up"
+  },
+  "cable_2_mudo": {
+   "enviados": 120,
+   "recibidos": 90,
+   "perdidos": 30,
+   "perdida_pct": 25.0,
+   "corte_max_s": 3.0,
+   "lacp_recuperado": true,
+   "puertos_durante_falla": "MII Status: up\n\tNumber of ports: 1\nSlave Interface: eth3\nMII Status: up\nSlave Interface: eth4\nMII Status: up"
+  },
+  "ambos": {
+   "enviados": 100,
+   "recibidos": 46,
+   "perdidos": 54,
+   "perdida_pct": 54.0,
+   "corte_max_s": 5.2,
+   "lacp_recuperado": true,
+   "puertos_durante_falla": "MII Status: down\nSlave Interface: eth3\nMII Status: down\nSlave Interface: eth4\nMII Status: down"
+  },
+  "resultado": "corte cable 1: 0.0 s | cable 2: 0.0 s | falla en silencio (peor de los dos): 3.0 s | ambos (contraste): 5.2 s",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-15_etherchannel.txt",
+  "id": "PR-15",
+  "problema": "EtherChannel",
+  "titulo": "Corte de un cable del EtherChannel entre los switches de Lima",
+  "perfil": "andes",
+  "duracion_s": 108.0
+ }
+]

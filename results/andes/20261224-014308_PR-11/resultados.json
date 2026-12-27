@@ -1,0 +1,15 @@
+[
+ {
+  "condicion": "malla completa de pings entre loopbacks; tabla de rutas de R-CD (Area 0)",
+  "esperado": "100 % de alcance v4/v6; el Area 0 recibe solo los resumenes /19 y /52",
+  "resultado": "IPv4 30/30, IPv6 30/30; resumenes en R-CD: {'10.10.32.0/19': True, '10.10.64.0/19': True, 'fd00:acd:0:1000::/52': True, 'fd00:acd:0:2000::/52': True}; especificas ocultas: True",
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-11_rutas.txt",
+  "id": "PR-11",
+  "problema": "Base",
+  "titulo": "Conectividad IPv4/IPv6 entre routers y agregacion de rutas",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:43:08+00:00",
+  "duracion_s": 12.3
+ }
+]

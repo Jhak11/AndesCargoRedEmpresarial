@@ -1,0 +1,16 @@
+[
+ {
+  "condicion": "nmap TCP desde pc-hq-inv contra 9 equipos de infraestructura",
+  "esperado": "0 servicios internos visibles para invitados",
+  "resultado": "0 servicios abiertos visibles: []",
+  "servicios_visibles": [],
+  "veredicto": "CUMPLE",
+  "evidencia": "evidencias/PR-10_nmap.txt",
+  "id": "PR-10",
+  "problema": "P4",
+  "titulo": "Reconocimiento con Nmap desde la red de INVITADOS",
+  "perfil": "andes",
+  "inicio": "2026-12-24T06:43:07+00:00",
+  "duracion_s": 21.9
+ }
+]
